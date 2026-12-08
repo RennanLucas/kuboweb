@@ -60,28 +60,6 @@ export const cases = [
     "Estudo de experiência e protótipo navegável. Roteiros ilustrativos.",
     "",
   ],
-  [
-    "Helena Ávila",
-    "helena-avila",
-    "Psicoterapia · Website",
-    "A conversa começa pela leitura.",
-    "Como apresentar diferentes formas de atendimento sem exigir que a pessoa já conheça os termos da psicoterapia?",
-    "A abertura situa a profissional, as modalidades e os locais. O visitante pode ler a apresentação ou ir direto ao agendamento.",
-    "O traço fino dos títulos acompanha o retrato em luz natural. No celular, o texto e o contato aparecem antes do vídeo.",
-    "Direção visual, organização do conteúdo e desenvolvimento responsivo.",
-    "https://www.helenaavilapsi.com.br/",
-  ],
-  [
-    "Cristiano Ávila",
-    "cristiano-avila",
-    "Psicologia clínica · Website",
-    "Uma escolha por vez.",
-    "Dar uma entrada clara para quem quer saber como funciona a consulta e para quem já procura um horário.",
-    "Duas ações organizam a navegação. A primeira abre uma conversa. A segunda apresenta as formas de atendimento e deixa a decisão para depois.",
-    "O retrato em alto contraste equilibra o espaço branco. A alternância entre tipos retos e itálicos dá ao título o ritmo da fala.",
-    "Design de interface, navegação e implementação responsiva.",
-    "https://cristiano-avila-site.vercel.app/",
-  ],
 ];
 export const steps = [
   [

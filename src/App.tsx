@@ -9,10 +9,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useEffect, lazy, Suspense } from "react";
 import Studio, { studioPath } from "./materia/Studio";
 
-const Sobre = lazy(() => import("./pages/Sobre"));
 const Servicos = lazy(() => import("./pages/Servicos"));
-const Portfolio = lazy(() => import("./pages/Portfolio"));
-const CaseStudy = lazy(() => import("./pages/CaseStudy"));
 const Diagnostico = lazy(() => import("./pages/Diagnostico"));
 const Faq = lazy(() => import("./pages/Faq"));
 const Contato = lazy(() => import("./pages/Contato"));
@@ -35,7 +32,7 @@ const AnimatedRoutes = () => {
   const location = useLocation();
   if (studioPath(location.pathname)) return <Studio key={location.pathname} path={location.pathname} />;
   return <AnimatePresence mode="wait" initial={false}><motion.div key={location.pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}><Suspense fallback={<PageLoader />}><Routes location={location}>
-    <Route path="/sobre" element={<Sobre />} /><Route path="/servicos" element={<Servicos />} /><Route path="/portfolio" element={<Portfolio />} /><Route path="/portfolio/:slug" element={<CaseStudy />} /><Route path="/diagnostico" element={<Diagnostico />} /><Route path="/faq" element={<Faq />} /><Route path="/contato" element={<Contato />} /><Route path="/servicos/sites-institucionais" element={<SitesInstitucionais />} /><Route path="/servicos/landing-pages" element={<LandingPages />} /><Route path="/servicos/loja-virtual" element={<LojaVirtual />} /><Route path="/servicos/anuncios" element={<Anuncios />} /><Route path="/manutencao" element={<Manutencao />} /><Route path="/atendimento" element={<Atendimento />} /><Route path="/criacao-de-sites-:slug/*" element={<CidadeLanding />} /><Route path="/criacao-de-sites-*" element={<CidadeLanding />} /><Route path="/guia/investimento-site-profissional" element={<GuiaInvestimentoSite />} /><Route path="*" element={<NotFound />} />
+    <Route path="/servicos" element={<Servicos />} /><Route path="/diagnostico" element={<Diagnostico />} /><Route path="/faq" element={<Faq />} /><Route path="/contato" element={<Contato />} /><Route path="/servicos/sites-institucionais" element={<SitesInstitucionais />} /><Route path="/servicos/landing-pages" element={<LandingPages />} /><Route path="/servicos/loja-virtual" element={<LojaVirtual />} /><Route path="/servicos/anuncios" element={<Anuncios />} /><Route path="/manutencao" element={<Manutencao />} /><Route path="/atendimento" element={<Atendimento />} /><Route path="/criacao-de-sites-:slug/*" element={<CidadeLanding />} /><Route path="/criacao-de-sites-*" element={<CidadeLanding />} /><Route path="/guia/investimento-site-profissional" element={<GuiaInvestimentoSite />} /><Route path="*" element={<NotFound />} />
   </Routes></Suspense></motion.div></AnimatePresence>;
 };
 

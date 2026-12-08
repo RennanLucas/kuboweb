@@ -11,6 +11,16 @@
       ],
       "destination": "https://www.kuboweb.com.br/:path*",
       "permanent": true
+    },
+    {
+      "source": "/portfolio/helena-avila/:path*",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/cristiano-avila/:path*",
+      "destination": "/portfolio",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -21,14 +31,6 @@
     {
       "source": "/portfolio/mare",
       "destination": "/portfolio/mare/index.html"
-    },
-    {
-      "source": "/portfolio/helena-avila",
-      "destination": "/portfolio/helena-avila/index.html"
-    },
-    {
-      "source": "/portfolio/cristiano-avila",
-      "destination": "/portfolio/cristiano-avila/index.html"
     },
     {
       "source": "/sobre",

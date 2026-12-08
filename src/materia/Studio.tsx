@@ -270,9 +270,9 @@ function Projects() {
     <section id="projetos" className="pad projects">
       <div className="line">
         <h2>
-          Projetos <em>selecionados</em>
+          Projeto <em>em destaque</em>
         </h2>
-        <small>Índice / 01—03</small>
+        <small>Projeto autoral</small>
       </div>
       <div className="gallery">
         {W.map(([name, slug, tag], n) => (
@@ -504,7 +504,6 @@ function Mare() {
 }
 function Case({ n }: { n: number }) {
   const w = W[n],
-    next = W[(n + 1) % 3],
     poster = m + (n ? "p" + (n - 1) : "mare") + ".webp";
   return (
     <>
@@ -577,9 +576,9 @@ function Case({ n }: { n: number }) {
             <Mare />
           </>
         )}
-        <a className="line next" href={"/portfolio/" + next[1]}>
-          <small>Próximo projeto</small>
-          <h2>{next[0]} ↗</h2>
+        <a className="line next" href="/servicos">
+          <small>Conheça o estúdio</small>
+          <h2>Serviços ↗</h2>
         </a>
       </article>
     </>

@@ -23,9 +23,8 @@ A Kubo Web desenvolve projetos sob medida com foco em posicionamento, clareza, e
 - [Loja Virtual](/servicos/loja-virtual): Projetos de e-commerce conforme o escopo do negócio.
 - [Google Ads](/servicos/anuncios): Estruturação e acompanhamento de campanhas.
 
-## Trabalhos publicados
+## Portfólio
 
-- Helena Ávila Psicoterapeuta: https://www.helenaavilapsi.com.br/
-- Cristiano Ávila: https://cristiano-avila-site.vercel.app/
+- [Maré](/portfolio/mare): conceito autoral de turismo.
 
 A Kubo Web não publica métricas de clientes, faturamento, avaliações ou resultados sem uma fonte verificável associada ao projeto.

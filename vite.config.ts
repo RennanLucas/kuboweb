@@ -13,6 +13,11 @@ type SeoRoute = {
 };
 
 const staticSeoRoutes: SeoRoute[] = [
+  {"path": "/servicos/aplicativos", "title": "Aplicativos | Kubo Web", "description": "Aplicativos. Conheça o processo de design e desenvolvimento da Kubo Web."},
+  {"path": "/portfolio/mare", "title": "Maré — Conceito de turismo | Kubo Web", "description": "Maré — Conceito de turismo. Conheça o processo de design e desenvolvimento da Kubo Web."},
+  {"path": "/portfolio/helena-avila", "title": "Helena Ávila — Psicoterapia | Kubo Web", "description": "Helena Ávila — Psicoterapia. Conheça o processo de design e desenvolvimento da Kubo Web."},
+  {"path": "/portfolio/cristiano-avila", "title": "Cristiano Ávila — Psicologia | Kubo Web", "description": "Cristiano Ávila — Psicologia. Conheça o processo de design e desenvolvimento da Kubo Web."},
+
   {
     path: "/sobre",
     title: "Sobre a Kubo Web | Kubo Web",
@@ -152,7 +157,10 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8080,
   },
-  plugins: [react(), routeSeoHtmlPlugin(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [{name:"isolate-preview",transformIndexHtml(html){
+    if(process.env.VERCEL_ENV==="production" || (!process.env.VERCEL_ENV && process.env.KUBO_PREVIEW!=="1"))return html;
+    return html.replace(/<script[^>]*src="https:[^"]+"[^>]*><\/script>|<script>\s*window\.dataLayer[\s\S]*?<\/script>/g,"");
+  }}, react(), routeSeoHtmlPlugin(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

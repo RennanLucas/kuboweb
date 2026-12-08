@@ -104,7 +104,12 @@ function Hero() {
   return (
     <section
       id="inicio"
-      className={"hero shot" + f}
+      className="hero"
+      onKeyDown={e => {
+        if(e.key==="Escape") set(0)
+        if(e.key==="ArrowRight") set(v=>(v+1)%(W.length+1))
+        if(e.key==="ArrowLeft") set(v=>(v+W.length)%(W.length+1))
+      }}
       onPointerMove={(e) => {
         if (
           e.pointerType === "mouse" &&
@@ -116,6 +121,12 @@ function Hero() {
           );
       }}
     >
+      {f > 0 && <a key={f} className="reel" href={"/portfolio/"+W[f-1][1]} aria-label={"Ver projeto "+W[f-1][0]}>
+        <img className="reelMobile" src={m+"mhc"[f-1]+"0.webp"} alt="" />
+        <video muted playsInline autoPlay={!matchMedia("(prefers-reduced-motion: reduce)").matches}
+          poster={m+(f===1?"s3":"p"+(f-2))+".webp"}
+          src={m+(f===1?"mare":"case"+(f-2))+".mp4"} />
+      </a>}
       <picture>
         <source media="(max-width:680px)" srcSet={m + "km.webp"} />
         <img src={m + "k.webp"} fetchPriority="high" alt="" />
@@ -130,26 +141,24 @@ function Hero() {
         <div>
           <small>
             <i />
-            Estúdio digital independente
+            {f ? W[f-1][2] : "Estúdio digital independente"}
           </small>
           <p>
-            Design e tecnologia para marcas.
-            <br />
-            Sites, aplicativos e mídia paga.
+            {f ? <><strong>{W[f-1][0]}</strong><br/>{W[f-1][3]}</> : <>Sites, landing pages e aplicativos.<br/>Gestão de campanhas de mídia paga.</>}
           </p>
         </div>
-        <a href="#projetos">
+        <a href={f ? "/portfolio/"+W[f-1][1] : "#projetos"}>
           <A />
-          Ver projetos
+          {f ? "Abrir projeto" : "Ver projetos"}
         </a>
         <div className="frames">
-          <small aria-live="polite">0{f + 1} / 03</small>
+          <small aria-live="polite">0{f + 1} / 0{W.length+1}</small>
           {[-1, 1].map((d) => (
             <button
               key={d}
-              onClick={() => set((f + d + 3) % 3)}
+              onClick={() => set(v => (v+d+W.length+1)%(W.length+1))}
               aria-label={
-                d === 1 ? "Próximo enquadramento" : "Enquadramento anterior"
+                d === 1 ? "Próximo destaque" : "Destaque anterior"
               }
             >
               <A />

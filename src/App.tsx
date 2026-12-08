@@ -1,3 +1,4 @@
+import {TrackingListener} from "./TrackingListener";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,7 +7,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useEffect, lazy, Suspense } from "react";
-import Index from "./pages/Index";
+import Studio, { studioPath } from "./materia/Studio";
 
 const Sobre = lazy(() => import("./pages/Sobre"));
 const Servicos = lazy(() => import("./pages/Servicos"));
@@ -30,25 +31,11 @@ const PageLoader = () => <div className="flex min-h-screen items-center justify-
 
 const ScrollToTop = () => { const { pathname } = useLocation(); useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }, [pathname]); return null; };
 
-const TrackingListener = () => {
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement)?.closest("a, button"); if (!target) return;
-      const href = target.getAttribute("href") || ""; const text = (target.textContent || "").toLowerCase(); const ariaLabel = (target.getAttribute("aria-label") || "").toLowerCase();
-      if (href.includes("wa.me") || href.includes("whatsapp") || text.includes("whatsapp") || ariaLabel.includes("whatsapp")) { if (typeof window !== "undefined" && typeof window._kw === "function") window._kw("whatsapp_click", "botao_whatsapp"); }
-      else if (text.includes("orçamento") || text.includes("orcamento") || text.includes("simular") || ariaLabel.includes("orçamento") || ariaLabel.includes("orcamento")) { if (typeof window !== "undefined" && typeof window._kw === "function") window._kw("button_click", "cta_orcamento"); }
-    };
-    const handleSubmit = () => { if (typeof window !== "undefined" && typeof window._kw === "function") window._kw("form_submit", "formulario_contato"); };
-    document.addEventListener("click", handleClick, true); document.addEventListener("submit", handleSubmit, true);
-    return () => { document.removeEventListener("click", handleClick, true); document.removeEventListener("submit", handleSubmit, true); };
-  }, []);
-  return null;
-};
-
 const AnimatedRoutes = () => {
   const location = useLocation();
+  if (studioPath(location.pathname)) return <Studio key={location.pathname} path={location.pathname} />;
   return <AnimatePresence mode="wait" initial={false}><motion.div key={location.pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}><Suspense fallback={<PageLoader />}><Routes location={location}>
-    <Route path="/" element={<Index />} /><Route path="/sobre" element={<Sobre />} /><Route path="/servicos" element={<Servicos />} /><Route path="/portfolio" element={<Portfolio />} /><Route path="/portfolio/:slug" element={<CaseStudy />} /><Route path="/diagnostico" element={<Diagnostico />} /><Route path="/faq" element={<Faq />} /><Route path="/contato" element={<Contato />} /><Route path="/servicos/sites-institucionais" element={<SitesInstitucionais />} /><Route path="/servicos/landing-pages" element={<LandingPages />} /><Route path="/servicos/loja-virtual" element={<LojaVirtual />} /><Route path="/servicos/anuncios" element={<Anuncios />} /><Route path="/manutencao" element={<Manutencao />} /><Route path="/atendimento" element={<Atendimento />} /><Route path="/criacao-de-sites-:slug/*" element={<CidadeLanding />} /><Route path="/criacao-de-sites-*" element={<CidadeLanding />} /><Route path="/guia/investimento-site-profissional" element={<GuiaInvestimentoSite />} /><Route path="*" element={<NotFound />} />
+    <Route path="/sobre" element={<Sobre />} /><Route path="/servicos" element={<Servicos />} /><Route path="/portfolio" element={<Portfolio />} /><Route path="/portfolio/:slug" element={<CaseStudy />} /><Route path="/diagnostico" element={<Diagnostico />} /><Route path="/faq" element={<Faq />} /><Route path="/contato" element={<Contato />} /><Route path="/servicos/sites-institucionais" element={<SitesInstitucionais />} /><Route path="/servicos/landing-pages" element={<LandingPages />} /><Route path="/servicos/loja-virtual" element={<LojaVirtual />} /><Route path="/servicos/anuncios" element={<Anuncios />} /><Route path="/manutencao" element={<Manutencao />} /><Route path="/atendimento" element={<Atendimento />} /><Route path="/criacao-de-sites-:slug/*" element={<CidadeLanding />} /><Route path="/criacao-de-sites-*" element={<CidadeLanding />} /><Route path="/guia/investimento-site-profissional" element={<GuiaInvestimentoSite />} /><Route path="*" element={<NotFound />} />
   </Routes></Suspense></motion.div></AnimatePresence>;
 };
 

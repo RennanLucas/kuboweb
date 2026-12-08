@@ -1,14 +1,12 @@
 import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
+import { HelmetProvider } from "react-helmet-async";
+import Studio, {studioPath} from "./materia/Studio";
+import {TrackingListener} from "./TrackingListener";
 import "./index.css";
-import "./styles/interactions.css";
-import "@fontsource/dm-sans/400.css";
-import "@fontsource/dm-sans/500.css";
-import "@fontsource/dm-sans/600.css";
-import "@fontsource/dm-sans/700.css";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/600.css";
-import "@fontsource/space-grotesk/700.css";
-import "@fontsource/playfair-display/400.css";
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = createRoot(document.getElementById("root")!);
+if (studioPath(location.pathname)) {
+  root.render(<HelmetProvider><TrackingListener/><Studio path={location.pathname}/></HelmetProvider>);
+} else {
+  import("./legacy").then(({default: App}) => root.render(<App/>));
+}

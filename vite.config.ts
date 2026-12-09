@@ -21,12 +21,12 @@ const staticSeoRoutes: SeoRoute[] = [
   {
     path: "/sobre",
     title: "Sobre a Kubo Web | Kubo Web",
-    description: "Conheça a Kubo Web e a forma como criamos sites, landing pages, lojas virtuais e projetos digitais para negócios no Brasil.",
+    description: "Conheça a Kubo Web e a forma como criamos sites, landing pages, aplicativos e campanhas para negócios no Brasil.",
   },
   {
     path: "/servicos",
     title: "Serviços | Kubo Web",
-    description: "Sites institucionais, landing pages, lojas virtuais e Google Ads com estrutura clara, design responsivo e atendimento direto.",
+    description: "Sites institucionais, landing pages, aplicativos e gestão de anúncios com estrutura clara, design responsivo e atendimento direto.",
   },
   {
     path: "/portfolio",
@@ -46,7 +46,7 @@ const staticSeoRoutes: SeoRoute[] = [
   {
     path: "/contato",
     title: "Contato | Kubo Web",
-    description: "Fale com a Kubo Web sobre criação de sites, landing pages, lojas virtuais, Google Ads e manutenção.",
+    description: "Fale com a Kubo Web sobre criação de sites, landing pages, aplicativos, gestão de anúncios e manutenção.",
   },
   {
     path: "/servicos/sites-institucionais",
@@ -76,7 +76,7 @@ const staticSeoRoutes: SeoRoute[] = [
   {
     path: "/atendimento",
     title: "Criação de Sites no Brasil | Kubo Web",
-    description: "Atendimento online para criação de sites, landing pages, lojas virtuais e projetos digitais em diferentes cidades do Brasil.",
+    description: "Atendimento online para criação de sites, landing pages, aplicativos e campanhas em diferentes cidades do Brasil.",
   },
   {
     path: "/guia/investimento-site-profissional",
@@ -119,7 +119,7 @@ const withRouteSeo = (sourceHtml: string, route: SeoRoute) => {
     `    <link rel="canonical" href="${url}" />\n\n    <!-- Canonical is also refreshed client-side via src/components/SEO.tsx -->`,
   );
 
-  return html;
+  return html.replace(/<link rel="preload" as="image" href="\/signature\/0.webp"[^>]*>/g,"");
 };
 
 const routeSeoHtmlPlugin = (): Plugin => ({
@@ -138,7 +138,7 @@ const routeSeoHtmlPlugin = (): Plugin => ({
       return {
         path: `/criacao-de-sites-${slug}`,
         title: `Criação de Sites em ${nome} ${uf} | Kubo Web`,
-        description: `Criação de sites profissionais, landing pages, lojas virtuais e Google Ads para negócios de ${nome}/${uf}, com atendimento online.`,
+        description: `Criação de sites profissionais, landing pages, aplicativos e gestão de anúncios para negócios de ${nome}/${uf}, com atendimento online.`,
       };
     });
 
@@ -160,7 +160,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [{name:"isolate-preview",transformIndexHtml(html){
     if(process.env.VERCEL_ENV==="production" || (!process.env.VERCEL_ENV && process.env.KUBO_PREVIEW!=="1"))return html;
-    return html.replace(/<script[^>]*src="https:[^"]+"[^>]*><\/script>|<script>\s*window\.dataLayer[\s\S]*?<\/script>/g,"");
+    return html.replace(/<meta name="robots"[^>]*>/g,'<meta name="robots" content="noindex,nofollow" />').replace(/<script[^>]*src="https:[^"]+"[^>]*><\/script>|<script>\s*window\.dataLayer[\s\S]*?<\/script>/g,"");
   }}, react(), routeSeoHtmlPlugin(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {

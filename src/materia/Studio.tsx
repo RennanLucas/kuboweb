@@ -8,10 +8,11 @@ import { faqs } from "../data/faqs";
 import { cidades } from "../data/cidades";
 import { questions, getRecommendation } from "./quiz";
 import "./studio.css";
+import "./v5.css";
 const m = "/materia/",
   wa = "https://wa.me/5511932197334";
 const names: Record<string, string> = {
-  "/": "Kubo Web — Estúdio de design e tecnologia",
+  "/": "Kubo Web — Sites, aplicativos e gestão de anúncios",
   "/sobre": "Estúdio",
   "/servicos": "Serviços",
   "/portfolio": "Projetos",
@@ -102,7 +103,11 @@ function Header() {
         </div>
         <figure aria-hidden="true" key={active}>
           <img
-            src={m + ["k", "s3", "s1", "final", "s2", "s0"][active] + ".webp"}
+            src={
+              m +
+              ["../signature/0", "s3", "s1", "final", "s2", "s0"][active] +
+              ".webp"
+            }
             alt=""
           />
         </figure>
@@ -183,42 +188,39 @@ function Hero() {
           )}
         </a>
       )}
-      <picture>
-        <source media="(max-width:680px)" srcSet={m + "km.webp"} />
-        <img src={m + "k.webp"} fetchPriority="high" alt="" />
-      </picture>
-      <h1 aria-label="Kubo Web">
-        <span>Kubo</span>
-        <span>
-          Web<sup>™</sup>
-        </span>
-      </h1>
       {!f && (
-        <div className="edition" aria-hidden="true">
-          K—01　 /　 Matéria
-        </div>
-      )}
-      <div className="base">
-        <div>
+        <div className="mast">
           <small>
             <i />
-            {f ? W[f - 1][2] : "Estúdio digital independente"}
+            Estúdio digital independente
           </small>
+          <h1 aria-label="Kubo Web">
+            <span>Kubo</span>
+            <span>
+              Web<span className="point">.</span>
+            </span>
+          </h1>
           <p>
-            {f ? (
-              <>
-                <strong>{W[f - 1][0]}</strong>
-                <br />
-                {W[f - 1][3]}
-              </>
-            ) : (
-              <>
-                Sites, landing pages e aplicativos.
-                <br />
-                Gestão de campanhas de mídia paga.
-              </>
-            )}
+            Design e desenvolvimento de sites,
+            <br />
+            aplicativos e campanhas digitais.
           </p>
+        </div>
+      )}
+      {f > 0 && <h1 className="sr-only">Kubo Web</h1>}
+      <div className="base">
+        <div className="plate" aria-live="polite">
+          {f ? (
+            <>
+              <small>{W[f - 1][2]}</small>
+              <strong>{W[f - 1][0]}</strong>
+            </>
+          ) : (
+            <>
+              <small>Praia Grande, SP</small>
+              <span>Brasil　 /　 24° S</span>
+            </>
+          )}
         </div>
         <a href={f ? "/portfolio/" + W[f - 1][1] : "#projetos"}>
           <A />
@@ -253,12 +255,11 @@ function Manifest() {
       </small>
       <div>
         <h2>
-          Uma marca ganha forma <em>no uso.</em>
+          Da primeira impressão <em>ao primeiro contato.</em>
         </h2>
         <p>
-          Na primeira tela, na escolha de um serviço, no gesto de salvar um
-          lugar. Na Kubo Web, desenhamos esses momentos e escrevemos o código
-          que os faz funcionar.
+          Criamos a página que apresenta sua oferta, o aplicativo que resolve
+          uma tarefa e a campanha que leva as pessoas até você.
         </p>
         <a href="/sobre" className="under">
           Conheça o estúdio <A />
@@ -380,7 +381,12 @@ function Projects() {
       <div className="gallery">
         {W.map(([name, slug, tag], n) => (
           <a href={"/portfolio/" + slug} key={slug}>
-            <Devices n={n} />
+            <div
+              className="work-art"
+              style={{ viewTransitionName: "work-" + slug }}
+            >
+              <Devices n={n} />
+            </div>
             <div className="cap">
               <div>
                 <h3>{name}</h3>
@@ -399,14 +405,18 @@ function Criteria() {
   return (
     <section id="criterios" className="pad criteria">
       <small>
-        <i />O que revisamos
+        <i />
+        Estúdio Kubo Web
       </small>
       <h2>
-        De perto<span>.</span>
+        Nosso olhar<span>.</span>
       </h2>
       {[
-        ["Forma", "Cor, fotografia e tipografia com o conteúdo real da marca."],
-        ["Resposta", "Carregamento, áreas de toque e navegação por teclado."],
+        ["Forma", "Partimos das imagens, da voz e das escolhas de cada marca."],
+        [
+          "Uso",
+          "Testamos a leitura, o toque e o teclado desde o primeiro protótipo.",
+        ],
         [
           "Percurso",
           "Do anúncio ao contato, testamos cada ação separadamente.",
@@ -441,10 +451,30 @@ function Method() {
         </div>
         <aside aria-live="polite">
           <div key={i}>
-            <div aria-hidden="true" className={"phase phase" + i}>
-              {[0, 1, 2, 3, 4].map((j) => (
-                <span key={j} />
-              ))}
+            <div aria-hidden="true" className={"blueprint step" + i}>
+              <div className="draft">
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+              </div>
+              {i > 0 && (
+                <div className="sample">
+                  <img loading="lazy" src="/materia/s0.webp" alt="" />
+                  <strong>Vereda</strong>
+                </div>
+              )}
+              {i > 1 && (
+                <img
+                  loading="lazy"
+                  src="/materia/v0.webp"
+                  alt=""
+                  className="mini-screen"
+                />
+              )}
+              {i === 3 && <code>&lt;main&gt;　 /　 &lt;article&gt;</code>}
+              {i === 4 && <small>Vereda　 /　 Conceito</small>}
             </div>
             <h3>{steps[i][1]}</h3>
             <p>{steps[i][2]}</p>
@@ -456,6 +486,7 @@ function Method() {
 }
 function Contact({ topic }: { topic?: string }) {
   const [error, set] = useState(false);
+  const [prepared, prepare] = useState(false);
   return (
     <footer id="contato" className="pad">
       <div className="cols">
@@ -484,6 +515,7 @@ function Contact({ topic }: { topic?: string }) {
               set(true);
               return;
             }
+            prepare(true);
             window.open(
               wa +
                 "?text=" +
@@ -512,7 +544,10 @@ function Contact({ topic }: { topic?: string }) {
               name="brief"
               required
               maxLength={750}
-              onChange={() => set(false)}
+              onChange={() => {
+                set(false);
+                prepare(false);
+              }}
               placeholder="Qual é o seu objetivo?"
             />
           </label>
@@ -521,7 +556,16 @@ function Contact({ topic }: { topic?: string }) {
             Abrir no WhatsApp <A />
           </button>
           <span>Você revisa a mensagem antes de enviar.</span>
+          {prepared && (
+            <p role="status">
+              Mensagem preparada. Confirme o envio no WhatsApp.
+            </p>
+          )}
         </form>
+      </div>
+      <div className="signature-end" aria-hidden="true">
+        <Mark />
+        <img src="/signature/word.svg" alt="" />
       </div>
       <div className="foot">
         <Logo />
@@ -537,7 +581,8 @@ function Service({ n }: { n: number }) {
   const s = S[n];
   return (
     <>
-      <section className="pad intro">
+      <section className={"pad intro service-cover cover" + n}>
+        <Concept n={n} />
         <a className="under" href="/servicos">
           ← Serviços
         </a>
@@ -552,7 +597,7 @@ function Service({ n }: { n: number }) {
         </a>
       </section>
       <section className="pad cols study">
-        <Concept n={n} />
+        {n === 2 ? <Concept n={n} /> : <Devices n={[1, 2, 0, 0][n]} />}
         <div>
           <small>Exemplo conceitual</small>
           <p>{s[5]}</p>
@@ -635,7 +680,9 @@ function Case({ n }: { n: number }) {
           <small>Conceito autoral</small>
         </div>
       </div>
-      <Devices n={n} />
+      <div className="case-art" style={{ viewTransitionName: "work-" + w[1] }}>
+        <Devices n={n} />
+      </div>
       <article className="pad story">
         <h2>{w[3]}</h2>
         <div className="cols">
@@ -910,8 +957,8 @@ export default function Studio({ path }: { path: string }) {
       };
       Promise.allSettled([
         document.fonts.load("500 24px Kubo"),
-        document.querySelector("picture img") instanceof HTMLImageElement
-          ? (document.querySelector("picture img") as HTMLImageElement).decode()
+        document.querySelector(".metal img") instanceof HTMLImageElement
+          ? (document.querySelector(".metal img") as HTMLImageElement).decode()
           : Promise.resolve(),
       ]).then(ready);
 
@@ -979,6 +1026,9 @@ export default function Studio({ path }: { path: string }) {
         title={names[u]}
         path={u}
         description={
+          (home
+            ? "Sites premium, landing pages, gestão de anúncios e aplicativos. Estúdio digital em Praia Grande, SP, com atendimento em todo o Brasil."
+            : "") ||
           S[i]?.[4] ||
           W[j]?.[5] ||
           names[u] +
@@ -997,10 +1047,10 @@ export default function Studio({ path }: { path: string }) {
           <>
             <Hero />
             <Manifest />
-            <Projects />
             <Services />
-            <Criteria />
+            <Projects />
             <Method />
+            <Criteria />
           </>
         ) : i >= 0 ? (
           <Service n={i} />

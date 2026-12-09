@@ -1,6 +1,6 @@
 # Kubo Web
 
-> Estúdio digital especializado em criação de sites profissionais, landing pages, lojas virtuais e Google Ads para negócios no Brasil. Atendimento online e contato direto pelo WhatsApp.
+> Estúdio digital especializado em criação de sites profissionais, landing pages, aplicativos e gestão de anúncios para negócios no Brasil. Atendimento online e contato direto pelo WhatsApp.
 
 A Kubo Web desenvolve projetos sob medida com foco em posicionamento, clareza, experiência responsiva e conversão. O portfólio público prioriza trabalhos reais que podem ser abertos e conferidos.
 
@@ -20,6 +20,7 @@ A Kubo Web desenvolve projetos sob medida com foco em posicionamento, clareza, e
 
 - [Sites Institucionais](/servicos/sites-institucionais): Sites profissionais para empresas e profissionais.
 - [Landing Pages](/servicos/landing-pages): Páginas para campanhas, ofertas e geração de contatos.
+- [Aplicativos](/servicos/aplicativos): Design de produto e desenvolvimento.
 - [Loja Virtual](/servicos/loja-virtual): Projetos de e-commerce conforme o escopo do negócio.
 - [Google Ads](/servicos/anuncios): Estruturação e acompanhamento de campanhas.
 

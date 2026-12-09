@@ -643,3 +643,6 @@
     font-size: 10px;
   }
 }
+@supports (content-visibility:auto) {
+ .kw.front :is(.criteria,footer) {content-visibility:auto;contain-intrinsic-size:auto 60vw}
+}

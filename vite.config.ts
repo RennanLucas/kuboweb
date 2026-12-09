@@ -171,7 +171,7 @@ export default defineConfig(({ mode }) => ({
     rollupOptions: {
       output: {
         manualChunks: {
-          "vendor-react": ["react", "react-dom"],
+          "vendor-react": ["react", "react-dom", "react/jsx-runtime"],
           "vendor-router": ["react-router-dom"],
           "vendor-motion": ["framer-motion"],
           "vendor-radix": [

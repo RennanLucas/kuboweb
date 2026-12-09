@@ -1,5 +1,5 @@
 import { Study } from "./Studies";
-import { Objeto } from "./Objeto";
+import { Aperture } from "./Aperture";
 import { Mark } from "./Mark";
 import { useRef, useState, useEffect } from "react";
 import { services as S, cases as W, steps } from "./content";
@@ -9,6 +9,7 @@ import { cidades } from "../data/cidades";
 import { questions, getRecommendation } from "./quiz";
 import "./studio.css";
 import "./v5.css";
+import "./aperture.css";
 const m = "/materia/",
   wa = "https://wa.me/5511932197334";
 const names: Record<string, string> = {
@@ -76,7 +77,7 @@ function Header() {
   return (
     <>
       <header>
-        <Logo />
+        <div className="studio-sign"><Logo /><img aria-hidden="true" alt="" src="/signature/word.svg" /></div>
         <nav>
           <a href="/portfolio">Projetos</a>
           <a href="/servicos">Serviços</a>
@@ -96,21 +97,14 @@ function Header() {
           <b />
         </button>
       </header>
-      <dialog ref={ref} aria-label="Navegação">
+      <dialog className="atlas" ref={ref} aria-label="Navegação">
         <div>
           <Logo />
           <button onClick={closeMenu}>Fechar ×</button>
         </div>
-        <figure aria-hidden="true" key={active}>
-          <img
-            src={
-              m +
-              ["../signature/0", "s3", "s1", "final", "s2", "s0"][active] +
-              ".webp"
-            }
-            alt=""
-          />
-        </figure>
+        <aside aria-hidden="true" className="menu-aperture">
+          <img src="/apertura/wide.webp" alt="" style={{transform: `translateY(${active * -2}%) scale(${1 + active * .07})`}} />
+        </aside>
         <nav>
           {[
             ["Início", "/"],
@@ -129,8 +123,8 @@ function Header() {
               style={{ animationDelay: index * 45 + "ms" }}
               onClick={() => ref.current?.close()}
             >
-              <small>0{index + 1}</small>
-              {n}
+              
+              <span>{n}</span>
               <A />
             </a>
           ))}
@@ -140,110 +134,6 @@ function Header() {
         </a>
       </dialog>
     </>
-  );
-}
-function Hero() {
-  const [f, set] = useState(0);
-  const [mobile, setMobile] = useState(
-    () => matchMedia("(max-width:680px) and (orientation:portrait)").matches,
-  );
-  useEffect(() => {
-    const media = matchMedia("(max-width:680px) and (orientation:portrait)");
-    const check = () => setMobile(media.matches);
-    media.addEventListener("change", check);
-    return () => media.removeEventListener("change", check);
-  }, []);
-  return (
-    <section
-      id="inicio"
-      className="hero"
-      onKeyDown={(e) => {
-        if (e.key === "Escape") set(0);
-        if (e.key === "ArrowRight") set((v) => (v + 1) % (W.length + 1));
-        if (e.key === "ArrowLeft") set((v) => (v + W.length) % (W.length + 1));
-      }}
-    >
-      {!f && <Objeto />}
-      {f > 0 && (
-        <a
-          key={f}
-          className="reel"
-          href={"/portfolio/" + W[f - 1][1]}
-          aria-label={"Ver projeto " + W[f - 1][0]}
-        >
-          {mobile ? (
-            <img
-              className="reelMobile"
-              src={m + "mvb"[f - 1] + "0.webp"}
-              alt=""
-            />
-          ) : (
-            <video
-              muted
-              playsInline
-              autoPlay={!matchMedia("(prefers-reduced-motion: reduce)").matches}
-              poster={m + (f === 1 ? "s3" : "show" + (f - 2)) + ".webp"}
-              src={m + (f === 1 ? "mare" : "tour" + (f - 2)) + ".mp4"}
-            />
-          )}
-        </a>
-      )}
-      {!f && (
-        <div className="mast">
-          <small>
-            <i />
-            Estúdio digital independente
-          </small>
-          <h1 aria-label="Kubo Web">
-            <span>Kubo</span>
-            <span>
-              Web<span className="point">.</span>
-            </span>
-          </h1>
-          <p>
-            Design e desenvolvimento de sites,
-            <br />
-            aplicativos e campanhas digitais.
-          </p>
-        </div>
-      )}
-      {f > 0 && <h1 className="sr-only">Kubo Web</h1>}
-      <div className="base">
-        <div className="plate" aria-live="polite">
-          {f ? (
-            <>
-              <small>{W[f - 1][2]}</small>
-              <strong>{W[f - 1][0]}</strong>
-            </>
-          ) : (
-            <>
-              <small>Praia Grande, SP</small>
-              <span>Brasil　 /　 24° S</span>
-            </>
-          )}
-        </div>
-        <a href={f ? "/portfolio/" + W[f - 1][1] : "#projetos"}>
-          <A />
-          {f ? "Abrir projeto" : "Ver projetos"}
-        </a>
-        <div className="frames">
-          <small aria-live="polite">
-            0{f + 1} / 0{W.length + 1}
-          </small>
-          {[-1, 1].map((d) => (
-            <button
-              key={d}
-              onClick={() =>
-                set((v) => (v + d + W.length + 1) % (W.length + 1))
-              }
-              aria-label={d === 1 ? "Próximo destaque" : "Destaque anterior"}
-            >
-              <A />
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 function Manifest() {
@@ -444,7 +334,7 @@ function Method() {
           {steps.map(([n], j) => (
             <button key={n} aria-pressed={i === j} onClick={() => set(j)}>
               <small>0{j + 1}</small>
-              {n}
+              <span>{n}</span>
               <A />
             </button>
           ))}
@@ -947,26 +837,6 @@ export default function Studio({ path }: { path: string }) {
     home = u === "/";
   useEffect(() => {
     const clean = new AbortController();
-    const opening = document.getElementById("opening");
-    if (opening) {
-      const ready = () => {
-        opening.classList.add("done");
-        opening.addEventListener("transitionend", () => opening.remove(), {
-          once: true,
-        });
-      };
-      Promise.allSettled([
-        document.fonts.load("500 24px Kubo"),
-        document.querySelector(".metal img") instanceof HTMLImageElement
-          ? (document.querySelector(".metal img") as HTMLImageElement).decode()
-          : Promise.resolve(),
-      ]).then(ready);
-
-      document.addEventListener("pointerdown", ready, {
-        once: true,
-        signal: clean.signal,
-      });
-    }
     if (location.hash)
       requestAnimationFrame(() =>
         document.getElementById(location.hash.slice(1))?.scrollIntoView(),
@@ -1045,7 +915,7 @@ export default function Studio({ path }: { path: string }) {
         )}
         {home ? (
           <>
-            <Hero />
+            <Aperture />
             <Manifest />
             <Services />
             <Projects />

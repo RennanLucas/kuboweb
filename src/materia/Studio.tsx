@@ -1,4 +1,5 @@
 import { Study } from "./Studies";
+import { ProjectScene, ServiceSpread } from "./Campaigns";
 import { Aperture } from "./Aperture";
 import { Mark } from "./Mark";
 import { useRef, useState, useEffect } from "react";
@@ -10,6 +11,7 @@ import { questions, getRecommendation } from "./quiz";
 import "./studio.css";
 import "./v5.css";
 import "./aperture.css";
+import "./mastercraft.css";
 const m = "/materia/",
   wa = "https://wa.me/5511932197334";
 const names: Record<string, string> = {
@@ -97,7 +99,7 @@ function Header() {
           <b />
         </button>
       </header>
-      <dialog className="atlas" ref={ref} aria-label="Navegação">
+      <dialog className="atlas" onCancel={e=>{e.preventDefault(); closeMenu()}} ref={ref} aria-label="Navegação">
         <div>
           <Logo />
           <button onClick={closeMenu}>Fechar ×</button>
@@ -117,7 +119,7 @@ function Header() {
             <a
               key={u}
               href={u}
-              aria-current={location.pathname === u ? "page" : undefined}
+              aria-current={location.pathname === u ? "page" : u !== "/" && location.pathname.startsWith(u + "/") ? "location" : undefined}
               onFocus={() => preview(index)}
               onMouseEnter={() => preview(index)}
               style={{ animationDelay: index * 45 + "ms" }}
@@ -130,7 +132,7 @@ function Header() {
           ))}
         </nav>
         <a className="menu-contact" href={wa}>
-          WhatsApp　+55 11 93219-7334 ↗︎
+          WhatsApp +55 11 93219-7334 ↗︎
         </a>
       </dialog>
     </>
@@ -185,9 +187,9 @@ function Concept({ n }: { n: number }) {
           <small>
             {
               [
-                "ARQUITETURA　/　CASA 01",
-                "Conheça a fórmula　↗︎",
-                "CORRIDA　/　 BUSCA + SOCIAL",
+                "ARQUITETURA / CASA 01",
+                "Conheça a fórmula ↗︎",
+                "CORRIDA /  BUSCA + SOCIAL",
               ][n]
             }
           </small>
@@ -197,48 +199,10 @@ function Concept({ n }: { n: number }) {
   );
 }
 function Services() {
-  const [n, select] = useState(0);
-  const current = S[n];
-  return (
-    <section className="pad services" id="servicos">
-      <div className="line">
-        <h2>Serviços</h2>
-        <small>0{n + 1}　/　04</small>
-      </div>
-      <div className="service-stage">
-        <div
-          className="service-index"
-          role="group"
-          aria-label="Escolha um serviço"
-        >
-          {S.map(([name, slug], i) => (
-            <button
-              type="button"
-              key={slug}
-              aria-pressed={n === i}
-              aria-controls="example"
-              onClick={() => select(i)}
-            >
-              <small>0{i + 1}</small>
-              {name}
-              <A />
-            </button>
-          ))}
-        </div>
-        <div id="example" aria-live="polite">
-          <div key={n}>
-            <Concept n={n} />
-            <small>Estudo conceitual · {current[2]}</small>
-            <h3>{current[3]}</h3>
-            <p>{current[4]}</p>
-            <a href={"/servicos/" + current[1]} className="under">
-              {current[9]} <A />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="servicos" className="service-book">
+    <div className="book-heading"><h2>Serviços</h2><p>Quatro formas de construir sua presença digital.</p></div>
+    {S.map((s,n)=><ServiceSpread key={s[1]} n={n}/>)}
+  </section>;
 }
 function Devices({ n }: { n: number }) {
   return (
@@ -260,36 +224,10 @@ function Devices({ n }: { n: number }) {
   );
 }
 function Projects() {
-  return (
-    <section id="projetos" className="pad projects">
-      <div className="line">
-        <h2>
-          Projetos <em>selecionados</em>
-        </h2>
-        <small>03 estudos autorais</small>
-      </div>
-      <div className="gallery">
-        {W.map(([name, slug, tag], n) => (
-          <a href={"/portfolio/" + slug} key={slug}>
-            <div
-              className="work-art"
-              style={{ viewTransitionName: "work-" + slug }}
-            >
-              <Devices n={n} />
-            </div>
-            <div className="cap">
-              <div>
-                <h3>{name}</h3>
-                <p>{tag}</p>
-              </div>
-              <small>Conceito autoral</small>
-              <A />
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-  );
+  return <section id="projetos" className="campaign-book">
+    <div className="book-heading"><h2>Projetos <em>selecionados</em></h2><p>Três estudos autorais do estúdio.</p></div>
+    {W.map((w,n)=><ProjectScene key={w[1]} n={n}/>)}
+  </section>;
 }
 function Criteria() {
   return (
@@ -363,8 +301,8 @@ function Method() {
                   className="mini-screen"
                 />
               )}
-              {i === 3 && <code>&lt;main&gt;　 /　 &lt;article&gt;</code>}
-              {i === 4 && <small>Vereda　 /　 Conceito</small>}
+              {i === 3 && <code>&lt;main&gt;  /  &lt;article&gt;</code>}
+              {i === 4 && <small>Vereda  /  Conceito</small>}
             </div>
             <h3>{steps[i][1]}</h3>
             <p>{steps[i][2]}</p>
@@ -471,21 +409,7 @@ function Service({ n }: { n: number }) {
   const s = S[n];
   return (
     <>
-      <section className={"pad intro service-cover cover" + n}>
-        <Concept n={n} />
-        <a className="under" href="/servicos">
-          ← Serviços
-        </a>
-        <h1>{s[0]}</h1>
-        <div className="cols">
-          <h2>{s[3]}</h2>
-          <p>{s[4]}</p>
-        </div>
-        <a className="btn" href="#contato">
-          {s[9]}
-          <A />
-        </a>
-      </section>
+      <ServiceSpread n={n} detail/>
       <section className="pad cols study">
         {n === 2 ? <Concept n={n} /> : <Devices n={[1, 2, 0, 0][n]} />}
         <div>
@@ -529,7 +453,7 @@ function Mare() {
         <small>Roteiros salvos · {saved.length}</small>
       </div>
       <section>
-        <small>UBATUBA　 /　 0{n + 1} DE 03</small>
+        <small>UBATUBA  /  0{n + 1} DE 03</small>
         <h2>{["Praia do Félix", "Itamambuca", "Praia da Almada"][n]}</h2>
         <p>
           {
@@ -560,19 +484,7 @@ function Case({ n }: { n: number }) {
     poster = m + (n ? "show" + (n - 1) : "mare") + ".webp";
   return (
     <>
-      <div className="pad intro">
-        <a href="/portfolio" className="under">
-          ← Projetos
-        </a>
-        <h1>{w[0]}</h1>
-        <div className="line">
-          <p>{w[2]}</p>
-          <small>Conceito autoral</small>
-        </div>
-      </div>
-      <div className="case-art" style={{ viewTransitionName: "work-" + w[1] }}>
-        <Devices n={n} />
-      </div>
+      <ProjectScene n={n} detail/>
       <article className="pad story">
         <h2>{w[3]}</h2>
         <div className="cols">

@@ -1,12 +1,22 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Mark } from "./Mark";
 
+import { MetalFilm } from "./MetalFilm";
+
 export function Aperture() {
+  const [paused, pause] = useState(false);
   const scene = useRef<HTMLElement>(null);
   useEffect(() => {
     const stage = scene.current!;
-    // The same mark takes over on the first React paint. Input is never gated.
-    document.getElementById("aperture-seed")?.remove();
+    const seed = document.getElementById("aperture-seed");
+    const image = stage.querySelector("picture img") as HTMLImageElement;
+    let live = true;
+    const reveal = () => {
+      if (!live) return;
+      seed?.remove();
+      stage.classList.add("plate-ready");
+    };
+    image.decode().then(reveal,reveal);
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     let frame = 0;
     const position = () => {
@@ -24,6 +34,7 @@ export function Aperture() {
     stage.addEventListener("pointermove", pointer);
     window.addEventListener("scroll", scroll, {passive:true});
     return () => {
+      live = false;
       cancelAnimationFrame(frame);
       stage.removeEventListener("pointermove", pointer);
       window.removeEventListener("scroll", scroll);
@@ -35,14 +46,16 @@ export function Aperture() {
         <source media="(max-width:680px) and (orientation:portrait)" srcSet="/apertura/tall.webp"/>
         <img src="/apertura/wide.webp" fetchPriority="high" alt="" />
       </picture>
+      <MetalFilm paused={paused}/>
     </div>
     <div className="ap-axis" aria-hidden="true"><Mark /></div>
     <div className="ap-type">
-      <h1 id="aperture-title"><span>Estúdio</span> <em>digital.</em></h1>
-      <p>Design e engenharia para a web.</p>
+      <h1 id="aperture-title"><span>Design sob</span> <em>medida.</em></h1>
+      <p>Estúdio de design e engenharia digital.</p>
     </div>
     <div className="ap-foot">
       <p>Websites, landing pages,<br/>aplicativos e gestão de Ads.</p>
+      <button className="film-control" type="button" aria-pressed={paused} onClick={() => pause(!paused)}>{paused ? "Retomar cena" : "Pausar cena"}</button>
       <a href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
     </div>
   </section>;

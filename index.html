@@ -158,6 +158,14 @@
   </head>
 
   <body>
+    <style>
+      html.first-aperture body{background:#171d19}
+      #aperture-seed svg{overflow:visible}
+      #aperture-seed path{transform-box:fill-box;transform-origin:center;animation:assemble .75s cubic-bezier(.18,.72,.2,1) both}
+      #aperture-seed path:nth-child(2){--x:70%;--y:-90%}
+      #aperture-seed path:nth-child(3){--x:90%;--y:80%}
+      @keyframes assemble{from{transform:translate(var(--x,-110%),var(--y,10%)) scaleX(.3);opacity:.3}}
+    </style>
     <div id="root"></div>
     <script>
       if (location.pathname === '/' && !location.hash) {
@@ -173,7 +181,7 @@
           const emblem = document.createElement('div');
           emblem.id = 'aperture-seed'; emblem.setAttribute('aria-hidden','true');
           emblem.innerHTML = '<svg width="54" viewBox="0 0 58 52" fill="#d5e9b0"><path d="M0 8 16 0V44L0 52Z"/><path d="M19 18 36 1H56L19 38Z"/><path d="M24 38 34 28 57 51H37Z"/></svg>';
-          emblem.style.cssText = 'position:absolute;inset:0 0 auto;height:100svh;display:grid;place-items:center;background:#171d19;z-index:2;pointer-events:none';
+          emblem.style.cssText = 'position:absolute;inset:0 0 auto;height:100svh;display:grid;place-items:center;background:transparent;z-index:2;pointer-events:none';
           document.body.append(emblem);
           setTimeout(() => emblem.remove(), 4000);
         }

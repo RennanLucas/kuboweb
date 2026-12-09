@@ -9,7 +9,7 @@ A Kubo Web desenvolve projetos sob medida com foco em posicionamento, clareza, e
 - [Início](/): Apresentação do estúdio, trabalhos selecionados, serviços, processo e investimento.
 - [Sobre](/sobre): Posicionamento e forma de trabalho.
 - [Serviços](/servicos): Visão geral dos serviços oferecidos.
-- [Portfólio](/portfolio): Projetos publicados e verificáveis.
+- [Portfólio](/portfolio): Estudos autorais de produto e interface.
 - [Diagnóstico](/diagnostico): Diagnóstico da presença digital do negócio.
 - [FAQ](/faq): Perguntas frequentes sobre escopo e atendimento.
 - [Contato](/contato): Canais de atendimento e orçamento.
@@ -26,5 +26,7 @@ A Kubo Web desenvolve projetos sob medida com foco em posicionamento, clareza, e
 ## Portfólio
 
 - [Maré](/portfolio/mare): conceito autoral de turismo.
+- [Vereda](/portfolio/vereda): conceito de arquitetura.
+- [Sálvia](/portfolio/salvia): conceito de cosméticos.
 
 A Kubo Web não publica métricas de clientes, faturamento, avaliações ou resultados sem uma fonte verificável associada ao projeto.

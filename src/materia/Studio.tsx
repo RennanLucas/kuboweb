@@ -1,3 +1,6 @@
+import { Study } from "./Studies";
+import { Objeto } from "./Objeto";
+import { Mark } from "./Mark";
 import { useRef, useState, useEffect } from "react";
 import { services as S, cases as W, steps } from "./content";
 import SEO from "../components/SEO";
@@ -44,14 +47,31 @@ const A = () => (
 function Logo() {
   return (
     <a href="/" className="logo" aria-label="Kubo Web, início">
-      <svg width="52" height="36" viewBox="0 0 52 36" fill="currentColor">
-        <path d="M0 2h11v32H0zM14 16 28 2h14L26 18l16 16H28L14 20zM37 16 51 2v14l-2 2 2 2v14L37 20z" />
-      </svg>
+      <Mark />
     </a>
   );
 }
 function Header() {
   const ref = useRef<HTMLDialogElement>(null);
+  const [active, preview] = useState(0);
+  const closeMenu = () => {
+    const node = ref.current;
+    if (!node) return;
+    if (
+      !node.animate ||
+      matchMedia("(prefers-reduced-motion:reduce)").matches
+    ) {
+      node.close();
+      return;
+    }
+    node
+      .animate([{ clipPath: "inset(0)" }, { clipPath: "inset(0 0 100%)" }], {
+        duration: 270,
+        easing: "ease-in-out",
+      })
+      .finished.then(() => node.close())
+      .catch(() => node.close());
+  };
   return (
     <>
       <header>
@@ -78,8 +98,14 @@ function Header() {
       <dialog ref={ref} aria-label="Navegação">
         <div>
           <Logo />
-          <button onClick={() => ref.current?.close()}>Fechar ×</button>
+          <button onClick={closeMenu}>Fechar ×</button>
         </div>
+        <figure aria-hidden="true" key={active}>
+          <img
+            src={m + ["k", "s3", "s1", "final", "s2", "s0"][active] + ".webp"}
+            alt=""
+          />
+        </figure>
         <nav>
           {[
             ["Início", "/"],
@@ -88,45 +114,75 @@ function Header() {
             ["Estúdio", "/sobre"],
             ["Diagnóstico", "/diagnostico"],
             ["Contato", "#contato"],
-          ].map(([n, u]) => (
-            <a key={u} href={u} onClick={() => ref.current?.close()}>
+          ].map(([n, u], index) => (
+            <a
+              key={u}
+              href={u}
+              aria-current={location.pathname === u ? "page" : undefined}
+              onFocus={() => preview(index)}
+              onMouseEnter={() => preview(index)}
+              style={{ animationDelay: index * 45 + "ms" }}
+              onClick={() => ref.current?.close()}
+            >
+              <small>0{index + 1}</small>
               {n}
               <A />
             </a>
           ))}
         </nav>
+        <a className="menu-contact" href={wa}>
+          WhatsApp　+55 11 93219-7334 ↗︎
+        </a>
       </dialog>
     </>
   );
 }
 function Hero() {
   const [f, set] = useState(0);
+  const [mobile, setMobile] = useState(
+    () => matchMedia("(max-width:680px) and (orientation:portrait)").matches,
+  );
+  useEffect(() => {
+    const media = matchMedia("(max-width:680px) and (orientation:portrait)");
+    const check = () => setMobile(media.matches);
+    media.addEventListener("change", check);
+    return () => media.removeEventListener("change", check);
+  }, []);
   return (
     <section
       id="inicio"
       className="hero"
-      onKeyDown={e => {
-        if(e.key==="Escape") set(0)
-        if(e.key==="ArrowRight") set(v=>(v+1)%(W.length+1))
-        if(e.key==="ArrowLeft") set(v=>(v+W.length)%(W.length+1))
-      }}
-      onPointerMove={(e) => {
-        if (
-          e.pointerType === "mouse" &&
-          !matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
-          e.currentTarget.style.setProperty(
-            "--dx",
-            (e.clientX / innerWidth - 0.5) * 21 + "px",
-          );
+      onKeyDown={(e) => {
+        if (e.key === "Escape") set(0);
+        if (e.key === "ArrowRight") set((v) => (v + 1) % (W.length + 1));
+        if (e.key === "ArrowLeft") set((v) => (v + W.length) % (W.length + 1));
       }}
     >
-      {f > 0 && <a key={f} className="reel" href={"/portfolio/"+W[f-1][1]} aria-label={"Ver projeto "+W[f-1][0]}>
-        <img className="reelMobile" src={m+"mhc"[f-1]+"0.webp"} alt="" />
-        <video muted playsInline autoPlay={!matchMedia("(prefers-reduced-motion: reduce)").matches}
-          poster={m+(f===1?"s3":"p"+(f-2))+".webp"}
-          src={m+(f===1?"mare":"case"+(f-2))+".mp4"} />
-      </a>}
+      {!f && <Objeto />}
+      {f > 0 && (
+        <a
+          key={f}
+          className="reel"
+          href={"/portfolio/" + W[f - 1][1]}
+          aria-label={"Ver projeto " + W[f - 1][0]}
+        >
+          {mobile ? (
+            <img
+              className="reelMobile"
+              src={m + "mvb"[f - 1] + "0.webp"}
+              alt=""
+            />
+          ) : (
+            <video
+              muted
+              playsInline
+              autoPlay={!matchMedia("(prefers-reduced-motion: reduce)").matches}
+              poster={m + (f === 1 ? "s3" : "show" + (f - 2)) + ".webp"}
+              src={m + (f === 1 ? "mare" : "tour" + (f - 2)) + ".mp4"}
+            />
+          )}
+        </a>
+      )}
       <picture>
         <source media="(max-width:680px)" srcSet={m + "km.webp"} />
         <img src={m + "k.webp"} fetchPriority="high" alt="" />
@@ -137,29 +193,48 @@ function Hero() {
           Web<sup>™</sup>
         </span>
       </h1>
+      {!f && (
+        <div className="edition" aria-hidden="true">
+          K—01　 /　 Matéria
+        </div>
+      )}
       <div className="base">
         <div>
           <small>
             <i />
-            {f ? W[f-1][2] : "Estúdio digital independente"}
+            {f ? W[f - 1][2] : "Estúdio digital independente"}
           </small>
           <p>
-            {f ? <><strong>{W[f-1][0]}</strong><br/>{W[f-1][3]}</> : <>Sites, landing pages e aplicativos.<br/>Gestão de campanhas de mídia paga.</>}
+            {f ? (
+              <>
+                <strong>{W[f - 1][0]}</strong>
+                <br />
+                {W[f - 1][3]}
+              </>
+            ) : (
+              <>
+                Sites, landing pages e aplicativos.
+                <br />
+                Gestão de campanhas de mídia paga.
+              </>
+            )}
           </p>
         </div>
-        <a href={f ? "/portfolio/"+W[f-1][1] : "#projetos"}>
+        <a href={f ? "/portfolio/" + W[f - 1][1] : "#projetos"}>
           <A />
           {f ? "Abrir projeto" : "Ver projetos"}
         </a>
         <div className="frames">
-          <small aria-live="polite">0{f + 1} / 0{W.length+1}</small>
+          <small aria-live="polite">
+            0{f + 1} / 0{W.length + 1}
+          </small>
           {[-1, 1].map((d) => (
             <button
               key={d}
-              onClick={() => set(v => (v+d+W.length+1)%(W.length+1))}
-              aria-label={
-                d === 1 ? "Próximo destaque" : "Destaque anterior"
+              onClick={() =>
+                set((v) => (v + d + W.length + 1) % (W.length + 1))
               }
+              aria-label={d === 1 ? "Próximo destaque" : "Destaque anterior"}
             >
               <A />
             </button>
@@ -196,6 +271,13 @@ function Concept({ n }: { n: number }) {
   return (
     <div aria-hidden="true" className={"concept cn" + n}>
       <img loading="lazy" src={m + "s" + n + ".webp"} alt="" />
+      {n === 2 && (
+        <div className="bars">
+          {[28, 44, 39, 61, 54, 82, 75, 93].map((v) => (
+            <b key={v} style={{ height: v + "%" }} />
+          ))}
+        </div>
+      )}
       {n === 3 ? (
         <div className="mini">
           <em>Maré</em>
@@ -213,7 +295,7 @@ function Concept({ n }: { n: number }) {
             {
               [
                 "ARQUITETURA　/　CASA 01",
-                "Conheça a fórmula　↗",
+                "Conheça a fórmula　↗︎",
                 "CORRIDA　/　 BUSCA + SOCIAL",
               ][n]
             }
@@ -224,24 +306,45 @@ function Concept({ n }: { n: number }) {
   );
 }
 function Services() {
+  const [n, select] = useState(0);
+  const current = S[n];
   return (
     <section className="pad services" id="servicos">
       <div className="line">
         <h2>Serviços</h2>
-        <small>Estudos conceituais / 01—04</small>
+        <small>0{n + 1}　/　04</small>
       </div>
-      <div className="gallery">
-        {S.map(([name, slug, tag], n) => (
-          <a href={"/servicos/" + slug} key={slug}>
-            <Concept n={n} />
-            <div className="cap">
-              <small>0{n + 1}</small>
-              <h3>{name}</h3>
+      <div className="service-stage">
+        <div
+          className="service-index"
+          role="group"
+          aria-label="Escolha um serviço"
+        >
+          {S.map(([name, slug], i) => (
+            <button
+              type="button"
+              key={slug}
+              aria-pressed={n === i}
+              aria-controls="example"
+              onClick={() => select(i)}
+            >
+              <small>0{i + 1}</small>
+              {name}
               <A />
-            </div>
-            <p>{tag}</p>
-          </a>
-        ))}
+            </button>
+          ))}
+        </div>
+        <div id="example" aria-live="polite">
+          <div key={n}>
+            <Concept n={n} />
+            <small>Estudo conceitual · {current[2]}</small>
+            <h3>{current[3]}</h3>
+            <p>{current[4]}</p>
+            <a href={"/servicos/" + current[1]} className="under">
+              {current[9]} <A />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -256,11 +359,11 @@ function Devices({ n }: { n: number }) {
         </>
       ) : (
         <div className="monitor">
-          <img loading="lazy" src={m + "p" + (n - 1) + ".webp"} alt="" />
+          <img loading="lazy" src={m + "show" + (n - 1) + ".webp"} alt="" />
         </div>
       )}
       <div className="phone">
-        <img loading="lazy" src={m + "mhc"[n] + "0.webp"} alt="" />
+        <img loading="lazy" src={m + "mvb"[n] + "0.webp"} alt="" />
       </div>
     </div>
   );
@@ -270,9 +373,9 @@ function Projects() {
     <section id="projetos" className="pad projects">
       <div className="line">
         <h2>
-          Projeto <em>em destaque</em>
+          Projetos <em>selecionados</em>
         </h2>
-        <small>Projeto autoral</small>
+        <small>03 estudos autorais</small>
       </div>
       <div className="gallery">
         {W.map(([name, slug, tag], n) => (
@@ -283,7 +386,7 @@ function Projects() {
                 <h3>{name}</h3>
                 <p>{tag}</p>
               </div>
-              <small>{n ? "Projeto publicado" : "Conceito autoral"}</small>
+              <small>Conceito autoral</small>
               <A />
             </div>
           </a>
@@ -338,6 +441,11 @@ function Method() {
         </div>
         <aside aria-live="polite">
           <div key={i}>
+            <div aria-hidden="true" className={"phase phase" + i}>
+              {[0, 1, 2, 3, 4].map((j) => (
+                <span key={j} />
+              ))}
+            </div>
             <h3>{steps[i][1]}</h3>
             <p>{steps[i][2]}</p>
           </div>
@@ -357,9 +465,9 @@ function Contact({ topic }: { topic?: string }) {
             Contato
           </small>
           <h2>
-            Vamos
+            Seu próximo
             <br />
-            <em>conversar?</em>
+            <em>projeto.</em>
           </h2>
           <a className="under" href={wa}>
             +55 11 93219-7334 <A />
@@ -448,6 +556,16 @@ function Service({ n }: { n: number }) {
         <div>
           <small>Exemplo conceitual</small>
           <p>{s[5]}</p>
+          {n !== 2 ? (
+            <a
+              className="under"
+              href={"/portfolio/" + ["vereda", "salvia", "", "mare"][n]}
+            >
+              Explorar o projeto <A />
+            </a>
+          ) : (
+            <div className="funnel">Busca → Anúncio → Página → Contato</div>
+          )}
         </div>
       </section>
       <section className="pad delivery">
@@ -504,7 +622,7 @@ function Mare() {
 }
 function Case({ n }: { n: number }) {
   const w = W[n],
-    poster = m + (n ? "p" + (n - 1) : "mare") + ".webp";
+    poster = m + (n ? "show" + (n - 1) : "mare") + ".webp";
   return (
     <>
       <div className="pad intro">
@@ -514,7 +632,7 @@ function Case({ n }: { n: number }) {
         <h1>{w[0]}</h1>
         <div className="line">
           <p>{w[2]}</p>
-          <small>{n ? "Projeto publicado" : "Conceito autoral"}</small>
+          <small>Conceito autoral</small>
         </div>
       </div>
       <Devices n={n} />
@@ -537,7 +655,7 @@ function Case({ n }: { n: number }) {
           preload="none"
           poster={poster}
           aria-label={"Demonstração silenciosa de " + w[0]}
-          src={m + (n ? "case" + (n - 1) : "mare") + ".mp4"}
+          src={m + (n ? "tour" + (n - 1) : "mare") + ".mp4"}
         />
         <div className="cols">
           <div>
@@ -561,7 +679,7 @@ function Case({ n }: { n: number }) {
           {[0, 1].map((i) => (
             <img
               key={i}
-              src={m + "mhc"[n] + i + ".webp"}
+              src={m + "mvb"[n] + i + ".webp"}
               loading="lazy"
               alt={"Tela móvel " + (i + 1) + " de " + w[0]}
             />
@@ -576,9 +694,13 @@ function Case({ n }: { n: number }) {
             <Mare />
           </>
         )}
-        <a className="line next" href="/servicos">
-          <small>Conheça o estúdio</small>
-          <h2>Serviços ↗</h2>
+        {n > 0 && <Study n={n} />}
+        <a
+          className="line next"
+          href={"/portfolio/" + W[(n + 1) % W.length][1]}
+        >
+          <small>Próximo projeto</small>
+          <h2>{W[(n + 1) % W.length][0]} ↗︎</h2>
         </a>
       </article>
     </>
@@ -628,13 +750,13 @@ function Quiz() {
               <p key={pt}>— {pt}</p>
             ))}
             <a href={r.href} className="under">
-              Conhecer o serviço ↗
+              Conhecer o serviço ↗︎
             </a>
             <a
               className="btn"
               href={wa + "?text=" + encodeURIComponent(r.whatsapp)}
             >
-              Falar no WhatsApp ↗
+              Falar no WhatsApp ↗︎
             </a>
             <button
               className="under"
@@ -730,11 +852,11 @@ function Extra({ u }: { u: string }) {
           <div className="directory">
             {filtered.map((c) => (
               <a key={c.slug} href={"/criacao-de-sites-" + c.slug}>
-                {c.nome} · {c.uf} ↗
+                {c.nome} · {c.uf} ↗︎
               </a>
             ))}
             {!filtered.length && (
-              <a href="#contato">Não encontrou? Converse com o estúdio ↗</a>
+              <a href="#contato">Não encontrou? Converse com o estúdio ↗︎</a>
             )}
           </div>
         </>
@@ -761,10 +883,10 @@ function Extra({ u }: { u: string }) {
             ))}
           </div>
           <a href="/diagnostico" className="under">
-            Fazer o diagnóstico ↗
+            Fazer o diagnóstico ↗︎
           </a>
           <a href="#contato" className="btn">
-            Solicitar proposta ↗
+            Solicitar proposta ↗︎
           </a>
         </>
       )}
@@ -777,19 +899,79 @@ export default function Studio({ path }: { path: string }) {
     j = W.findIndex((w) => u === "/portfolio/" + w[1]),
     home = u === "/";
   useEffect(() => {
+    const clean = new AbortController();
+    const opening = document.getElementById("opening");
+    if (opening) {
+      const ready = () => {
+        opening.classList.add("done");
+        opening.addEventListener("transitionend", () => opening.remove(), {
+          once: true,
+        });
+      };
+      Promise.allSettled([
+        document.fonts.load("500 24px Kubo"),
+        document.querySelector("picture img") instanceof HTMLImageElement
+          ? (document.querySelector("picture img") as HTMLImageElement).decode()
+          : Promise.resolve(),
+      ]).then(ready);
+
+      document.addEventListener("pointerdown", ready, {
+        once: true,
+        signal: clean.signal,
+      });
+    }
     if (location.hash)
       requestAnimationFrame(() =>
         document.getElementById(location.hash.slice(1))?.scrollIntoView(),
       );
+
+    const opts = { signal: clean.signal };
+    const fine = matchMedia(
+      "(pointer:fine) and (prefers-reduced-motion:no-preference)",
+    );
+    if (fine.matches) {
+      document
+        .querySelectorAll<HTMLElement>(
+          ".start,.frames button,footer form button",
+        )
+        .forEach((el) => {
+          el.addEventListener(
+            "pointermove",
+            (e) => {
+              const b = el.getBoundingClientRect();
+              el.style.translate =
+                (e.clientX - b.left - b.width / 2) * 0.11 +
+                "px " +
+                (e.clientY - b.top - b.height / 2) * 0.17 +
+                "px";
+            },
+            opts,
+          );
+          el.addEventListener(
+            "pointerleave",
+            () => (el.style.translate = ""),
+            opts,
+          );
+        });
+      document
+        .querySelectorAll<HTMLElement>(".projects .gallery a")
+        .forEach((el) => {
+          el.addEventListener(
+            "pointermove",
+            (e) => {
+              const b = el.getBoundingClientRect();
+              el.style.setProperty("--mx", e.clientX - b.left + "px");
+              el.style.setProperty("--my", e.clientY - b.top + "px");
+            },
+            opts,
+          );
+        });
+    }
+    return () => clean.abort();
   }, [path]);
-  if (
-    u === "/portfolio/mare" &&
-    new URLSearchParams(location.search).has("demo")
-  )
+  if (j >= 0 && new URLSearchParams(location.search).has("demo"))
     return (
-      <div className="kw demo">
-        <Mare />
-      </div>
+      <div className="kw demo">{j === 0 ? <Mare /> : <Study n={j} />}</div>
     );
   return (
     <div className={"kw " + (home ? "front" : "inside")} id="topo">
@@ -830,10 +1012,10 @@ export default function Studio({ path }: { path: string }) {
           <>
             <Services />
             <div className="other pad">
-              <a href="/servicos/loja-virtual">Loja virtual ↗</a>
-              <a href="/manutencao">Manutenção ↗</a>
+              <a href="/servicos/loja-virtual">Loja virtual ↗︎</a>
+              <a href="/manutencao">Manutenção ↗︎</a>
               <a href="/guia/investimento-site-profissional">
-                Guia de investimento ↗
+                Guia de investimento ↗︎
               </a>
             </div>
           </>

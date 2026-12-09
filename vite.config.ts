@@ -15,6 +15,8 @@ type SeoRoute = {
 const staticSeoRoutes: SeoRoute[] = [
   {"path": "/servicos/aplicativos", "title": "Aplicativos | Kubo Web", "description": "Aplicativos. Conheça o processo de design e desenvolvimento da Kubo Web."},
   {"path": "/portfolio/mare", "title": "Maré — Conceito de turismo | Kubo Web", "description": "Maré — Conceito de turismo. Conheça o processo de design e desenvolvimento da Kubo Web."},
+  {"path": "/portfolio/vereda", "title": "Vereda — Arquitetura | Kubo Web", "description": "Vereda — Arquitetura. Conheça o processo de design e desenvolvimento da Kubo Web."},
+  {"path": "/portfolio/salvia", "title": "Sálvia — Cosméticos | Kubo Web", "description": "Sálvia — Cosméticos. Conheça o processo de design e desenvolvimento da Kubo Web."},
 
   {
     path: "/sobre",
@@ -29,7 +31,7 @@ const staticSeoRoutes: SeoRoute[] = [
   {
     path: "/portfolio",
     title: "Portfólio | Kubo Web",
-    description: "Conheça Maré, um projeto autoral da Kubo Web para descobrir e guardar roteiros no litoral.",
+    description: "Conheça os estudos de turismo, arquitetura e cosméticos da Kubo Web.",
   },
   {
     path: "/diagnostico",
@@ -126,6 +128,7 @@ const routeSeoHtmlPlugin = (): Plugin => ({
   closeBundle() {
     const distDir = path.resolve(__dirname, "dist");
     const baseHtml = readFileSync(path.join(distDir, "index.html"), "utf8");
+    writeFileSync(path.join(distDir, "index.html"), baseHtml.replace("<!-- Canonical is set per-route via src/components/SEO.tsx -->", '<link rel="canonical" href="https://www.kuboweb.com.br/" />'),"utf8");
     const cidadesSrc = readFileSync(path.resolve(__dirname, "src/data/cidades.ts"), "utf8");
 
     const cityRoutes: SeoRoute[] = Array.from(

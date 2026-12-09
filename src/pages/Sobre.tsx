@@ -316,11 +316,11 @@ const Sobre = () => {
 
             <div className="grid gap-5">
               {[
-                { number: '01', title: 'Helena Ávila', subtitle: 'Psicoterapia · Projeto publicado', href: 'https://www.helenaavilapsi.com.br/', bg: '#f0ede7' },
-                { number: '02', title: 'Cristiano Ávila', subtitle: 'Website profissional · Projeto publicado', href: 'https://cristiano-avila-site.vercel.app/', bg: '#e8effb' },
+                { number: '01', title: 'Vereda', subtitle: 'Arquitetura · Estudo autoral', href: '/portfolio/vereda', bg: '#f0ede7' },
+                { number: '02', title: 'Sálvia', subtitle: 'Website profissional · Estudo autoral', href: '/portfolio/salvia', bg: '#e8effb' },
               ].map((project) => (
                 <a key={project.title} href={project.href} target="_blank" rel="noopener noreferrer" className="group flex min-h-[240px] flex-col justify-between rounded-[30px] border border-black/[0.06] p-6 transition-all hover:-translate-y-1 hover:shadow-[0_24px_65px_rgba(8,17,31,.07)] md:p-7" style={{ backgroundColor: project.bg }}>
-                  <div className="flex items-center justify-between"><span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-black/[0.28]">Live project · {project.number}</span><span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 text-[#08111f]"><ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span></div>
+                  <div className="flex items-center justify-between"><span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-black/[0.28]">Estudo · {project.number}</span><span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/70 text-[#08111f]"><ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span></div>
                   <div><h3 className="text-3xl font-heading font-semibold tracking-[-0.05em] text-[#08111f]">{project.title}</h3><p className="mt-2 text-xs font-medium text-[#08111f]/[0.42]">{project.subtitle}</p></div>
                 </a>
               ))}

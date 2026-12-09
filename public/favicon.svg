@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kubo Web">
-  <rect width="64" height="64" rx="15" fill="#07101f"/>
-  <path d="M32 8 53 19.2 32 30.2 11 19.2 32 8Z" fill="#9bbdff"/>
-  <path d="M11 20.7 31 31.2V54L11 43.1V20.7Z" fill="#f7fbff"/>
-  <path d="M33 31.2 53 20.7V43.1L33 54V31.2Z" fill="#2a61dc"/>
-  <path d="M23.7 23.2v13.1" fill="none" stroke="#07101f" stroke-width="3" stroke-linecap="round"/>
-  <path d="m27 29.6 7.1-6m-7.1 6 7.5 6.5" fill="none" stroke="#07101f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#151812"/><g transform="translate(12 14)"><path fill="#cff579" d="M0 8 15 0V44L0 52Z"/><path fill="#cff579" d="M19 18 36 1H56L19 38Z"/><path fill="#cff579" d="M24 38 34 28 57 51H37Z"/></g></svg>

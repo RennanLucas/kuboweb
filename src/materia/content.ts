@@ -60,6 +60,28 @@ export const cases = [
     "Estudo de experiência e protótipo navegável. Roteiros ilustrativos.",
     "",
   ],
+  [
+    "Vereda",
+    "vereda",
+    "Arquitetura · Website",
+    "Uma casa contada pela luz.",
+    "Como apresentar a relação entre o jardim e os espaços internos sem cobrir a fotografia com informações?",
+    "A imagem ocupa a primeira tela. Um memorial abre sobre a fachada e mantém a casa em vista.",
+    "Letras compactas e linhas finas acompanham os vãos da arquitetura. No celular, o enquadramento privilegia o pátio.",
+    "Estudo autoral de direção de arte e navegação para um escritório de arquitetura.",
+    "",
+  ],
+  [
+    "Sálvia",
+    "salvia",
+    "Cosméticos · Landing page",
+    "O frasco, a luz e a fórmula.",
+    "Como apresentar a composição de um óleo corporal sem interromper a descoberta do produto?",
+    "A mesma ação abre os ingredientes e devolve o visitante à coleção. No celular, fica junto ao polegar.",
+    "A fotografia em tons de âmbar ocupa uma metade da tela. O texto sobre fundo de papel ganha espaço próprio na outra.",
+    "Conceito de marca e página de lançamento. Produto e composição ilustrativos.",
+    "",
+  ],
 ];
 export const steps = [
   [

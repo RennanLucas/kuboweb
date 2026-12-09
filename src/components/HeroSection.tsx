@@ -9,19 +9,19 @@ const whatsappUrl =
 
 const projects = [
   {
-    id: "helena",
-    title: "Helena Ávila",
-    eyebrow: "Psicoterapia · projeto publicado",
-    domain: "helenaavilapsi.com.br",
-    url: "https://www.helenaavilapsi.com.br/",
+    id: "vereda",
+    title: "Vereda",
+    eyebrow: "Arquitetura · estudo autoral",
+    domain: "kuboweb.com.br/portfolio/vereda",
+    url: "/portfolio/vereda",
     accent: "#b8c9be",
   },
   {
-    id: "cristiano",
-    title: "Cristiano Ávila",
-    eyebrow: "Website profissional · projeto publicado",
-    domain: "cristiano-avila-site.vercel.app",
-    url: "https://cristiano-avila-site.vercel.app/",
+    id: "salvia",
+    title: "Sálvia",
+    eyebrow: "Website profissional · estudo autoral",
+    domain: "kuboweb.com.br/portfolio/salvia",
+    url: "/portfolio/salvia",
     accent: "#78a7ff",
   },
 ] as const;
@@ -192,7 +192,7 @@ const HeroSection = () => {
             whileHover={{ y: -4 }}
             className="absolute -right-2 bottom-6 z-30 hidden max-w-[280px] rounded-[24px] border border-white/[0.11] bg-[#0d1727]/92 p-5 shadow-[0_28px_90px_rgba(0,0,0,.38)] backdrop-blur-2xl md:block lg:-right-8"
           >
-            <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[#91b5ff]">Live project</p>
+            <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[#91b5ff]">Estudo</p>
             <p className="mt-2 text-lg font-heading font-semibold tracking-[-0.035em] text-white">{project.title}</p>
             <p className="mt-2 text-xs leading-5 text-white/[0.36]">Abra o site real. Sem case inventado, sem imagem genérica.</p>
             <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-white/[0.72]">Abrir projeto <ArrowUpRight className="h-3.5 w-3.5" /></span>

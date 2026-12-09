@@ -25,6 +25,14 @@
   ],
   "rewrites": [
     {
+      "source": "/portfolio/vereda",
+      "destination": "/portfolio/vereda/index.html"
+    },
+    {
+      "source": "/portfolio/salvia",
+      "destination": "/portfolio/salvia/index.html"
+    },
+    {
       "source": "/servicos/aplicativos",
       "destination": "/servicos/aplicativos/index.html"
     },

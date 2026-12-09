@@ -1,12 +1,12 @@
 {
   "name": "Kubo Web",
   "short_name": "Kubo Web",
-  "description": "Web design studio para sites profissionais, landing pages, lojas virtuais e Google Ads no Brasil.",
+  "description": "Estúdio digital de sites, aplicativos e mídia paga.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#07101f",
-  "theme_color": "#07101f",
+  "background_color": "#151812",
+  "theme_color": "#151812",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -17,9 +17,11 @@ void main(){
   vec2 delta=p-.5;
   float angle=atan(delta.y,delta.x);
   float wave=sin(3.*angle+clock*.67)+.42*sin(6.*angle-clock*.48);
-  float bend=.028*wave+.048*depth*sin(2.*angle+.4);
+  float exitTurn=smoothstep(.05,.68,depth);
+  float bend=.028*wave+exitTurn*(.34+.22*sin(2.*angle+.4));
   float c=cos(bend),s=sin(bend);
   p=.5+mat2(c,-s,s,c)*delta*(1.+.028*sin(angle*3.-clock*.48))+gaze*.008;
+  p=mix(p, .5+(p-.5)*.74+vec2(.08,-.05),exitTurn);
   vec4 metal=texture2D(plate,p);
   float sheen=pow(.5+.5*cos(angle*2.-clock*.58-depth*2.+p.y*2.),7.);
   metal.rgb*=.89+.24*sheen;
@@ -77,7 +79,11 @@ export function MetalFilm({ paused }: { paused: boolean }) {
     function size(){
       const w=canvas.clientWidth,h=canvas.clientHeight;
       if(!w || !h || !image.naturalWidth)return;
-      const scale=Math.min(1,1440/w,1100/h);canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+      const scale=Math.min(1,1440/w,1100/h);const width=Math.round(w*scale),height=Math.round(h*scale);
+      if(canvas.width!==width || canvas.height!==height){
+        canvas.classList.remove('lit');
+        canvas.width=width;canvas.height=height;
+      }
       ctx.viewport(0,0,canvas.width,canvas.height);
       const ratio=(w/h)/(image.naturalWidth/image.naturalHeight);
       ctx.uniform2f(crop,Math.min(1,ratio),Math.min(1,1/ratio));
@@ -88,7 +94,7 @@ export function MetalFilm({ paused }: { paused: boolean }) {
       size();ready=true;schedule();
     }
     function pointer(e:PointerEvent){if(e.pointerType==='mouse'){lookX=e.clientX/innerWidth-.5;lookY=e.clientY/innerHeight-.5}}
-    function refresh(){canvas.classList.toggle('lit',!motion.matches && ready);schedule()}
+    function refresh(){if(motion.matches)canvas.classList.remove('lit');schedule()}
     function lost(){ready=false;canvas.classList.remove('lit')}
     const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()});observer.observe(stage);
     const resize=new ResizeObserver(size);resize.observe(canvas);

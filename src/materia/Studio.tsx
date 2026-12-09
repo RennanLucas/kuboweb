@@ -1,5 +1,6 @@
 import { Study } from "./Studies";
 import { ProjectScene, ServiceSpread } from "./Campaigns";
+import { Alloy } from "./Alloy";
 import { Aperture } from "./Aperture";
 import { Mark } from "./Mark";
 import { useRef, useState, useEffect } from "react";
@@ -12,6 +13,7 @@ import "./studio.css";
 import "./v5.css";
 import "./aperture.css";
 import "./mastercraft.css";
+import "./forge.css";
 const m = "/materia/",
   wa = "https://wa.me/5511932197334";
 const names: Record<string, string> = {
@@ -141,6 +143,10 @@ function Header() {
 function Manifest() {
   return (
     <section className="pad manifest" id="estudio">
+      <aside className="matrix-proof" aria-hidden="true">
+        <div className="proof-screen"><b>Kubo Web</b><span>Forma <em>digital.</em></span><i/></div>
+        <div className="proof-profile"><Alloy/></div>
+      </aside>
       <small>
         <i />
         Praia Grande · SP
@@ -392,6 +398,7 @@ function Contact({ topic }: { topic?: string }) {
         </form>
       </div>
       <div className="signature-end" aria-hidden="true">
+        <div className="signature-strata"/>
         <Mark />
         <img src="/signature/word.svg" alt="" />
       </div>

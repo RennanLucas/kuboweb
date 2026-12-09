@@ -1,0 +1,73 @@
+.kw .forge{display:block;height:158svh;min-height:820px;overflow:clip;background:#141916}
+.kw .forge-frame{position:sticky;top:0;height:100svh;min-height:470px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 51% 38%,#485445,#232c24 43%,#121914 84%)}
+.kw .forge:after{display:none}
+.kw .forge-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#101611bb,transparent 20%,transparent 83%,#10161177)}
+.kw .forge .ap-optics{inset:-8%;opacity:calc(.16 + var(--depth)*.62);filter:saturate(.72);transform:scale(calc(1.25 + var(--depth)*.17)) rotate(calc(-10deg + var(--depth)*14deg))}
+.kw .forge .forge-billet{position:absolute;top:46%;left:50%;width:min(45vw,75svh);aspect-ratio:1;transform:translate(calc(-50% + var(--look)),calc(-50% + var(--depth)*9%)) scale(calc(1 + var(--depth)*.78));z-index:1;pointer-events:none}
+.kw .alloy{position:absolute;inset:0}
+.kw .alloy img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;filter:drop-shadow(0 12px 14px #0c140f66)}
+.kw .forge-billet img{--dx:-62%;--dy:-34%;--angle:-34deg;transform:translate(calc(var(--dx)*var(--depth)),calc(var(--dy)*var(--depth))) rotate(calc(var(--angle)*var(--depth)))}
+.kw .forge-billet img:nth-child(2){--dx:55%;--dy:-43%;--angle:22deg}
+.kw .forge-billet img:nth-child(3){--dx:52%;--dy:44%;--angle:-21deg}
+.kw .forge .ap-type{position:absolute;inset:0;transform:none;pointer-events:none}
+.kw .forge .ap-type h1{position:absolute;top:45%;left:var(--g);right:var(--g);display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(64px,11.9vw,220px);line-height:.9;letter-spacing:-.087em;transform:translateY(-50%)}
+.kw .forge .ap-type h1 span{transform:translateY(calc(var(--depth)*-.40em))}
+.kw .forge .ap-type h1 em{transform:translateY(calc(var(--depth)*.46em))}
+.kw .forge .ap-type p{position:absolute;top:75%;width:100%;font-size:clamp(15px,1.35vw,22px)}
+.kw .forge .ap-foot{z-index:3}
+.kw.front .manifest{display:grid;grid-template-columns:1fr 1fr;gap:3vw;padding-top:clamp(90px,11vw,170px);align-items:center;background:linear-gradient(165deg,#bcc2b5 0,#e6e8df 36%,#f2f2ec 75%)}
+.kw.front .manifest:before{inset:0;background:linear-gradient(165deg,#283128 0%,transparent 16%);mask:none;opacity:.6}
+.kw.front .manifest>small{grid-column:1/-1}
+.kw .matrix-proof{position:relative;min-width:0;aspect-ratio:1.2;perspective:800px;grid-column:1;grid-row:2;isolation:isolate;overflow:hidden}
+.kw.front .manifest>div{grid-column:2;grid-row:2}
+.kw.front .manifest h2{font-size:clamp(46px,6.5vw,106px);line-height:.98}
+.kw .proof-screen{display:flex;flex-direction:column;justify-content:space-between;align-items:start;position:absolute;inset:12% 6% 16%;padding:6%;background:linear-gradient(145deg,#252f28,#445141 60%,#20281e);color:#eff3e9;box-shadow:0 12px 25px #2f352d40;transform:rotateY(-14deg) rotateZ(-4deg);border:1px solid #bac2b6;border-radius:5px}
+.kw .proof-screen b{font-size:12px}
+.kw .proof-screen span{font-size:clamp(27px,4vw,72px);letter-spacing:-.075em;line-height:1}
+.kw .proof-screen i{width:35%;height:1px;background:#c6d1be}
+.kw .proof-profile{position:absolute;right:-5%;bottom:6%;width:54%;aspect-ratio:1;transform:rotate(14deg)}
+.kw .signature-end{position:relative;isolation:isolate;padding-block:clamp(50px,10vw,155px);overflow:clip}
+.kw .signature-end>svg,.kw .signature-end>img{position:relative;z-index:1}
+.kw .signature-strata{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 23% 72%,#69825366,transparent 60%)}
+.kw .signature-strata:before,.kw .signature-strata:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(117deg,#dbe6cd88 0 1px,#2c372b88 2px 5px,transparent 6px 12px);clip-path:polygon(0 7%,54% 0,24% 38%,0 65%)}
+.kw .signature-strata:after{transform:rotate(180deg)}
+@media(prefers-reduced-motion:no-preference){
+.first-aperture .forge.plate-ready .alloy img{animation:press-alloy .95s var(--e) backwards}
+@keyframes press-alloy{from{translate:calc(var(--dx)*.7) calc(var(--dy)*.7);rotate:var(--angle);filter:brightness(1.7)}}
+.kw .forge:not(.plate-ready) .ap-type h1,.kw .forge:not(.plate-ready) .ap-type p{animation:none}
+@supports(animation-timeline:view()){
+.kw .proof-screen{animation:sheet linear both;animation-timeline:view();animation-range:entry 0% cover 46%}
+@keyframes sheet{from{transform:rotateY(-53deg) rotateZ(-12deg);clip-path:polygon(0 0,70% 0,30% 100%,0 100%)}to{transform:rotateY(-7deg) rotateZ(-3deg);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+.kw .proof-profile{animation:stamping linear both;animation-timeline:view();animation-range:entry 0% cover 53%}
+@keyframes stamping{from{translate:-35% -24%;rotate:-22deg}to{translate:0 0;rotate:0deg}}
+.kw .signature-end{animation:none}
+.kw .signature-strata{animation:press-lines linear both;animation-timeline:view();animation-range:entry 5% entry 95%}
+@keyframes press-lines{from{transform:scaleX(.7) scaleY(1.7);filter:brightness(.5)}to{transform:none;filter:brightness(1.2)}}
+}}
+@media(max-width:680px){
+.kw .forge{height:140svh;min-height:740px}
+.kw .forge .forge-billet{top:38%;width:min(89vw,48svh)}
+.kw .forge .ap-type h1{top:65%;justify-content:center;gap:.1em;font-size:clamp(50px,15.4vw,98px)}
+.kw .forge .ap-type h1 em{margin-left:0}
+.kw .forge .ap-type p{top:69%;font-size:15px}
+.kw .forge .ap-foot .film-control{bottom:calc(100% + 1px)}
+.kw.front .manifest{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding-top:50px}
+.kw .matrix-proof{aspect-ratio:1.65}
+.kw .proof-screen{inset:4% 12% 10% 2%}
+.kw .proof-profile{width:40%;right:4%}
+.kw .signature-end{padding-block:64px}
+}
+@media(prefers-reduced-motion:reduce){.kw .forge{height:100svh;min-height:510px}.kw .forge-frame{position:relative}.kw .forge .ap-optics{opacity:.24}}
+.kw .forge-frame{width:100%}
+.kw .forge-backup{display:none}
+.kw .missing-alloy .forge-backup{position:absolute;inset:15%;display:grid;place-items:center;color:#c9d8b2}
+.kw .missing-alloy .forge-backup svg{width:76%}
+.kw .missing-alloy .alloy{visibility:hidden}
+.kw.front{overflow:clip}
+.kw .proof-screen em{color:inherit}
+.kw .signature-strata{mask-image:linear-gradient(transparent,#000 23%,#000 82%,transparent)}
+.kw .signature-strata:before,.kw .signature-strata:after{background:repeating-linear-gradient(117deg,#7a8675 0px,#e1e8d7 1px,#84957c 2px,#2c372b 4px,transparent 7px 12px)}
+@media(max-width:680px){.kw .forge .ap-type h1{gap:.19em}}
+html:has(.forge),body:has(.forge){overflow-x:clip}
+.kw.front .proof-screen em{color:#e1eadb}
+@media(min-width:681px){.kw .forge .forge-billet{width:min(39vw,69svh)}}

@@ -20,6 +20,8 @@ const SEO = ({ title, description, path = "/", noindex = false, jsonLd }: SEOPro
 
   if (path.startsWith("/servicos/") && path !== "/servicos") {
     breadcrumbItems.push({ name: "Serviços", url: `${SITE_URL}/servicos` });
+  } else if (path.startsWith("/portfolio/")) {
+    breadcrumbItems.push({ name: "Projetos", url: `${SITE_URL}/portfolio` });
   } else if (path.startsWith("/criacao-de-sites-")) {
     breadcrumbItems.push({ name: "Atendimento", url: `${SITE_URL}/atendimento` });
   }

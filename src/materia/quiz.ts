@@ -46,6 +46,7 @@ export const questions = [
         label: "Atrair tráfego com Google Ads",
         detail: "Já tenho uma oferta e quero avaliar campanhas de pesquisa.",
       },
+      { value: "app", label: "Criar um aplicativo ou sistema", detail: "Quero digitalizar uma rotina, oferecer um produto ou conectar processos." },
     ],
   },
   {
@@ -136,6 +137,15 @@ export const getRecommendation = (answers: AnswerMap): Recommendation => {
   const priority = answers.priority;
   const presence = answers.presence;
 
+  if (goal === "app") {
+    return {
+      title: "Aplicativos", eyebrow: "Recomendação principal",
+      description: "Seu projeto pede uma experiência digital própria. Vamos identificar a tarefa central, os perfis de usuário e o que precisa estar na primeira versão.",
+      price: "Sob orçamento", href: "/servicos/aplicativos",
+      whatsapp: "Olá, fiz o diagnóstico da Kubo Web e a recomendação foi Aplicativos. Quero conversar sobre minha ideia e os fluxos necessários.",
+      points: ["Mapeamento de fluxos e usuários", "Protótipo navegável", "Arquitetura e integrações conforme escopo", "Validação em diferentes telas"],
+    };
+  }
   if (goal === "sell" || payment === "yes" || priority === "operation") {
     return {
       title: "Loja Virtual",

@@ -115,7 +115,7 @@ const withRouteSeo = (sourceHtml: string, route: SeoRoute) => {
     `<link rel="alternate" hreflang="x-default" href="${url}" />`,
   );
   html = html.replace(
-    "    <!-- Canonical is set per-route via src/components/SEO.tsx -->",
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>|    <!-- Canonical is set per-route via src\/components\/SEO\.tsx -->/,
     `    <link rel="canonical" href="${url}" />\n\n    <!-- Canonical is also refreshed client-side via src/components/SEO.tsx -->`,
   );
 

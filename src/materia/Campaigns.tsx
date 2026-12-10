@@ -43,6 +43,7 @@ export function ProjectFilm({n}:{n:number}){
     const v=ref.current!;
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     let viewed=false;
+    if (typeof IntersectionObserver === "undefined") return;
     const observer=new IntersectionObserver(([entry])=>{
       if(!entry.isIntersecting){v.pause();return}
       if(!viewed && !motion.matches && !(navigator as Navigator & {connection?:{saveData:boolean}}).connection?.saveData){
@@ -54,7 +55,7 @@ export function ProjectFilm({n}:{n:number}){
     return ()=>{observer.disconnect();motion.removeEventListener('change',reduce);v.pause()};
   },[]);
   return <div className={'project-film film-'+n}>
-    <video ref={ref} muted playsInline preload="none" poster={assets+(n?'show'+(n-1):'mare')+'.webp'} src={assets+file+'.mp4'} onPlay={()=>setPlay(true)} onPause={()=>setPlay(false)} aria-label={'Navegação no conceito '+cases[n][0]}/>
+    <video ref={ref} muted playsInline preload="none" poster={assets+(n?'show'+(n-1):'mare')+'.webp'} src={assets+file+'.mp4'} onPlay={()=>setPlay(true)} onPause={()=>setPlay(false)} onEnded={()=>setPlay(false)} aria-label={'Navegação no conceito '+cases[n][0]}/>
     <button type="button" onClick={()=>{const v=ref.current!;if(v.paused)void v.play().catch(()=>{});else v.pause()}} aria-label={(play?"Pausar":"Reproduzir")+" vídeo de "+cases[n][0]}>{play?"Ⅱ":"▷"}</button>
   </div>;
 }

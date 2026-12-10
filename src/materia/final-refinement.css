@@ -1,0 +1,54 @@
+/* Final editorial layer: keep the original palette and materials; each route has a clear opening, rhythm and action. */
+.kw .editorial-index,.kw .contact-edition{isolation:isolate;background:#18231c;color:#edf1e7;padding:clamp(26px,4vw,68px) var(--g) clamp(40px,6vw,92px)}
+.kw .index-kicker{display:flex;justify-content:space-between;gap:1rem;border-block:1px solid #91a38966;padding:13px 0;text-transform:uppercase;letter-spacing:.12em;font:500 clamp(10px,1vw,13px)/1.4 Kubo,sans-serif;color:#c9d4c0}
+.kw .index-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(22px,5vw,80px);padding:clamp(45px,7vw,115px) 0}
+.kw .index-hero h1,.kw .contact-copy h1{font:480 clamp(52px,8.1vw,146px)/.91 Kubo,sans-serif;letter-spacing:-.077em;margin:0;text-wrap:balance}
+.kw .index-hero h1 em,.kw .contact-copy h1 em{display:block;font:400 1em/.98 Serifa,serif;color:#c8dcb0;letter-spacing:-.065em}
+.kw .index-hero p,.kw .contact-copy p{font-size:clamp(16px,1.5vw,23px);line-height:1.48;max-width:36ch;color:#d1ddce;margin:1.5rem 0 0}
+.kw .index-collage{position:relative;aspect-ratio:1.15;min-width:0;isolation:isolate;background:radial-gradient(ellipse at 48% 42%,#72816b,#253329 72%);overflow:hidden;border:1px solid #abbda35e}
+.kw .index-print{position:absolute;object-fit:cover;border:1px solid #d4e4cd55;box-shadow:0 18px 32px #101a15a0}
+.kw .print-0{width:69%;height:67%;left:8%;top:8%;transform:rotate(-6deg)}
+.kw .print-1{width:52%;height:47%;right:5%;top:33%;transform:rotate(8deg)}
+.kw .print-2{width:42%;height:40%;left:17%;bottom:5%;transform:rotate(-2deg)}
+.kw .index-projects .index-collage{background:radial-gradient(ellipse at center,#62736a,#263c36 75%)}
+.kw .index-services .print-0{object-fit:contain;background:#283b2d}
+.kw .index-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid #93a88c70}
+.kw .index-projects .index-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kw .index-links a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:68px;padding:12px 14px;border-right:1px solid #93a88c55;transition:background .25s,color .25s}
+.kw .index-links a:last-child{border-right:0}.kw .index-links a:is(:hover,:focus-visible){background:#c8dcb0;color:#19271d}
+.kw .index-links small{font-size:11px;opacity:.85}.kw .index-links .arrow{width:15px}
+.kw .contact-cover{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,80px);min-height:clamp(420px,49vw,730px);border-bottom:1px solid #91a38966}
+.kw .contact-copy small{display:block;color:#bdcdb7;text-transform:uppercase;letter-spacing:.14em;margin-bottom:clamp(22px,4vw,48px)}
+.kw .contact-jump{display:inline-flex;align-items:center;gap:2rem;border-bottom:1px solid #c4d4bc;padding:16px 0;margin-top:1.5rem;min-height:48px}
+.kw .contact-jump .arrow,.kw .contact-email .arrow{width:17px}
+.kw .contact-art{position:relative;isolation:isolate;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#4f624f,#1a271e 72%)}
+.kw .contact-art img{position:relative;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 18px 15px #09150d80)}
+.kw .contact-orbit{position:absolute;width:91%;height:91%;border:1px solid #c2d3b94d;border-radius:50%;transform:rotate(-28deg) scaleY(.78)}
+.kw .contact-orbit.second{transform:rotate(46deg) scaleY(.83)}
+.kw .contact-art span{position:absolute;bottom:5%;left:5%;font-size:10px;letter-spacing:.15em;color:#c3d1bc}
+.kw .contact-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);padding-top:clamp(28px,5vw,70px)}
+.kw .contact-index>div{border-top:1px solid #91a38966;padding-top:18px}
+.kw .contact-index small{font-size:11px;color:#c7d9bd;letter-spacing:.11em}
+.kw .contact-index h2{font-size:clamp(25px,3vw,45px);line-height:1.07;letter-spacing:-.05em;margin:.7em 0 .4em}
+.kw .contact-index p{color:#d1ddce;line-height:1.5;max-width:32ch}
+.kw .contact-email{display:flex;gap:.5em;align-items:center;width:fit-content;max-width:100%;overflow-wrap:anywhere;font-size:clamp(14px,1.4vw,20px);margin:14px 0;min-height:44px}
+.kw footer .foot{flex-wrap:wrap;gap:12px 22px}
+.kw .atelier-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.4rem}
+.kw .atelier-actions .hero-brief{font-size:clamp(13px,1.1vw,16px);border-color:#b8cbb66b}
+.kw .index-links a,.kw .contact-jump,.kw .contact-email,.kw .atlas nav a,.kw footer a{outline-offset:5px}
+.kw :is(.index-links a,.contact-jump,.contact-email):focus-visible{outline:2px solid #d2e6ba}
+.kw .kw .option,.kw .option{min-height:54px}
+.kw .book-heading>p{max-width:38ch;text-wrap:pretty}
+.kw .spread-copy,.kw .campaign-title,.kw .contact-copy{min-width:0}
+.kw .spread-copy :is(h1,h3),.kw .campaign-title :is(h1,h3){overflow-wrap:normal;text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){
+ .kw .index-print{transition:transform .65s cubic-bezier(.2,.75,.23,1)}
+ .kw .index-collage:hover .print-0{transform:translate(-2%,-2%) rotate(-9deg)}
+ .kw .index-collage:hover .print-1{transform:translate(3%,-1%) rotate(11deg)}
+ .kw .index-collage:hover .print-2{transform:translate(-2%,3%) rotate(-4deg)}
+ .kw .index-hero>div:first-child,.kw .contact-copy{animation:kw-editorial-enter .62s cubic-bezier(.16,.75,.25,1) both}
+ @keyframes kw-editorial-enter{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:850px){.kw .index-links{grid-template-columns:repeat(2,minmax(0,1fr))}.kw .index-links a:nth-child(2){border-right:0}.kw .index-links a:nth-child(-n+2){border-bottom:1px solid #93a88c55}.kw .index-projects .index-links{grid-template-columns:1fr}.kw .index-projects .index-links a{border-right:0}.kw .index-hero h1,.kw .contact-copy h1{font-size:clamp(49px,9vw,90px)}}
+@media(max-width:680px){.kw .index-kicker span:last-child{display:none}.kw .index-hero,.kw .contact-cover{grid-template-columns:1fr;gap:24px;padding:38px 0}.kw .index-hero h1,.kw .contact-copy h1{font-size:clamp(45px,12vw,76px)}.kw .index-collage{aspect-ratio:1.38}.kw .contact-cover{min-height:0}.kw .contact-art{aspect-ratio:1.4}.kw .contact-index{grid-template-columns:1fr;gap:22px}.kw .index-links a{min-height:60px;padding:10px 8px;gap:7px;font-size:13px}.kw .index-links .arrow{width:12px}.kw .atelier-actions{gap:0 12px}.kw .atelier-actions .hero-brief{margin-top:.5rem}.kw .contact-email{min-height:44px}.kw footer .foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}}
+@media(max-width:360px){.kw .index-links{grid-template-columns:1fr}.kw .index-links a{border-right:0;border-bottom:1px solid #93a88c55}.kw .index-links a:last-child{border-bottom:0}}

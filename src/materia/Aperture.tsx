@@ -61,6 +61,7 @@ export function Aperture() {
             <p>Websites premium, landing pages, gestão de Ads e aplicativos.</p>
             <div className="atelier-actions">
               <a href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
+              <a className="hero-brief" href="/diagnostico">Encontrar minha solução <span aria-hidden="true">↗</span></a>
               <button className="film-control atelier-pause" type="button" aria-pressed={paused} onClick={() => pause(!paused)}>
                 {paused ? "Retomar cena" : "Pausar cena"}
               </button>

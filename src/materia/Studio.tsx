@@ -19,7 +19,10 @@ import "./forge.css";
 import "./atelier.css";
 import "./edition.css";
 import "./editorial.css";
+import "./final-refinement.css";
 const wa = "https://wa.me/5511932197334";
+const contactTopics = [...S.map(s => s[0]), "Loja virtual", "Manutenção"];
+const email = "contato.kuboweb@gmail.com";
 const names: Record<string, string> = {
   "/": "Kubo Web — Sites, aplicativos e gestão de anúncios",
   "/sobre": "Estúdio",
@@ -231,8 +234,10 @@ function Contact({ topic }: { topic?: string }) {
           <a className="under" href={wa}>
             +55 11 93219-7334 <A />
           </a>
+          <a className="contact-email" href={"mailto:" + email}>{email} <A /></a>
         </div>
         <form
+          data-studio-brief
           action={wa}
           onSubmit={(e) => {
             e.preventDefault();
@@ -245,6 +250,7 @@ function Contact({ topic }: { topic?: string }) {
               return;
             }
             prepare(true);
+            try { window._kw?.("whatsapp_click", "briefing_whatsapp"); } catch { /* Tracking must not interrupt contact. */ }
             window.open(
               wa +
                 "?text=" +
@@ -262,8 +268,8 @@ function Contact({ topic }: { topic?: string }) {
             O que você precisa?
             <select onChange={() => prepare(false)} name="topic" defaultValue={topic || ""}>
               <option value="">Quero conversar sobre uma ideia</option>
-              {S.map((s) => (
-                <option key={s[1]}>{s[0]}</option>
+              {contactTopics.map((topic) => (
+                <option key={topic}>{topic}</option>
               ))}
             </select>
           </label>
@@ -301,13 +307,43 @@ function Contact({ topic }: { topic?: string }) {
       </div>
       <div className="foot">
         <Logo />
+        <a href="/portfolio">Projetos</a>
+        <a href="/servicos">Serviços</a>
+        <a href="/sobre">Estúdio</a>
         <a href="/diagnostico">Diagnóstico</a>
         <a href="/faq">Dúvidas</a>
+        <a href="/contato">Contato</a>
         <a href="/atendimento">Atendimento</a>
         <a href="#topo">Voltar ao topo ↑</a>
       </div>
     </footer>
   );
+}
+function ContactIntro() {
+  return <section className="contact-edition pad" aria-labelledby="contact-heading">
+    <div className="contact-cover">
+      <div className="contact-copy"><small>Kubo Web / Contato</small>
+      <h1 id="contact-heading">Toda ideia começa <em>com uma conversa.</em></h1>
+      <p>Conte o que você quer construir. Organizamos o objetivo, o escopo e os próximos passos juntos.</p>
+      <a className="contact-jump" href="#contato">Apresentar meu projeto <A/></a></div>
+      <div className="contact-art" aria-hidden="true"><div className="contact-orbit"/><div className="contact-orbit second"/><img src="/atelier/anel-acetinado.webp" alt=""/><span>ESTÚDIO INDEPENDENTE · BR</span></div>
+    </div>
+    <div className="contact-index">
+      <div><small>01 / BRIEFING</small><h2>O que você tem em mente?</h2><p>Um objetivo, uma referência, uma dúvida. Não precisa ter tudo definido.</p></div>
+      <div><small>02 / DIREÇÃO</small><h2>Qual é o próximo passo?</h2><p>Conversamos sobre entregas, prazos e investimento antes de começar.</p></div>
+      <div><small>03 / DIAGNÓSTICO</small><h2>Ainda explorando?</h2><a className="under" href="/diagnostico">Encontrar o serviço ideal <A/></a></div>
+    </div>
+  </section>;
+}
+function EditorialIndex({kind}: {kind: "services" | "projects"}) {
+  const projects = kind === "projects";
+  const items = projects ? W : S;
+  return <section className={"editorial-index " + (projects ? "index-projects" : "index-services")} aria-labelledby="editorial-heading">
+    <div className="index-kicker"><span>KW / {projects ? "02" : "01"}</span><span>{projects ? "Caderno de projetos" : "Caderno de serviços"}</span><span>Estúdio independente</span></div>
+    <div className="index-hero"><div><h1 id="editorial-heading">{projects ? "Ideias em" : "Design que"} <em>{projects ? "movimento." : "resolve."}</em></h1><p>{projects ? "Três estudos autorais. Diferentes universos, a mesma atenção ao detalhe." : "Da presença digital à aquisição. Escolhemos a solução a partir do que seu negócio precisa."}</p></div>
+    <div className="index-collage" aria-hidden="true">{(projects ? ["/materia/mare.webp","/materia/show0.webp","/materia/show1.webp"] : ["/atelier/contour.webp","/atelier/luma.webp","/materia/mare.webp"]).map((src,i)=><img key={src} src={src} alt="" decoding="async" className={"index-print print-"+i}/>)}</div></div>
+    <nav aria-label={projects?"Índice de projetos":"Índice de serviços"} className="index-links">{items.map((item,i)=><a key={item[1]} href={(projects?"/portfolio/":"/servicos/")+item[1]}><small>0{i+1}</small><span>{item[0]}</span><A/></a>)}</nav>
+  </section>;
 }
 function Service({ n }: { n: number }) {
   const s = S[n];
@@ -688,7 +724,7 @@ export default function Studio({ path }: { path: string }) {
   }, [path]);
   if (j >= 0 && new URLSearchParams(location.search).has("demo"))
     return (
-      <div className="kw demo">{j === 0 ? <Mare /> : <Study n={j} />}</div>
+      <div className="kw demo"><SEO title={W[j][0] + " — Demonstração"} description="Protótipo conceitual da Kubo Web." path={u} noindex/>{j === 0 ? <Mare /> : <Study n={j} />}</div>
     );
   return (
     <div className={"kw " + (home ? "front" : "inside")} id="topo">
@@ -710,9 +746,7 @@ export default function Studio({ path }: { path: string }) {
       </a>
       <Header />
       <main id="principal">
-        {["/portfolio", "/servicos", "/contato"].includes(u) && (
-          <h1 className="sr-only">{names[u]}</h1>
-        )}
+        
         {home ? (
           <>
             <Aperture />
@@ -727,10 +761,10 @@ export default function Studio({ path }: { path: string }) {
         ) : j >= 0 ? (
           <Case n={j} />
         ) : u === "/portfolio" ? (
-          <Projects />
+          <><EditorialIndex kind="projects"/><Projects /></>
         ) : u === "/servicos" ? (
           <>
-            <Services />
+            <EditorialIndex kind="services"/><Services />
             <div className="other pad">
               <a href="/servicos/loja-virtual">Loja virtual ↗︎</a>
               <a href="/manutencao">Manutenção ↗︎</a>
@@ -766,11 +800,11 @@ export default function Studio({ path }: { path: string }) {
           </div>
         ) : u === "/diagnostico" ? (
           <Quiz />
-        ) : u === "/contato" ? null : (
+        ) : u === "/contato" ? <ContactIntro /> : (
           <Extra u={u} />
         )}
       </main>
-      <Contact topic={S[i]?.[0]} />
+      <Contact topic={S[i]?.[0] || (u === "/servicos/loja-virtual" ? "Loja virtual" : u === "/manutencao" ? "Manutenção" : undefined)} />
     </div>
   );
 }

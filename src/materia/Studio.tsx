@@ -90,9 +90,9 @@ function Header() {
       <header>
         <div className="studio-sign"><Logo /><img aria-hidden="true" alt="" src="/signature/word.svg" /></div>
         <nav>
-          <a href="/portfolio">Projetos</a>
-          <a href="/servicos">Serviços</a>
-          <a href="/sobre">Estúdio</a>
+          <a href="/portfolio" aria-current={location.pathname.startsWith("/portfolio")?"page":undefined}>Projetos</a>
+          <a href="/servicos" aria-current={location.pathname.startsWith("/servicos")?"page":undefined}>Serviços</a>
+          <a href="/sobre" aria-current={location.pathname==="/sobre"?"page":undefined}>Estúdio</a>
         </nav>
         <a className="start" href="#contato">
           <i />
@@ -173,6 +173,12 @@ function Manifest() {
     </section>
   );
 }
+function ServiceIndex() {
+  return <section className="service-quick-index" aria-label="Especialidades da Kubo Web">
+    <div className="quick-label"><small>01—04 / ESPECIALIDADES</small><span>Estratégia, design e código.</span></div>
+    <nav>{S.map((s,n)=><a href={"/servicos/"+s[1]} key={s[1]}><small>0{n+1}</small><strong>{s[0]}</strong><A/></a>)}</nav>
+  </section>;
+}
 function Services() {
   return <section id="servicos" className="service-book">
     <div className="book-heading"><h2>Serviços</h2><p>Quatro formas de construir sua presença digital.</p></div>
@@ -185,35 +191,21 @@ function Projects() {
     {W.map((w,n)=><ProjectScene key={w[1]} n={n}/>)}
   </section>;
 }
+const criteriaDetails = [
+  { title:"Forma", label:"01 / Direção visual", description:"Partimos das imagens, da voz e das escolhas de cada marca.", image:"/materia/show0.webp", alt:"Estudo de interface para arquitetura" },
+  { title:"Uso", label:"02 / Experiência", description:"Testamos a leitura, o toque e o teclado desde o primeiro protótipo.", image:"/materia/m0.webp", alt:"Protótipo mobile de turismo" },
+  { title:"Percurso", label:"03 / Estratégia", description:"Do anúncio ao contato, testamos cada ação separadamente.", image:"/materia/show1.webp", alt:"Estudo de landing page de produto" },
+];
 function Criteria() {
-  return (
-    <section id="criterios" className="pad criteria">
-      <small>
-        <i />
-        Estúdio Kubo Web
-      </small>
-      <h2>
-        Nosso olhar<span>.</span>
-      </h2>
-      {[
-        ["Forma", "Partimos das imagens, da voz e das escolhas de cada marca."],
-        [
-          "Uso",
-          "Testamos a leitura, o toque e o teclado desde o primeiro protótipo.",
-        ],
-        [
-          "Percurso",
-          "Do anúncio ao contato, testamos cada ação separadamente.",
-        ],
-      ].map(([n, p], i) => (
-        <div key={n}>
-          <small>0{i + 1}</small>
-          <h3>{n}</h3>
-          <p>{p}</p>
-        </div>
-      ))}
-    </section>
-  );
+  const [active,setActive]=useState(0);
+  const item=criteriaDetails[active];
+  return <section id="criterios" className="pad criteria craft-criteria">
+    <div className="craft-intro"><small><i/> Estúdio Kubo Web</small><h2>O detalhe <em>é o todo.</em></h2><p>Três princípios que orientam cada decisão, da primeira impressão ao uso real.</p></div>
+    <div className="craft-grid">
+      <div className="craft-nav" role="group" aria-label="Princípios do estúdio">{criteriaDetails.map((entry,i)=><button key={entry.title} type="button" aria-pressed={active===i} onClick={()=>setActive(i)}><small>0{i+1}</small><span>{entry.title}</span><A/></button>)}</div>
+      <div className="craft-feature"><div className="craft-image" key={item.image}><img src={item.image} alt={item.alt} loading="lazy" decoding="async"/></div><div className="craft-caption" aria-live="polite"><small>{item.label}</small><p>{item.description}</p></div></div>
+    </div>
+  </section>;
 }
 function Contact({ topic }: { topic?: string }) {
   const [error, set] = useState(false);
@@ -372,6 +364,10 @@ function Service({ n }: { n: number }) {
           Ver portfólio <A />
         </a>
       </section>
+      <section className="service-next pad">
+        <div><small>PRÓXIMO PASSO / PROJETO</small><h2>Da ideia <em>à entrega.</em></h2><p>Organizamos objetivos, entregas e prioridades antes de definir a proposta.</p><a className="under" href="#contato">{s[9]} <A/></a></div>
+        <nav aria-label="Outros serviços"><small>Explore também</small>{S.filter((_,index)=>index!==n).map(item=><a key={item[1]} href={"/servicos/"+item[1]}>{item[0]} <A/></a>)}</nav>
+      </section>
     </>
   );
 }
@@ -444,6 +440,7 @@ function Case({ n }: { n: number }) {
             )}
           </div>
         </div>
+        <div className="prototype-heading"><small>EXPERIÊNCIA INTERATIVA / ESTUDO AUTORAL</small><h2>Experimente <em>o conceito.</em></h2><a className="under" href={"/portfolio/"+w[1]+"?demo=1"} target="_blank" rel="noopener noreferrer">Abrir demonstração em outra aba <A/></a></div>
         {!n && (
           <>
             <p>
@@ -485,9 +482,11 @@ function Quiz() {
         Diagnóstico /{" "}
         {q ? i + 1 + " de " + questions.length : "Recomendação inicial"}
       </small>
-      <progress className="quiz-progress" aria-label="Progresso do diagnóstico" max={questions.length} value={i}/><div className="cols" aria-live="polite" key={i}>
+      <div className="quiz-chapters" aria-hidden="true">{questions.map((step,index)=><span key={step.id} data-step={index<i?"done":index===i?"active":"next"}><b>0{index+1}</b>{step.label}</span>)}</div>
+      <progress className="quiz-progress" aria-label="Progresso do diagnóstico" max={questions.length} value={i}/><div className="cols quiz-stage" aria-live="polite" key={i}>
         <div>
           <h1 tabIndex={-1} ref={prompt}>{q ? q.question : r.title}</h1>
+          <p className="quiz-help">{q ? "Escolha a opção que melhor descreve o seu momento. Você pode voltar e ajustar as respostas." : "Uma direção inicial, não uma proposta fechada. Vamos conversar sobre seu contexto."}</p>
           {i > 0 && (
             <button className="under" onClick={() => changeStep(i - 1)}>
               ← Voltar
@@ -724,7 +723,7 @@ export default function Studio({ path }: { path: string }) {
   }, [path]);
   if (j >= 0 && new URLSearchParams(location.search).has("demo"))
     return (
-      <div className="kw demo"><SEO title={W[j][0] + " — Demonstração"} description="Protótipo conceitual da Kubo Web." path={u} noindex/>{j === 0 ? <Mare /> : <Study n={j} />}</div>
+      <div className="kw demo"><SEO title={W[j][0] + " — Demonstração"} description="Protótipo conceitual da Kubo Web." path={u} noindex/><a className="demo-return" href={u}>← Voltar ao case {W[j][0]}</a>{j === 0 ? <Mare /> : <Study n={j} />}</div>
     );
   return (
     <div className={"kw " + (home ? "front" : "inside")} id="topo">
@@ -750,9 +749,10 @@ export default function Studio({ path }: { path: string }) {
         {home ? (
           <>
             <Aperture />
+            <ServiceIndex />
+            <Projects />
             <Manifest />
             <Services />
-            <Projects />
             <Worktable />
             <Criteria />
           </>

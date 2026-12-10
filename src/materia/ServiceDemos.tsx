@@ -14,11 +14,11 @@ export const demoCaptions = [
   ["A agenda dá acesso à próxima sessão.", "A sessão mostra tarefas e horário.", "A interface confirma a alteração de estado."],
 ];
 
-export function WebsiteDemo() {
+export function WebsiteDemo({mode}: DemoProps) {
   return <div className="demo-browser">
-    <div className="demo-browser-nav"><b>LINHA</b><span>Coleção　Estúdio</span></div>
+    <div className="demo-browser-nav"><b>LINHA.</b><span>{mode===0?"ESTRUTURA / 01":"Coleção　Estúdio"}</span></div>
     <div className="demo-browser-grid">
-      <div><small>Estúdio de mobiliário</small><strong>Madeira.<br/><em>Matéria.</em></strong><span>Ver coleção ↗</span></div>
+      <div><small>{mode===0?"01 / CONTEÚDO":"Estúdio de mobiliário"}</small><strong>Madeira.<br/><em>Matéria.</em></strong><span>{mode===0?"CTA principal":"Ver coleção ↗"}</span></div>
       <div className="furniture-study">
         <svg aria-hidden="true" viewBox="0 0 180 180" preserveAspectRatio="xMidYMid meet">
           <ellipse cx="88" cy="149" rx="66" ry="10" fill="#263326" opacity=".18"/>

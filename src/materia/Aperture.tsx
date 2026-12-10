@@ -60,7 +60,7 @@ export function Aperture() {
             <h1 id="aperture-title"><span>Além do</span><em>digital comum.</em></h1>
             <p>Websites premium, landing pages, gestão de Ads e aplicativos.</p>
             <div className="atelier-actions">
-              <a href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
+              <a className="hero-primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
               <a className="hero-brief" href="/diagnostico">Encontrar minha solução <span aria-hidden="true">↗</span></a>
               <button className="film-control atelier-pause" type="button" aria-pressed={paused} onClick={() => pause(!paused)}>
                 {paused ? "Retomar cena" : "Pausar cena"}
@@ -68,6 +68,7 @@ export function Aperture() {
             </div>
           </div>
         </div>
+        <div className="hero-folio-meta" aria-hidden="true"><span>KW / ESTÚDIO DIGITAL</span><span>DESIGN · TECNOLOGIA · AQUISIÇÃO</span><span>BR / 2026</span></div>
       </div>
     </section>
   );

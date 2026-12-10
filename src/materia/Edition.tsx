@@ -10,7 +10,7 @@ export function Edition({kind, leading, focus, children}: {
     <div className={`edition-cover ed-${kind}`}>
       <div className="edition-art" aria-hidden="true">
         {kind === "shop" && <img src="/atelier/luma.webp" alt=""/>}
-        {kind === "studio" && <img src="/atelier/contour.webp" alt=""/>}
+        {kind === "studio" && <img src="/atelier/anel-acetinado.webp" alt=""/>}
         <i/><i/><i/>
       </div>
       <div className="edition-copy">

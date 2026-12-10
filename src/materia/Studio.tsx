@@ -1,10 +1,12 @@
+import { Worktable } from "./Worktable";
+import { CaseGallery } from "./CaseGallery";
 import { Edition } from "./Edition";
 import { Study } from "./Studies";
 import { ProjectScene, ServiceSpread } from "./Campaigns";
 import { Aperture } from "./Aperture";
 import { Mark } from "./Mark";
 import { useRef, useState, useEffect } from "react";
-import { services as S, cases as W, steps } from "./content";
+import { services as S, cases as W } from "./content";
 import SEO from "../components/SEO";
 import { faqs } from "../data/faqs";
 import { cidades } from "../data/cidades";
@@ -16,8 +18,8 @@ import "./mastercraft.css";
 import "./forge.css";
 import "./atelier.css";
 import "./edition.css";
-const m = "/materia/",
-  wa = "https://wa.me/5511932197334";
+import "./editorial.css";
+const wa = "https://wa.me/5511932197334";
 const names: Record<string, string> = {
   "/": "Kubo Web — Sites, aplicativos e gestão de anúncios",
   "/sobre": "Estúdio",
@@ -210,27 +212,6 @@ function Criteria() {
     </section>
   );
 }
-function Method() {
-  return (
-    <section className="process-reel" id="processo">
-      <div className="book-heading"><h2>Do esboço <em>ao uso.</em></h2><p>Como trabalhamos</p></div>
-      <ol>
-        {steps.map(([name, question, detail], index) => (
-          <li className={`process-phase process-${index}`} key={name}>
-            <div className="phase-art" aria-hidden="true">
-              <div className="phase-sheet">
-                <small>{["Briefing","Sistema visual","Wireframe responsivo","Protótipo funcional","Publicação"][index]}</small>
-                <b>{["Público / objetivo","Aa","Navegação","Próximo passo","Kubo Web"][index]}</b>
-                <div><i/><i/><i/></div>
-              </div>
-            </div>
-            <div className="phase-copy"><small>{name}</small><h3>{question}</h3><p>{detail}</p></div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
 function Contact({ topic }: { topic?: string }) {
   const [error, set] = useState(false);
   const [prepared, prepare] = useState(false);
@@ -260,6 +241,7 @@ function Contact({ topic }: { topic?: string }) {
               s = data.get("topic");
             if (!note) {
               set(true);
+              e.currentTarget.querySelector("textarea")?.focus();
               return;
             }
             prepare(true);
@@ -278,7 +260,7 @@ function Contact({ topic }: { topic?: string }) {
         >
           <label>
             O que você precisa?
-            <select name="topic" defaultValue={topic || ""}>
+            <select onChange={() => prepare(false)} name="topic" defaultValue={topic || ""}>
               <option value="">Quero conversar sobre uma ideia</option>
               {S.map((s) => (
                 <option key={s[1]}>{s[0]}</option>
@@ -289,6 +271,8 @@ function Contact({ topic }: { topic?: string }) {
             Sobre o projeto
             <textarea
               name="brief"
+              aria-invalid={error || undefined}
+              aria-describedby={error ? "brief-error" : undefined}
               required
               maxLength={750}
               onChange={() => {
@@ -298,7 +282,7 @@ function Contact({ topic }: { topic?: string }) {
               placeholder="Qual é o seu objetivo?"
             />
           </label>
-          {error && <p role="alert">Descreva o projeto antes de continuar.</p>}
+          {error && <p id="brief-error" role="alert">Descreva o projeto antes de continuar.</p>}
           <button className="btn">
             Abrir no WhatsApp <A />
           </button>
@@ -392,8 +376,7 @@ function Mare() {
   );
 }
 function Case({ n }: { n: number }) {
-  const w = W[n],
-    poster = m + (n ? "show" + (n - 1) : "mare") + ".webp";
+  const w = W[n];
   return (
     <>
       <ProjectScene n={n} detail/>
@@ -409,15 +392,7 @@ function Case({ n }: { n: number }) {
             <p>{w[5]}</p>
           </div>
         </div>
-        <video
-          controls
-          muted
-          playsInline
-          preload="none"
-          poster={poster}
-          aria-label={"Demonstração silenciosa de " + w[0]}
-          src={m + (n ? "tour" + (n - 1) : "mare") + ".mp4"}
-        />
+        <CaseGallery project={n} />
         <div className="cols">
           <div>
             <small>Direção de arte</small>
@@ -432,19 +407,6 @@ function Case({ n }: { n: number }) {
               </a>
             )}
           </div>
-        </div>
-        <div className={"detail tone" + n}>
-          <div>
-            <img loading="lazy" src={poster} alt={"Detalhe de " + w[0]} />
-          </div>
-          {[0, 1].map((i) => (
-            <img
-              key={i}
-              src={m + "mvb"[n] + i + ".webp"}
-              loading="lazy"
-              alt={"Tela móvel " + (i + 1) + " de " + w[0]}
-            />
-          ))}
         </div>
         {!n && (
           <>
@@ -470,6 +432,15 @@ function Case({ n }: { n: number }) {
 function Quiz() {
   const [i, go] = useState(0),
     [answers, set] = useState<Record<string, string>>({});
+  const prompt = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+  useEffect(() => {
+    if (moved.current) prompt.current?.focus({ preventScroll: true });
+  }, [i]);
+  const changeStep = (next: number) => {
+    moved.current = true;
+    go(next);
+  };
   const q = questions[i],
     r = getRecommendation(answers);
   return (
@@ -480,9 +451,9 @@ function Quiz() {
       </small>
       <progress className="quiz-progress" aria-label="Progresso do diagnóstico" max={questions.length} value={i}/><div className="cols" aria-live="polite" key={i}>
         <div>
-          <h1>{q ? q.question : r.title}</h1>
+          <h1 tabIndex={-1} ref={prompt}>{q ? q.question : r.title}</h1>
           {i > 0 && (
-            <button className="under" onClick={() => go(i - 1)}>
+            <button className="under" onClick={() => changeStep(i - 1)}>
               ← Voltar
             </button>
           )}
@@ -493,9 +464,10 @@ function Quiz() {
               <button
                 key={o.value}
                 className="option"
+                aria-pressed={answers[q.id] === o.value}
                 onClick={() => {
                   set({ ...answers, [q.id]: o.value });
-                  go(i + 1);
+                  changeStep(i + 1);
                 }}
               >
                 <strong>{o.label}</strong>
@@ -522,7 +494,7 @@ function Quiz() {
             <button
               className="under"
               onClick={() => {
-                go(0);
+                changeStep(0);
                 set({});
               }}
             >
@@ -613,15 +585,16 @@ function Extra({ u }: { u: string }) {
               onChange={(e) => set(e.target.value)}
             />
           </label>
-          <div className="directory">
-            {filtered.map((c) => (
-              <a key={c.slug} href={"/criacao-de-sites-" + c.slug}>
-                {c.nome} · {c.uf} <A />
-              </a>
+          <p className="directory-count" role="status">{filtered.length} {filtered.length === 1 ? "cidade encontrada" : "cidades encontradas"}</p>
+          <div className="region-index">
+            {Array.from(new Set(filtered.map(city => city.regiao))).map(region => (
+              <section key={region}><h2>{region}</h2><div className="directory">
+                {filtered.filter(city => city.regiao === region).map(city => (
+                  <a key={city.slug} href={"/criacao-de-sites-" + city.slug}>{city.nome}<span>{city.uf} <A /></span></a>
+                ))}
+              </div></section>
             ))}
-            {!filtered.length && (
-              <a href="#contato">Não encontrou? Converse com o estúdio ↗︎</a>
-            )}
+            {!filtered.length && <a className="under" href="#contato">Converse com o estúdio <A/></a>}
           </div>
         </>
       ) : (
@@ -746,7 +719,7 @@ export default function Studio({ path }: { path: string }) {
             <Manifest />
             <Services />
             <Projects />
-            <Method />
+            <Worktable />
             <Criteria />
           </>
         ) : i >= 0 ? (
@@ -779,7 +752,7 @@ export default function Studio({ path }: { path: string }) {
               </div>
             </div>
             <Criteria />
-            <Method />
+            <Worktable />
           </>
         ) : u === "/faq" ? (
           <div className="intro pad">

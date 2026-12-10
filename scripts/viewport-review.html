@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Revisão de viewport · Kubo Web</title>
+<style>body{margin:16px;background:#edf0e8;color:#19241c;font:16px system-ui}label,button,select{font:inherit}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center}iframe{display:block;border:0;max-width:100%;margin:15px auto;background:#151b16}pre{white-space:pre-wrap}</style>
+<header><label>Página <select id="route"></select></label><label>Largura <select id="width"><option>375</option><option selected>390</option><option>430</option><option>1024</option><option>1327</option></select></label><button id="scan" type="button">Verificar rotas</button></header>
+<pre role="status" id="report"></pre><iframe id="screen" title="Página em revisão" width="390" height="760"></iframe>
+<script type="module">
+const route = document.querySelector('#route'), width = document.querySelector('#width'), frame = document.querySelector('#screen'), report = document.querySelector('#report'), scan = document.querySelector('#scan');
+const xml = new DOMParser().parseFromString(await (await fetch('/sitemap.xml')).text(),'application/xml');
+const routes = [...xml.querySelectorAll('loc')].map(loc=>new URL(loc.textContent).pathname);
+for(const path of routes) route.add(new Option(path,path));
+async function show(path){
+  await new Promise(resolve=>{frame.onload=resolve;frame.src=path});
+  const doc=frame.contentDocument;
+  for(let i=0;i<60 && !doc.querySelector('main h1,.kw h1');i++) await new Promise(resolve=>setTimeout(resolve,50));
+  await doc.fonts.ready;
+}
+route.onchange=()=>show(route.value);
+width.onchange=()=>{frame.width=width.value};
+await show(route.value);
+scan.onclick=async()=>{
+  scan.disabled=route.disabled=width.disabled=true;
+  const failures=[]; let checked=0;
+  try {
+    for(const path of routes){
+      route.value=path;await show(path);
+      for(const w of [375,390,430,1024]){
+        frame.width=w;
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        const doc=frame.contentDocument, root=doc.documentElement;
+        const h1=doc.querySelector('h1');
+        if(!h1 || root.scrollWidth>root.clientWidth+1)failures.push(path+' · '+w+' · título ou largura');
+        const items=doc.querySelectorAll('main h1:not(.sr-only),main h2:not(.sr-only),.workbench-index button,.scene-console button');
+        for(const item of items){
+          const r=item.getBoundingClientRect();
+          if(r.width && (r.left < -2 || r.right>root.clientWidth+2)) failures.push(path+' · '+w+' · '+item.textContent.trim().slice(0,40));
+        }
+        checked++;
+      }
+      report.textContent=checked+' combinações verificadas. '+failures.length+' ocorrências.';
+    }
+  } catch(err){failures.push(String(err))}
+  finally {
+    report.textContent='Concluído. '+checked+' combinações verificadas. '+failures.length+' ocorrências.\n'+failures.join('\n');
+    scan.disabled=route.disabled=width.disabled=false;
+    frame.width=width.value;route.value='/';await show('/');
+  }
+};
+</script></html>

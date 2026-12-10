@@ -127,6 +127,9 @@ const routeSeoHtmlPlugin = (): Plugin => ({
   apply: "build",
   closeBundle() {
     const distDir = path.resolve(__dirname, "dist");
+    if (process.env.VERCEL_ENV === "preview" || process.env.KUBO_PREVIEW === "1") {
+      writeFileSync(path.join(distDir, "viewport-review.html"), readFileSync(path.resolve(__dirname, "scripts/viewport-review.html")));
+    }
     const baseHtml = readFileSync(path.join(distDir, "index.html"), "utf8");
     writeFileSync(path.join(distDir, "index.html"), baseHtml.replace("<!-- Canonical is set per-route via src/components/SEO.tsx -->", '<link rel="canonical" href="https://www.kuboweb.com.br/" />'),"utf8");
     const cidadesSrc = readFileSync(path.resolve(__dirname, "src/data/cidades.ts"), "utf8");

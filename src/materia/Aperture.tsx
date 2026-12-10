@@ -11,7 +11,8 @@ export function Aperture() {
     let frame = 0;
     const position = () => {
       frame = 0;
-      const depth = motion.matches && !paused
+      if (paused && motion.matches) return;
+      const depth = motion.matches
         ? Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / (stage.offsetHeight * .34)))
         : 0;
       stage.style.setProperty("--depth", String(depth));
@@ -26,7 +27,7 @@ export function Aperture() {
     };
     const reset = () => stage.style.setProperty("--look", "0px");
     position();
-    reset();
+    if (!paused) reset();
     stage.addEventListener("pointermove", pointer);
     stage.addEventListener("pointerleave", reset);
     window.addEventListener("scroll", scroll, {passive:true});
@@ -46,7 +47,7 @@ export function Aperture() {
         <div className="atelier-light" aria-hidden="true"/>
         <div className="sculpture-window" aria-hidden="true">
           <div className="ap-optics">
-          <picture><img src="/atelier/contour.webp" fetchPriority="high" alt="" onError={(event) => {
+          <picture><img src="/atelier/anel-acetinado.webp" fetchPriority="high" alt="" onError={(event) => {
             const image = event.currentTarget;
             if (!image.src.endsWith("/apertura/wide.webp")) image.src = "/apertura/wide.webp";
           }}/></picture>

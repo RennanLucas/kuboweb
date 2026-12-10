@@ -1,7 +1,10 @@
 import { chromium } from "playwright";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 const base = process.env.BASE_URL || "http://127.0.0.1:4173";
-const routes = ["/","/servicos","/portfolio","/sobre","/contato","/diagnostico","/faq","/atendimento","/manutencao","/servicos/sites-institucionais","/servicos/landing-pages","/servicos/aplicativos","/servicos/anuncios","/servicos/loja-virtual","/portfolio/mare","/portfolio/vereda","/portfolio/salvia","/guia/investimento-site-profissional","/criacao-de-sites-santos"];
+const routes = ["/","/servicos","/portfolio","/sobre","/contato","/diagnostico","/faq","/atendimento","/manutencao","/servicos/sites-institucionais","/servicos/landing-pages","/servicos/aplicativos","/servicos/anuncios","/servicos/loja-virtual","/portfolio/mare","/portfolio/vereda","/portfolio/salvia","/guia/investimento-site-profissional"];
+const citySource = await readFile("src/data/cidades.ts", "utf8");
+const cities = [...citySource.matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map(m=>"/criacao-de-sites-"+m[1]);
+routes.push(...cities);
 await mkdir("audit-results",{recursive:true});
 const browser = await chromium.launch({headless:true});
 const results=[];
@@ -22,13 +25,33 @@ try {
     await page.waitForFunction(()=>Array.from(document.images).every(img=>img.complete),null,{timeout:12000}).catch(()=>{});
     const layout=await page.evaluate(()=>({headings:[...document.querySelectorAll("main h1")].length,overflow:document.documentElement.scrollWidth-innerWidth,brokenImages:[...document.images].filter(img=>img.complete&&!img.naturalWidth&&img.getAttribute("src")).map(img=>img.getAttribute("src"))}));
     const name=(path==="/"?"home":path.slice(1).replaceAll("/","-"))+"-"+viewport.width;
-    if(viewport.width!==320) await page.screenshot({path:"audit-results/"+name+".png",fullPage:true,animations:"disabled",timeout:20000});
+    if(viewport.width!==320 && (!path.startsWith("/criacao-de-sites-") || path.endsWith("-santos"))) await page.screenshot({path:"audit-results/"+name+".png",fullPage:true,animations:"disabled",timeout:20000});
     results.push({path,width:viewport.width,status:response?.status(),...layout,errors,pass:response?.ok()&&layout.headings===1&&layout.overflow<=2&&layout.brokenImages.length===0&&errors.length===0});
    }catch(e){results.push({path,width:viewport.width,pass:false,errors:[...errors,String(e)]})}
    finally{page.off("pageerror",onError)}
   }
   if(viewport.width===390){
    try{
+    await page.goto(base+"/");
+    await page.getByRole("button",{name:"Menu",exact:true}).click();
+    const menu=page.getByRole("dialog",{name:"Navegação"});
+    results.push({flow:"mobile-menu-open",pass:await menu.isVisible()});
+    await page.keyboard.press("Escape");
+    results.push({flow:"mobile-menu-close",pass:!(await menu.isVisible())});
+    await page.locator(".craft-nav button").nth(1).click();
+    results.push({flow:"studio-principles",pass:await page.locator(".craft-caption").getByText("02 / Experiência").isVisible()});
+    await page.goto(base+"/servicos/sites-institucionais");
+    await page.getByRole("button",{name:"Mobile",exact:true}).click();
+    results.push({flow:"service-demo-mobile",pass:await page.locator(".demo-room").getAttribute("data-mode")==="2"});
+    await page.goto(base+"/portfolio/vereda");
+    await page.getByRole("button",{name:/Ampliar Abertura da residência/}).click();
+    const reader=page.getByRole("dialog",{name:"Telas de Vereda"});
+    await page.keyboard.press("ArrowRight");
+    results.push({flow:"case-gallery-keyboard",pass:await reader.getByText("Fachada no celular",{exact:true}).isVisible()});
+    await page.keyboard.press("Escape");
+    await page.goto(base+"/atendimento");
+    await page.getByRole("searchbox").fill("Santos");
+    results.push({flow:"city-directory",pass:await page.locator(".directory").getByRole("link",{name:/Santos/}).count()===1});
     await page.goto(base+"/diagnostico");
     await page.getByRole("button",{name:/Ainda não tenho site/}).click();
     await page.getByRole("button",{name:/Criar um aplicativo ou sistema/}).click();

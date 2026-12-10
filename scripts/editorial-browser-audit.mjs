@@ -33,6 +33,8 @@ try {
   if(viewport.width===390){
    try{
     await page.goto(base+"/");
+    await page.getByRole("button",{name:"02 Maré",exact:true}).click();
+    results.push({flow:"hero-project-switch",pass:await page.getByRole("link",{name:"Abrir case Maré",exact:true}).isVisible()});
     await page.getByRole("button",{name:"Menu",exact:true}).click();
     const menu=page.getByRole("dialog",{name:"Navegação"});
     results.push({flow:"mobile-menu-open",pass:await menu.isVisible()});

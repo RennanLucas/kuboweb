@@ -644,5 +644,5 @@
   }
 }
 @supports (content-visibility:auto) {
- .kw.front :is(.criteria,footer) {content-visibility:auto;contain-intrinsic-size:auto 60vw}
+ /* Keep the contact and studio principles rendered for reliable navigation and full-page review. */
 }

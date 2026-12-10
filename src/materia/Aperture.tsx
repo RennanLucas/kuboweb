@@ -1,75 +1,31 @@
-import { useEffect, useRef, useState } from "react";
-import { MetalFilm } from "./MetalFilm";
-
-export function Aperture() {
-  const [paused, pause] = useState(false);
-  const scene = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const stage = scene.current!;
-    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-    let frame = 0;
-    const position = () => {
-      frame = 0;
-      if (paused && motion.matches) return;
-      const depth = motion.matches
-        ? Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / (stage.offsetHeight * .34)))
-        : 0;
-      stage.style.setProperty("--depth", String(depth));
-    };
-    const scroll = () => {
-      if (!frame) frame = requestAnimationFrame(position);
-    };
-    const pointer = (event: PointerEvent) => {
-      if (motion.matches && !paused && event.pointerType === "mouse") {
-        stage.style.setProperty("--look", (event.clientX / innerWidth - .5) * 22 + "px");
-      }
-    };
-    const reset = () => stage.style.setProperty("--look", "0px");
-    position();
-    if (!paused) reset();
-    stage.addEventListener("pointermove", pointer);
-    stage.addEventListener("pointerleave", reset);
-    window.addEventListener("scroll", scroll, {passive:true});
-    motion.addEventListener("change", scroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      stage.removeEventListener("pointermove", pointer);
-      stage.removeEventListener("pointerleave", reset);
-      window.removeEventListener("scroll", scroll);
-      motion.removeEventListener("change", scroll);
-    };
-  }, [paused]);
-
-  return (
-    <section ref={scene} id="inicio" className="aperture forge atelier" aria-labelledby="aperture-title">
-      <div className="forge-frame">
-        <div className="atelier-light" aria-hidden="true"/>
-        <div className="sculpture-window" aria-hidden="true">
-          <div className="ap-optics">
-          <picture><img src="/atelier/anel-acetinado.webp" fetchPriority="high" alt="" onError={(event) => {
-            const image = event.currentTarget;
-            if (!image.src.endsWith("/apertura/wide.webp")) image.src = "/apertura/wide.webp";
-          }}/></picture>
-            <MetalFilm paused={paused}/>
-          </div>
-        </div>
-        <div className="atelier-folio">
-          <div className="atelier-title">
-            <p>Estúdio de design e tecnologia</p>
-            <h1 id="aperture-title"><span>Além do</span><em>digital comum.</em></h1>
-            <p>Websites premium, landing pages, gestão de Ads e aplicativos.</p>
-            <div className="atelier-actions">
-              <a className="hero-primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
-              <a className="hero-brief" href="/diagnostico">Encontrar minha solução <span aria-hidden="true">↗</span></a>
-              <button className="film-control atelier-pause" type="button" aria-pressed={paused} onClick={() => pause(!paused)}>
-                {paused ? "Retomar cena" : "Pausar cena"}
-              </button>
-            </div>
-          </div>
-        </div>
-        <div className="hero-folio-meta" aria-hidden="true"><span>KW / ESTÚDIO DIGITAL</span><span>DESIGN · TECNOLOGIA · AQUISIÇÃO</span><span>BR / 2026</span></div>
-      </div>
-    </section>
-  );
+import { useState } from "react";
+const scenes=[
+ {name:"Vereda",slug:"vereda",type:"Arquitetura / Website",line:"A arquitetura encontra a experiência digital.",image:"/materia/show0.webp",mobile:"/materia/v1.webp",tone:"architecture"},
+ {name:"Maré",slug:"mare",type:"Turismo / Aplicativo",line:"O litoral em uma experiência de descoberta.",image:"/materia/mare.webp",mobile:"/materia/m1.webp",tone:"coast"},
+ {name:"Sálvia",slug:"salvia",type:"Cosméticos / Landing page",line:"Uma identidade que transforma a apresentação do produto.",image:"/materia/show1.webp",mobile:"/materia/b1.webp",tone:"botanical"},
+];
+export function Aperture(){
+ const [active,setActive]=useState(0);
+ const scene=scenes[active];
+ return <section className="opening-film" id="inicio" aria-labelledby="aperture-title">
+  <div className="opening-grid">
+   <div className="opening-copy">
+    <div className="opening-kicker"><span className="opening-dot"/> ESTÚDIO DE DESIGN E TECNOLOGIA <span className="opening-edition">/ BR</span></div>
+    <h1 id="aperture-title">Design que marca. <em>Digital que funciona.</em></h1>
+    <p>Websites, landing pages, aplicativos e gestão de anúncios. Da estratégia à experiência que as pessoas realmente usam.</p>
+    <div className="opening-actions"><a className="opening-primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a><a className="opening-secondary" href="#contato">Iniciar meu projeto <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div className="opening-showcase">
+    <div className={"opening-scene "+scene.tone} key={scene.slug}>
+      <div className="opening-stage-label" aria-hidden="true"><span>KW — 0{active+1}</span><span>DESIGN / EXPERIENCE</span></div>
+      <div className="opening-screen"><div className="opening-screen-top" aria-hidden="true"><span/><span/><span/><small>{scene.name.toLowerCase()} / estudo autoral</small></div><img src={scene.image} alt={"Interface desktop do conceito "+scene.name} fetchPriority={active===0?"high":"auto"} decoding="async"/></div>
+      <img className="opening-phone" src={scene.mobile} alt={"Interface mobile do conceito "+scene.name} decoding="async"/>
+      <div className="opening-stage-name" aria-hidden="true">{scene.name}<span>0{active+1} / 03</span></div>
+    </div>
+    <div className="opening-controls"><div role="group" aria-label="Selecionar projeto em destaque">{scenes.map((s,i)=><button key={s.slug} type="button" aria-pressed={i===active} onClick={()=>setActive(i)}><span>0{i+1}</span>{s.name}</button>)}</div><a href={"/portfolio/"+scene.slug} aria-label={"Abrir case "+scene.name}>Ver case ↗</a></div>
+    <p className="opening-caption" aria-live="polite">{scene.type} <span>— {scene.line}</span></p>
+   </div>
+  </div>
+  <div className="opening-bottom"><span>PRAIA GRANDE / SP</span><span>ESTÚDIO INDEPENDENTE · ATENDIMENTO ONLINE</span><span>DESLIZE PARA EXPLORAR ↓</span></div>
+ </section>;
 }

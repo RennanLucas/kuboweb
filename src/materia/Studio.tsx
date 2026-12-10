@@ -89,7 +89,7 @@ function Header() {
     <>
       <header>
         <div className="studio-sign"><Logo /><img aria-hidden="true" alt="" src="/signature/word.svg" /></div>
-        <nav>
+        <nav aria-label="Navegação principal">
           <a href="/portfolio" aria-current={location.pathname.startsWith("/portfolio")?"page":undefined}>Projetos</a>
           <a href="/servicos" aria-current={location.pathname.startsWith("/servicos")?"page":undefined}>Serviços</a>
           <a href="/sobre" aria-current={location.pathname==="/sobre"?"page":undefined}>Estúdio</a>
@@ -184,6 +184,13 @@ function Services() {
     <div className="book-heading"><h2>Serviços</h2><p>Quatro formas de construir sua presença digital.</p></div>
     {S.map((s,n)=><ServiceSpread key={s[1]} n={n}/>)}
   </section>;
+}
+function HomeProjects() {
+ const shots=[["/materia/mare.webp","/materia/m1.webp"],["/materia/show0.webp","/materia/v1.webp"],["/materia/show1.webp","/materia/b1.webp"]];
+ return <section id="projetos" className="home-work pad">
+  <div className="home-work-head"><div><small>01 / PORTFÓLIO AUTORAL</small><h2>Projetos <em>em movimento.</em></h2></div><div><p>Três estudos de direção de arte e experiência. Explore os conceitos, as interfaces e os protótipos.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div>
+  <div className="home-work-grid">{W.map((w,n)=><a key={w[1]} className={"work-editorial work-editorial-"+n} href={"/portfolio/"+w[1]}><div className="work-editorial-visual"><img src={shots[n][0]} alt={"Interface do conceito "+w[0]} loading="lazy" decoding="async"/><img className="work-editorial-mobile" src={shots[n][1]} alt="" loading="lazy" decoding="async"/><span className="work-editorial-open"><A/></span></div><div className="work-editorial-caption"><div><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3></div><p>{w[3]}</p></div></a>)}</div>
+ </section>;
 }
 function Projects() {
   return <section id="projetos" className="campaign-book">
@@ -308,6 +315,7 @@ function Contact({ topic }: { topic?: string }) {
         <a href="/atendimento">Atendimento</a>
         <a href="#topo">Voltar ao topo ↑</a>
       </div>
+      <div className="footer-colophon"><span>© {new Date().getFullYear()} Kubo Web</span><span>Praia Grande / SP · Brasil</span><a href="https://www.instagram.com/kuboweb_oficial" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
     </footer>
   );
 }
@@ -744,13 +752,13 @@ export default function Studio({ path }: { path: string }) {
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="principal">
+      <main id="principal" tabIndex={-1}>
         
         {home ? (
           <>
             <Aperture />
             <ServiceIndex />
-            <Projects />
+            <HomeProjects />
             <Manifest />
             <Services />
             <Worktable />

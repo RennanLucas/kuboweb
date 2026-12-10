@@ -5,7 +5,7 @@ const assets="/materia/";
 const demos = [WebsiteDemo, LandingDemo, AdsDemo, AppDemo];
 
 export function ServiceScene({n}: {n:number}) {
-  const [mode, setMode] = useState(0);
+  const [mode, setMode] = useState(n===0?1:0);
   const Demo = demos[n];
   return (
     <div className={`showroom demo-room demo-${n}`} data-mode={mode}>

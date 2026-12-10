@@ -1,23 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import { cases, services } from "./content";
+import { AdsDemo, AppDemo, demoCaptions, demoModes, LandingDemo, WebsiteDemo } from "./ServiceDemos";
 const assets="/materia/";
-const modes=[
-  ["Fachada","Memorial"],["Produto","Fórmula"],["Intenção","Percurso"],["Descobrir","Guardar"],
-];
-export function ServiceScene({n}:{n:number}) {
-  const [mode,setMode]=useState(0);
-  return <div className={'showroom room-'+n} data-mode={mode}>
-    <div className="scene-surface" aria-hidden="true">
-      {n===0 && <><div className="facade"><img loading="lazy" src={assets+"s0.webp"} alt=""/><b>Vereda</b></div><div className="drawing"><span>Memorial</span><em>Casa<br/>Vereda</em><i/></div></>}
-      {n===1 && <><img className="formula-product" loading="lazy" src={assets+"s1.webp"} alt=""/><div className="ingredient"><em>Sálvia</em><span>{mode?"Composição botânica":"Óleo corporal"}</span><i/></div></>}
-      {n===2 && <><div className="signal-field"><i/><i/><i/><b/></div><div className="signal-type"><em>{mode?"Percurso":"Intenção"}</em><span>{mode?"Anúncio → Página → Contato":"Busca por assessoria de corrida"}</span></div></>}
-      {n===3 && <><div className="coast"/><div className="phone-layer back"><img loading="lazy" src={assets+"m1.webp"} alt=""/></div><div className="phone-layer face"><img loading="lazy" src={assets+"m0.webp"} alt=""/></div></>}
+const demos = [WebsiteDemo, LandingDemo, AdsDemo, AppDemo];
+
+export function ServiceScene({n}: {n:number}) {
+  const [mode, setMode] = useState(0);
+  const Demo = demos[n];
+  return (
+    <div className={`showroom demo-room demo-${n}`} data-mode={mode}>
+      <div className="scene-surface" aria-hidden="true"><Demo mode={mode}/></div>
+      <div className="scene-console" role="group" aria-label={`Demonstração de ${services[n][0]}`}>
+        {demoModes[n].map((label, index) => (
+          <button type="button" key={label} aria-pressed={mode === index} onClick={() => setMode(index)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <p className="sr-only" role="status">{demoCaptions[n][mode]}</p>
     </div>
-    <div className="scene-console" role="group" aria-label={'Demonstração de '+services[n][0]}>
-      {modes[n].map((label,i)=><button key={label} aria-pressed={mode===i} onClick={()=>setMode(i)}>{label}</button>)}
-    </div>
-  </div>;
+  );
 }
+
 export function ServiceSpread({n,detail=false}:{n:number;detail?:boolean}){
   const s=services[n],Title=detail?"h1":"h3";
   return <article className={'spread spread-'+n} id={detail?undefined:'demo-'+s[1]}>
@@ -26,7 +30,7 @@ export function ServiceSpread({n,detail=false}:{n:number;detail?:boolean}){
       <small>{s[2]}</small><Title>{s[0]}</Title><p>{detail?s[4]:s[3]}</p>
       <a className="spread-link" href={detail?"#contato":"/servicos/"+s[1]}>{detail?s[9]:"Conhecer o serviço"} <span aria-hidden="true">↗︎</span></a>
     </div>
-    <div className="spread-demo" style={{viewTransitionName:"service-"+s[1]}}><ServiceScene n={n}/><small>Demonstração conceitual · {["Vereda","Sálvia","Ritmo","Maré"][n]}</small></div>
+    <div className="spread-demo" style={{viewTransitionName:"service-"+s[1]}}><ServiceScene n={n}/><small>Demonstração conceitual · {["Linha","Luma","Mapa de aquisição","Rotina"][n]}</small></div>
   </article>
 }
 export function ProjectFilm({n}:{n:number}){
@@ -57,6 +61,9 @@ export function ProjectScene({n,detail=false}:{n:number;detail?:boolean}){
   return <article className={'project-scene campaign-'+n} style={{viewTransitionName:'work-'+w[1]}}>
     <div className="campaign-title"><small>{w[2]} · Estudo conceitual</small><Title>{w[0]}</Title><p>{w[3]}</p>
       <a href={detail?'/portfolio':'/portfolio/'+w[1]}>{detail?'← Projetos':'Abrir o case ↗︎'}</a></div>
-    <ProjectFilm n={n}/>
+    <div className="campaign-media">
+      <ProjectFilm n={n}/>
+      <img className="campaign-phone" loading="lazy" src={assets+"mvb"[n]+"1.webp"} alt={`Vista mobile do conceito ${w[0]}`}/>
+    </div>
   </article>
 }

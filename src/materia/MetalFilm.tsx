@@ -18,10 +18,10 @@ void main(){
   float angle=atan(delta.y,delta.x);
   float wave=sin(3.*angle+clock*.67)+.42*sin(6.*angle-clock*.48);
   float exitTurn=smoothstep(.05,.68,depth);
-  float bend=.028*wave+exitTurn*(.34+.22*sin(2.*angle+.4));
+  float bend=.012*wave+exitTurn*(.16+.09*sin(2.*angle+.4));
   float c=cos(bend),s=sin(bend);
   p=.5+mat2(c,-s,s,c)*delta*(1.+.028*sin(angle*3.-clock*.48))+gaze*.008;
-  p=mix(p, .5+(p-.5)*.74+vec2(.08,-.05),exitTurn);
+  p=mix(p, .5+(p-.5)*.88+vec2(.05,-.035),exitTurn);
   vec4 metal=texture2D(plate,p);
   float sheen=pow(.5+.5*cos(angle*2.-clock*.58-depth*2.+p.y*2.),7.);
   metal.rgb*=.89+.24*sheen;

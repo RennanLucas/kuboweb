@@ -1,6 +1,5 @@
 import { Study } from "./Studies";
 import { ProjectScene, ServiceSpread } from "./Campaigns";
-import { Alloy } from "./Alloy";
 import { Aperture } from "./Aperture";
 import { Mark } from "./Mark";
 import { useRef, useState, useEffect } from "react";
@@ -14,6 +13,7 @@ import "./v5.css";
 import "./aperture.css";
 import "./mastercraft.css";
 import "./forge.css";
+import "./atelier.css";
 const m = "/materia/",
   wa = "https://wa.me/5511932197334";
 const names: Record<string, string> = {
@@ -71,7 +71,7 @@ function Header() {
       return;
     }
     node
-      .animate([{ clipPath: "inset(0)" }, { clipPath: "inset(0 0 100%)" }], {
+      .animate([{ clipPath: "polygon(0 0,100% 0,100% 100%,0 100%)" }, { clipPath: "polygon(0 0,100% 0,100% 8%,0 0)" }], {
         duration: 270,
         easing: "ease-in-out",
       })
@@ -143,9 +143,9 @@ function Header() {
 function Manifest() {
   return (
     <section className="pad manifest" id="estudio">
-      <aside className="matrix-proof" aria-hidden="true">
-        <div className="proof-screen"><b>Kubo Web</b><span>Forma <em>digital.</em></span><i/></div>
-        <div className="proof-profile"><Alloy/></div>
+      <aside className="manifest-relief" aria-hidden="true">
+        <div className="relief-print"><span>Design</span><em>com intenção.</em></div>
+        <i/><i/><i/>
       </aside>
       <small>
         <i />
@@ -166,68 +166,11 @@ function Manifest() {
     </section>
   );
 }
-function Concept({ n }: { n: number }) {
-  return (
-    <div aria-hidden="true" className={"concept cn" + n}>
-      <img loading="lazy" src={m + "s" + n + ".webp"} alt="" />
-      {n === 2 && (
-        <div className="bars">
-          {[28, 44, 39, 61, 54, 82, 75, 93].map((v) => (
-            <b key={v} style={{ height: v + "%" }} />
-          ))}
-        </div>
-      )}
-      {n === 3 ? (
-        <div className="mini">
-          <em>Maré</em>
-          <strong>
-            Praia do
-            <br />
-            Félix
-          </strong>
-          <span>Salvar percurso ＋</span>
-        </div>
-      ) : (
-        <>
-          <strong>{["Vereda", "Sálvia", "Ritmo."][n]}</strong>
-          <small>
-            {
-              [
-                "ARQUITETURA / CASA 01",
-                "Conheça a fórmula ↗︎",
-                "CORRIDA /  BUSCA + SOCIAL",
-              ][n]
-            }
-          </small>
-        </>
-      )}
-    </div>
-  );
-}
 function Services() {
   return <section id="servicos" className="service-book">
     <div className="book-heading"><h2>Serviços</h2><p>Quatro formas de construir sua presença digital.</p></div>
     {S.map((s,n)=><ServiceSpread key={s[1]} n={n}/>)}
   </section>;
-}
-function Devices({ n }: { n: number }) {
-  return (
-    <div className={"devices tone" + n} aria-hidden="true">
-      {n === 0 ? (
-        <>
-          <img loading="lazy" className="wave" src={m + "s3.webp"} alt="" />
-          <em>Maré</em>
-        </>
-      ) : (
-        <div className="monitor">
-          <img loading="lazy" src={m + "show" + (n - 1) + ".webp"} alt="" />
-        </div>
-      )}
-      <div className="phone">
-        <img loading="lazy" src={m + "mvb"[n] + "0.webp"} alt="" />
-      </div>
-    </div>
-  );
 }
 function Projects() {
   return <section id="projetos" className="campaign-book">
@@ -266,55 +209,23 @@ function Criteria() {
   );
 }
 function Method() {
-  const [i, set] = useState(0);
   return (
-    <section className="pad method" id="processo">
-      <div className="line">
-        <h2>Como trabalhamos</h2>
-        <small>Etapa 0{i + 1} / 05</small>
-      </div>
-      <div className="cols">
-        <div>
-          {steps.map(([n], j) => (
-            <button key={n} aria-pressed={i === j} onClick={() => set(j)}>
-              <small>0{j + 1}</small>
-              <span>{n}</span>
-              <A />
-            </button>
-          ))}
-        </div>
-        <aside aria-live="polite">
-          <div key={i}>
-            <div aria-hidden="true" className={"blueprint step" + i}>
-              <div className="draft">
-                <span />
-                <span />
-                <span />
-                <span />
-                <span />
+    <section className="process-reel" id="processo">
+      <div className="book-heading"><h2>Do esboço <em>ao uso.</em></h2><p>Como trabalhamos</p></div>
+      <ol>
+        {steps.map(([name, question, detail], index) => (
+          <li className={`process-phase process-${index}`} key={name}>
+            <div className="phase-art" aria-hidden="true">
+              <div className="phase-sheet">
+                <small>{["Briefing","Sistema visual","Wireframe responsivo","Protótipo funcional","Publicação"][index]}</small>
+                <b>{["Público / objetivo","Aa","Navegação","Próximo passo","Kubo Web"][index]}</b>
+                <div><i/><i/><i/></div>
               </div>
-              {i > 0 && (
-                <div className="sample">
-                  <img loading="lazy" src="/materia/s0.webp" alt="" />
-                  <strong>Vereda</strong>
-                </div>
-              )}
-              {i > 1 && (
-                <img
-                  loading="lazy"
-                  src="/materia/v0.webp"
-                  alt=""
-                  className="mini-screen"
-                />
-              )}
-              {i === 3 && <code>&lt;main&gt;  /  &lt;article&gt;</code>}
-              {i === 4 && <small>Vereda  /  Conceito</small>}
             </div>
-            <h3>{steps[i][1]}</h3>
-            <p>{steps[i][2]}</p>
-          </div>
-        </aside>
-      </div>
+            <div className="phase-copy"><small>{name}</small><h3>{question}</h3><p>{detail}</p></div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
@@ -417,21 +328,13 @@ function Service({ n }: { n: number }) {
   return (
     <>
       <ServiceSpread n={n} detail/>
-      <section className="pad cols study">
-        {n === 2 ? <Concept n={n} /> : <Devices n={[1, 2, 0, 0][n]} />}
+      <section className="pad cols service-context">
+        <h2>{s[3]}</h2>
         <div>
-          <small>Exemplo conceitual</small>
           <p>{s[5]}</p>
-          {n !== 2 ? (
-            <a
-              className="under"
-              href={"/portfolio/" + ["vereda", "salvia", "", "mare"][n]}
-            >
-              Explorar o projeto <A />
-            </a>
-          ) : (
-            <div className="funnel">Busca → Anúncio → Página → Contato</div>
-          )}
+          {n !== 2 && <a className="under" href={"/portfolio/" + ["vereda", "salvia", "", "mare"][n]}>
+            Explorar o case <A />
+          </a>}
         </div>
       </section>
       <section className="pad delivery">
@@ -768,7 +671,7 @@ export default function Studio({ path }: { path: string }) {
     if (fine.matches) {
       document
         .querySelectorAll<HTMLElement>(
-          ".start,.frames button,footer form button",
+          ".start,.spread-link,.atelier-title a,footer form button",
         )
         .forEach((el) => {
           el.addEventListener(
@@ -790,7 +693,7 @@ export default function Studio({ path }: { path: string }) {
           );
         });
       document
-        .querySelectorAll<HTMLElement>(".projects .gallery a")
+        .querySelectorAll<HTMLElement>(".campaign-title a")
         .forEach((el) => {
           el.addEventListener(
             "pointermove",

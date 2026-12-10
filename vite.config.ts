@@ -161,7 +161,7 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8080,
   },
-  plugins: [{name:"isolate-preview",transformIndexHtml(html){
+  plugins: [{name:"isolate-preview",transformIndexHtml(html: string){
     if(process.env.VERCEL_ENV==="production" || (!process.env.VERCEL_ENV && process.env.KUBO_PREVIEW!=="1"))return html;
     return html.replace(/<meta name="robots"[^>]*>/g,'<meta name="robots" content="noindex,nofollow" />').replace(/<script[^>]*src="https:[^"]+"[^>]*><\/script>|<script>\s*window\.dataLayer[\s\S]*?<\/script>/g,"");
   }}, react(), routeSeoHtmlPlugin(), mode === "development" && componentTagger()].filter(Boolean),

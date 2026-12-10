@@ -32,8 +32,8 @@ try {
     await page.goto(base+"/diagnostico");
     await page.getByRole("button",{name:/Ainda não tenho site/}).click();
     await page.getByRole("button",{name:/Criar um aplicativo ou sistema/}).click();
-    await page.getByRole("button",{name:/Não Preciso apresentar/}).click();
-    await page.getByRole("button",{name:/Não O contato/}).click();
+    await page.getByRole("button",{name:/^Não.*apresentar/i}).click();
+    await page.getByRole("button",{name:/^Não.*contato/i}).click();
     await page.getByRole("button",{name:/Posicionamento e imagem/}).click();
     const found=await page.getByRole("heading",{name:"Aplicativos",exact:true}).isVisible();
     results.push({flow:"diagnostico-app",pass:found});

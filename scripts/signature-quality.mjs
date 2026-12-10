@@ -1,0 +1,52 @@
+import {chromium} from "playwright";
+import {createRequire} from "node:module";
+import {mkdir,writeFile,rename} from "node:fs/promises";
+import {spawnSync} from "node:child_process";
+const require=createRequire(import.meta.url);
+const base="http://127.0.0.1:4173";
+const routes=["/","/servicos","/portfolio","/sobre","/contato","/diagnostico","/faq","/atendimento","/manutencao","/servicos/sites-institucionais","/servicos/landing-pages","/servicos/aplicativos","/servicos/anuncios","/servicos/loja-virtual","/portfolio/mare","/portfolio/vereda","/portfolio/salvia","/guia/investimento-site-profissional","/criacao-de-sites-santos"];
+const out="audit-results/signature";
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({headless:true});
+const results={accessibility:[],recordings:[],lighthouse:[],errors:[]};
+try{
+ for(const [label,viewport] of [["desktop",{width:1440,height:900}],["mobile",{width:390,height:844}]]){
+  const ctx=await browser.newContext({viewport,reducedMotion:"no-preference",recordVideo:{dir:out,size:viewport}});
+  await ctx.route("**/*",r=>r.request().url().startsWith(base+"/")?r.continue():r.abort());
+  const p=await ctx.newPage();
+  p.on("pageerror",e=>results.errors.push({viewport:label,path:p.url(),message:e.message}));
+  const video=p.video();
+  for(const route of routes){
+   try{
+    await p.goto(base+route,{waitUntil:"domcontentloaded",timeout:20000});
+    await p.locator("main").waitFor({state:"visible"});
+    await p.evaluate(()=>document.fonts.ready);
+    // Capture natural motion and visit the entire page, including the footer.
+    await p.waitForTimeout(700);
+    await p.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
+    const axe=await p.evaluate(async()=>{const r=await window.axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]}});return {passes:r.passes.length,violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.length}))}});
+    results.accessibility.push({route,viewport:label,...axe});
+    const height=await p.evaluate(()=>document.documentElement.scrollHeight-innerHeight);
+    for(const ratio of [.18,.37,.58,.78,1]){
+      await p.evaluate(y=>window.scrollTo({top:y,behavior:"smooth"}),height*ratio);
+      await p.waitForTimeout(480);
+    }
+   }catch(e){results.errors.push({route,viewport:label,message:String(e)})}
+  }
+  await ctx.close();
+  if(video){const from=await video.path();const file=out+"/navigation-"+label+".webm";await rename(from,file);results.recordings.push(file)}
+ }
+}finally{await browser.close();await writeFile(out+"/quality.json",JSON.stringify(results,null,2))}
+for(const [label,flags] of [["mobile",[]],["desktop",["--preset=desktop"]]]){
+ for(const path of ["/","/servicos","/portfolio","/contato"]){
+  const name=(path==="/"?"home":path.slice(1))+"-"+label;
+  const file=out+"/lighthouse-"+name+".json";
+  const run=spawnSync("node",["node_modules/lighthouse/cli/index.js",base+path,"--quiet","--output=json","--output-path="+file,"--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage","--only-categories=performance,accessibility,best-practices,seo",...flags],{env:{...process.env,CHROME_PATH:chromium.executablePath()},encoding:"utf8",timeout:120000});
+  if(run.status!==0){results.errors.push({path,viewport:label,message:String(run.error||run.stderr||run.status).slice(0,1000)});continue}
+  try{const {readFile}=await import("node:fs/promises");const r=JSON.parse(await readFile(file,"utf8"));results.lighthouse.push({path,viewport:label,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round((v.score??0)*100)])),LCP:r.audits["largest-contentful-paint"]?.numericValue,CLS:r.audits["cumulative-layout-shift"]?.numericValue,TBT:r.audits["total-blocking-time"]?.numericValue,INP:"not measured by navigation lab audit"})}catch(e){results.errors.push({path,viewport:label,message:String(e)})}
+ }
+}
+await writeFile(out+"/quality.json",JSON.stringify(results,null,2));
+const issues=results.accessibility.flatMap(r=>r.violations.map(v=>({route:r.route,viewport:r.viewport,id:v.id,impact:v.impact})));
+console.log(JSON.stringify({accessibilityRuns:results.accessibility.length,issues,recordings:results.recordings,lighthouse:results.lighthouse,errors:results.errors},null,2));
+if(results.errors.length||issues.some(v=>["critical","serious"].includes(v.impact)))process.exitCode=1;

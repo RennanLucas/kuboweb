@@ -24,7 +24,7 @@ const GuiaInvestimentoSite = lazy(() => import("./pages/GuiaInvestimentoSite"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
-const PageLoader = () => <div className="flex min-h-screen items-center justify-center bg-[#07101f]" aria-label="Carregando página"><div className="relative h-10 w-10"><div className="absolute inset-0 rounded-[14px] border border-white/12" /><div className="absolute inset-[9px] rounded-full bg-[#79a9ff] animate-pulse" /></div></div>;
+const PageLoader = () => <div className="kw studio-loader" role="status"><img src="/favicon.svg" alt="" /><span>Carregando a experiência</span><div aria-hidden="true" className="studio-loader-line"/></div>;
 
 const ScrollToTop = () => { const { pathname } = useLocation(); useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }, [pathname]); return null; };
 

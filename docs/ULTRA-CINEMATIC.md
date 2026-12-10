@@ -16,3 +16,6 @@ Tokens compartilhados em src/materia/signature-system.css. Preferir composição
 
 ## Auditoria
 Baseline 7902a2c: 182/183 testes; falha na interação studio-principles. Inspeção das aberturas de 19 rotas principais em desktop/mobile mostra repetição em capas auxiliares, pouca diversidade visual nos serviços e necessidade de mais evidência de motion. Próxima bateria: 58 rotas x 11 resoluções, fluxos funcionais e capturas. Nenhuma nota 9/10 concedida sem revisão visual individual da versão correspondente. Ainda faltam gravação desktop/mobile, métricas Lighthouse e CWV, WCAG completa, revisão de assets 4K/CGI/vídeos, auditoria GPU/memória e confirmação dos serviços adicionais com escopo comercial. Não promover produção até concluir a revisão. 
+
+## Evidências adicionais
+O pipeline também executa axe-core WCAG em 19 rotas representativas desktop/mobile, grava a navegação em WebM com movimento habilitado e mede Lighthouse em quatro rotas nas duas configurações. O relatório separa LCP/CLS/TBT de INP real de campo; a validação de SEO no preview com noindex intencional não é equivalente à de produção. Não presume conformidade WCAG nem CWV de campo. 

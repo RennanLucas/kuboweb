@@ -22,7 +22,7 @@ jobs:
       - run: npm run build
         env:
           KUBO_PREVIEW: "1"
-      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3 lighthouse@12.8.2
       - run: npx playwright install --with-deps chromium
       - name: Browser and viewport checks
         run: |
@@ -32,6 +32,17 @@ jobs:
             sleep 1
           done
           node scripts/editorial-browser-audit.mjs
+      - name: Accessibility, motion recordings and lab metrics
+        if: always()
+        run: |
+          if ! curl -fsS http://127.0.0.1:4173/ >/dev/null; then
+            npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/kubo-quality.log 2>&1 &
+            for attempt in {1..30}; do
+              if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+              sleep 1
+            done
+          fi
+          node scripts/signature-quality.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

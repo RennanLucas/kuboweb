@@ -20,6 +20,7 @@ import "./atelier.css";
 import "./edition.css";
 import "./editorial.css";
 import "./final-refinement.css";
+import "./signature-system.css";
 const wa = "https://wa.me/5511932197334";
 const contactTopics = [...S.map(s => s[0]), "Loja virtual", "Manutenção"];
 const email = "contato.kuboweb@gmail.com";
@@ -181,14 +182,14 @@ function ServiceIndex() {
 }
 function Services() {
   return <section id="servicos" className="service-book">
-    <div className="book-heading"><h2>Serviços</h2><p>Quatro formas de construir sua presença digital.</p></div>
+    <div className="book-heading"><div><small className="act-label">02 / DESCOBERTA</small><h2>Ideias que <em>ganham forma.</em></h2></div><p>Quatro especialidades, da estratégia à aquisição. Explore as demonstrações.</p></div>
     {S.map((s,n)=><ServiceSpread key={s[1]} n={n}/>)}
   </section>;
 }
 function HomeProjects() {
  const shots=[["/materia/mare.webp","/materia/m1.webp"],["/materia/show0.webp","/materia/v1.webp"],["/materia/show1.webp","/materia/b1.webp"]];
  return <section id="projetos" className="home-work pad">
-  <div className="home-work-head"><div><small>01 / PORTFÓLIO AUTORAL</small><h2>Projetos <em>em movimento.</em></h2></div><div><p>Três estudos de direção de arte e experiência. Explore os conceitos, as interfaces e os protótipos.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div>
+  <div className="home-work-head"><div><small>03 / DEMONSTRAÇÃO · PORTFÓLIO AUTORAL</small><h2>Projetos <em>em movimento.</em></h2></div><div><p>Três estudos de direção de arte e experiência. Explore os conceitos, as interfaces e os protótipos.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div>
   <div className="home-work-grid">{W.map((w,n)=><a key={w[1]} className={"work-editorial work-editorial-"+n} href={"/portfolio/"+w[1]}><div className="work-editorial-visual"><img src={shots[n][0]} alt={"Interface do conceito "+w[0]} loading="lazy" decoding="async"/><img className="work-editorial-mobile" src={shots[n][1]} alt="" loading="lazy" decoding="async"/><span className="work-editorial-open"><A/></span></div><div className="work-editorial-caption"><div><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3></div><p>{w[3]}</p></div></a>)}</div>
  </section>;
 }
@@ -210,7 +211,7 @@ function Criteria() {
     <div className="craft-intro"><small><i/> Estúdio Kubo Web</small><h2>O detalhe <em>é o todo.</em></h2><p>Três princípios que orientam cada decisão, da primeira impressão ao uso real.</p></div>
     <div className="craft-grid">
       <div className="craft-nav" role="group" aria-label="Princípios do estúdio">{criteriaDetails.map((entry,i)=><button key={entry.title} type="button" aria-pressed={active===i} onClick={()=>setActive(i)}><small>0{i+1}</small><span>{entry.title}</span><A/></button>)}</div>
-      <div className="craft-feature"><div className="craft-image" key={item.image}><img src={item.image} alt={item.alt} loading="lazy" decoding="async"/></div><div className="craft-caption" aria-live="polite"><small>{item.label}</small><p>{item.description}</p></div></div>
+      <div className="craft-feature"><div className="craft-image" key={item.image}><img src={item.image} alt={item.alt} decoding="async"/></div><div className="craft-caption" role="status" aria-atomic="true"><small>{item.label}</small><p>{item.description}</p></div></div>
     </div>
   </section>;
 }
@@ -611,7 +612,7 @@ function Extra({ u }: { u: string }) {
             ],
           ];
   return (
-    <section className="pad extra intro">
+    <section className={"pad extra intro "+(city?"city-edition":u==="/atendimento"?"directory-edition":u==="/manutencao"?"care-edition":u==="/servicos/loja-virtual"?"shop-edition":"guide-edition")}>
       {city ? <Edition kind="local" leading="Criação de sites em" focus={city.nome}><p>{city.estado} · Atendimento online</p></Edition>
         : u === "/atendimento" ? <Edition kind="directory" leading="Onde" focus="atendemos"><p>Encontre o atendimento da Kubo Web na sua cidade.</p></Edition>
         : u === "/manutencao" ? <Edition kind="care" leading="Manutenção" focus="de sites"><p>Conteúdo, atualizações e operação depois da publicação.</p></Edition>
@@ -637,7 +638,7 @@ function Extra({ u }: { u: string }) {
                 ))}
               </div></section>
             ))}
-            {!filtered.length && <a className="under" href="#contato">Converse com o estúdio <A/></a>}
+            {!filtered.length && <div className="directory-empty"><h2>Não encontrou sua cidade?</h2><p>Atendemos online em todo o Brasil. Conte onde você está e o que precisa.</p><button type="button" onClick={()=>set("")} className="under">Limpar busca</button><a className="under" href="#contato">Converse com o estúdio <A/></a></div>}
           </div>
         </>
       ) : (
@@ -758,9 +759,9 @@ export default function Studio({ path }: { path: string }) {
           <>
             <Aperture />
             <ServiceIndex />
+            <Services />
             <HomeProjects />
             <Manifest />
-            <Services />
             <Worktable />
             <Criteria />
           </>
@@ -773,12 +774,8 @@ export default function Studio({ path }: { path: string }) {
         ) : u === "/servicos" ? (
           <>
             <EditorialIndex kind="services"/><Services />
-            <div className="other pad">
-              <a href="/servicos/loja-virtual">Loja virtual ↗︎</a>
-              <a href="/manutencao">Manutenção ↗︎</a>
-              <a href="/guia/investimento-site-profissional">
-                Guia de investimento ↗︎
-              </a>
+            <div className="other pad extended-services">
+              <div><small>OUTRAS SOLUÇÕES</small><h2>Além da <em>primeira entrega.</em></h2></div><nav aria-label="Outras soluções"><a href="/servicos/loja-virtual"><span>01</span><strong>Comércio digital</strong><A/></a><a href="/manutencao"><span>02</span><strong>Manutenção e evolução</strong><A/></a><a href="/guia/investimento-site-profissional"><span>03</span><strong>Planejamento do investimento</strong><A/></a></nav>
             </div>
           </>
         ) : u === "/sobre" ? (
@@ -801,7 +798,7 @@ export default function Studio({ path }: { path: string }) {
             <Edition kind="faq" leading="Antes de" focus="começar"><p>Dúvidas sobre prazos, investimento e publicação.</p></Edition>
             {faqs.map((f) => (
               <details key={f.question}>
-                <summary>{f.question}</summary>
+                <summary><span>{f.question}</span><span aria-hidden="true" className="faq-mark">+</span></summary>
                 <p>{f.answer}</p>
               </details>
             ))}

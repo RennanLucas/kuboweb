@@ -10,7 +10,7 @@ export function ServiceScene({n}: {n:number}) {
   return (
     <div className={`showroom demo-room demo-${n}`} data-mode={mode}>
       <div className="scene-surface" aria-hidden="true"><div className="demo-coordinate">KW / 0{n+1} — 0{mode+1}</div><Demo mode={mode}/></div>
-      <div className="demo-desk">
+      <div className="demo-desk"><div className="demo-step-label"><span>INTERAÇÃO / 0{mode+1}</span><span>0{demoModes[n].length} ESTADOS</span></div>
       <div className="scene-console" role="group" aria-label={`Demonstração de ${services[n][0]}`}>
         {demoModes[n].map((label, index) => (
           <button type="button" key={label} aria-pressed={mode === index} onClick={() => setMode(index)}>

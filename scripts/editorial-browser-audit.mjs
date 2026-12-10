@@ -9,7 +9,7 @@ await mkdir("audit-results",{recursive:true});
 const browser = await chromium.launch({headless:true});
 const results=[];
 try {
- for (const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:740}]) {
+ for (const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:740},{width:375,height:812},{width:430,height:932},{width:768,height:1024},{width:1024,height:768},{width:1280,height:800},{width:1920,height:1080},{width:2560,height:1440},{width:3840,height:2160}]) {
   const context = await browser.newContext({viewport,reducedMotion:"reduce",deviceScaleFactor:1});
   const page = await context.newPage();
   // No real leads, tracking requests, or external messages are sent.
@@ -23,9 +23,9 @@ try {
     await page.locator("main").waitFor({state:"visible",timeout:12000});
     await page.evaluate(async()=>{await document.fonts.ready;for(const img of document.images) img.loading="eager";});
     await page.waitForFunction(()=>Array.from(document.images).every(img=>img.complete),null,{timeout:12000}).catch(()=>{});
-    const layout=await page.evaluate(()=>({headings:[...document.querySelectorAll("main h1")].length,overflow:document.documentElement.scrollWidth-innerWidth,brokenImages:[...document.images].filter(img=>img.complete&&!img.naturalWidth&&img.getAttribute("src")).map(img=>img.getAttribute("src"))}));
+    const layout=await page.evaluate(()=>({headings:[...document.querySelectorAll("main h1")].length,overflow:document.documentElement.scrollWidth-innerWidth,brokenImages:[...document.images].filter(img=>(!img.complete||!img.naturalWidth)&&img.getAttribute("src")).map(img=>img.getAttribute("src"))}));
     const name=(path==="/"?"home":path.slice(1).replaceAll("/","-"))+"-"+viewport.width;
-    if(viewport.width!==320 && (!path.startsWith("/criacao-de-sites-") || path.endsWith("-santos"))) await page.screenshot({path:"audit-results/"+name+".png",fullPage:true,animations:"disabled",timeout:20000});
+    if(([390,1440].includes(viewport.width) && (!path.startsWith("/criacao-de-sites-") || path.endsWith("-santos"))) || (path==="/" && viewport.width!==320)) await page.screenshot({path:"audit-results/"+name+".png",fullPage:true,animations:"disabled",timeout:20000});
     results.push({path,width:viewport.width,status:response?.status(),...layout,errors,pass:response?.ok()&&layout.headings===1&&layout.overflow<=2&&layout.brokenImages.length===0&&errors.length===0});
    }catch(e){results.push({path,width:viewport.width,pass:false,errors:[...errors,String(e)]})}
    finally{page.off("pageerror",onError)}
@@ -40,8 +40,10 @@ try {
     results.push({flow:"mobile-menu-open",pass:await menu.isVisible()});
     await page.keyboard.press("Escape");
     results.push({flow:"mobile-menu-close",pass:!(await menu.isVisible())});
-    await page.locator(".craft-nav button").nth(1).click();
-    results.push({flow:"studio-principles",pass:await page.locator(".craft-caption").getByText("02 / Experiência").isVisible()});
+    const principle=page.locator(".craft-nav button").nth(1);
+    await principle.click();
+    await page.locator(".craft-caption").getByText("02 / Experiência",{exact:true}).waitFor({state:"visible",timeout:5000});
+    results.push({flow:"studio-principles",pass:await principle.getAttribute("aria-pressed")==="true"});
     await page.goto(base+"/servicos/sites-institucionais");
     await page.getByRole("button",{name:"Mobile",exact:true}).click();
     results.push({flow:"service-demo-mobile",pass:await page.locator(".demo-room").getAttribute("data-mode")==="2"});
@@ -54,6 +56,9 @@ try {
     await page.goto(base+"/atendimento");
     await page.getByRole("searchbox").fill("Santos");
     results.push({flow:"city-directory",pass:await page.locator(".directory").getByRole("link",{name:/Santos/}).count()===1});
+    await page.goto(base+"/faq");
+    await page.locator("main details summary").first().click();
+    results.push({flow:"faq-expansion",pass:await page.locator("main details").first().getAttribute("open")!==null});
     await page.goto(base+"/diagnostico");
     await page.getByRole("button",{name:/Ainda não tenho site/}).click();
     await page.getByRole("button",{name:/Criar um aplicativo ou sistema/}).click();

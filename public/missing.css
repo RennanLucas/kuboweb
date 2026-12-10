@@ -1,0 +1,4 @@
+@font-face{font-family:Kubo;src:url(/materia/dm.woff2)}@font-face{font-family:Serifa;src:url(/materia/it.woff2);font-style:italic}
+body:has(.missing-page){margin:0;background:#1b251d}
+.missing-page{box-sizing:border-box;min-height:100svh;display:grid;place-content:center;justify-items:start;padding:7vw;color:#edf2e6;background:linear-gradient(90deg,#182119 15%,#182119ce 55%,#18211955),url(/atelier/contour.webp) right center/auto 90% no-repeat,#1b251d;font:18px/1.4 Kubo,sans-serif}
+.missing-page img{width:52px}.missing-page h1{font:italic 400 clamp(48px,8vw,125px)/.98 Serifa,serif;letter-spacing:-.065em;margin:.3em 0}.missing-page p{max-width:36ch}.missing-page nav{display:flex;gap:22px;flex-wrap:wrap}.missing-page a{display:inline-grid;min-height:46px;align-content:center;color:#deedca;text-decoration:underline;text-underline-offset:.3em}

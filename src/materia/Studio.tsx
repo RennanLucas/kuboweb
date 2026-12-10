@@ -1,3 +1,4 @@
+import { Edition } from "./Edition";
 import { Study } from "./Studies";
 import { ProjectScene, ServiceSpread } from "./Campaigns";
 import { Aperture } from "./Aperture";
@@ -14,6 +15,7 @@ import "./aperture.css";
 import "./mastercraft.css";
 import "./forge.css";
 import "./atelier.css";
+import "./edition.css";
 const m = "/materia/",
   wa = "https://wa.me/5511932197334";
 const names: Record<string, string> = {
@@ -476,7 +478,7 @@ function Quiz() {
         Diagnóstico /{" "}
         {q ? i + 1 + " de " + questions.length : "Recomendação inicial"}
       </small>
-      <div className="cols" aria-live="polite" key={i}>
+      <progress className="quiz-progress" aria-label="Progresso do diagnóstico" max={questions.length} value={i}/><div className="cols" aria-live="polite" key={i}>
         <div>
           <h1>{q ? q.question : r.title}</h1>
           {i > 0 && (
@@ -595,8 +597,11 @@ function Extra({ u }: { u: string }) {
           ];
   return (
     <section className="pad extra intro">
-      <small>Kubo Web / Estúdio digital</small>
-      <h1>{names[u]}</h1>
+      {city ? <Edition kind="local" leading="Criação de sites em" focus={city.nome}><p>{city.estado} · Atendimento online</p></Edition>
+        : u === "/atendimento" ? <Edition kind="directory" leading="Onde" focus="atendemos"><p>Encontre o atendimento da Kubo Web na sua cidade.</p></Edition>
+        : u === "/manutencao" ? <Edition kind="care" leading="Manutenção" focus="de sites"><p>Conteúdo, atualizações e operação depois da publicação.</p></Edition>
+        : u === "/servicos/loja-virtual" ? <Edition kind="shop" leading="Sua loja," focus="online."><p>Do catálogo ao primeiro pedido.</p></Edition>
+        : <Edition kind="guide" leading="Guia de" focus="investimento"><p>Valores iniciais e escopo para planejar seu próximo site.</p></Edition>}
       {u === "/atendimento" ? (
         <>
           <label>
@@ -611,7 +616,7 @@ function Extra({ u }: { u: string }) {
           <div className="directory">
             {filtered.map((c) => (
               <a key={c.slug} href={"/criacao-de-sites-" + c.slug}>
-                {c.nome} · {c.uf} ↗︎
+                {c.nome} · {c.uf} <A />
               </a>
             ))}
             {!filtered.length && (
@@ -763,9 +768,7 @@ export default function Studio({ path }: { path: string }) {
           </>
         ) : u === "/sobre" ? (
           <>
-            <div className="intro pad">
-              <small>Praia Grande · São Paulo</small>
-              <h1>Kubo Web</h1>
+            <div className="intro pad"><Edition kind="studio" leading="Estúdio" focus="Kubo Web"><p>Praia Grande · São Paulo</p></Edition>
               <div className="cols">
                 <h2>Estúdio digital independente.</h2>
                 <p>
@@ -780,7 +783,7 @@ export default function Studio({ path }: { path: string }) {
           </>
         ) : u === "/faq" ? (
           <div className="intro pad">
-            <h1>Dúvidas</h1>
+            <Edition kind="faq" leading="Antes de" focus="começar"><p>Dúvidas sobre prazos, investimento e publicação.</p></Edition>
             {faqs.map((f) => (
               <details key={f.question}>
                 <summary>{f.question}</summary>

@@ -29,7 +29,7 @@ export const services = [
     "Aquisição e análise",
     "O que acontece depois do clique?",
     "Para empresas que querem entender de onde vêm as oportunidades. A região e a capacidade de atendimento orientam a distribuição do orçamento.",
-    "Em Ritmo, separamos a busca por uma assessoria de corrida da procura por tênis. Cada intenção pede uma mensagem e uma página de destino.",
+    "No mapa de aquisição, acompanhamos a origem da visita, a leitura da página e o envio do formulário. Isso orienta os ajustes de mensagem e destino.",
     "Plano de mídia|Definimos público, teto de investimento e conversão válida. A verba de anúncios é separada da gestão.",
     "Campanhas|Agrupamos termos por intenção, criamos variações dos anúncios e revisamos as páginas de destino.",
     "Leitura de dados|Comparamos as pesquisas com a qualidade dos contatos e propomos ajustes de orçamento.",

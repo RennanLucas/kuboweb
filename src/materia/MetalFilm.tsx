@@ -67,6 +67,7 @@ export function MetalFilm({ paused }: { paused: boolean }) {
     function schedule(){if(!frozen.current && !disposed && visible && ready && !frame && !document.hidden && !motion.matches)frame=requestAnimationFrame(draw)}
     function draw(now:number){
       frame=0;
+      if (!ready || ctx.isContextLost()) return;
       if(now-last>=32){
         phase+=Math.min((now-last)/1000,.05);last=now;
         x+=(lookX-x)*.08;y+=(lookY-y)*.08;
@@ -95,7 +96,12 @@ export function MetalFilm({ paused }: { paused: boolean }) {
     }
     function pointer(e:PointerEvent){if(e.pointerType==='mouse'){lookX=e.clientX/innerWidth-.5;lookY=e.clientY/innerHeight-.5}}
     function refresh(){if(motion.matches)canvas.classList.remove('lit');schedule()}
-    function lost(){ready=false;canvas.classList.remove('lit')}
+    function lost() {
+      ready = false;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      canvas.classList.remove("lit");
+    }
     const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()});observer.observe(stage);
     const resize=new ResizeObserver(size);resize.observe(canvas);
     image.addEventListener('load',load);if(image.complete)load();

@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Mark } from "./Mark";
-import { Alloy } from "./Alloy";
 import { MetalFilm } from "./MetalFilm";
 
 export function Aperture() {
@@ -46,28 +44,28 @@ export function Aperture() {
     <section ref={scene} id="inicio" className="aperture forge atelier" aria-labelledby="aperture-title">
       <div className="forge-frame">
         <div className="atelier-light" aria-hidden="true"/>
-        <div className="ap-optics" aria-hidden="true">
+        <div className="sculpture-window" aria-hidden="true">
+          <div className="ap-optics">
           <picture><img src="/atelier/contour.webp" fetchPriority="high" alt="" onError={(event) => {
             const image = event.currentTarget;
             if (!image.src.endsWith("/apertura/wide.webp")) image.src = "/apertura/wide.webp";
           }}/></picture>
-          <MetalFilm paused={paused}/>
+            <MetalFilm paused={paused}/>
+          </div>
         </div>
         <div className="atelier-folio">
-          <div className="atelier-mark" aria-hidden="true">
-            <Mark />
-            <Alloy eager/>
-          </div>
           <div className="atelier-title">
             <p>Estúdio de design e tecnologia</p>
             <h1 id="aperture-title"><span>Além do</span><em>digital comum.</em></h1>
             <p>Websites premium, landing pages, gestão de Ads e aplicativos.</p>
-            <a href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
+            <div className="atelier-actions">
+              <a href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
+              <button className="film-control atelier-pause" type="button" aria-pressed={paused} onClick={() => pause(!paused)}>
+                {paused ? "Retomar cena" : "Pausar cena"}
+              </button>
+            </div>
           </div>
         </div>
-        <button className="film-control atelier-pause" type="button" aria-pressed={paused} onClick={() => pause(!paused)}>
-          {paused ? "Retomar cena" : "Pausar cena"}
-        </button>
       </div>
     </section>
   );

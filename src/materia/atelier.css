@@ -170,3 +170,65 @@
   @keyframes contour-arrival{from{clip-path:polygon(30% 27%,51% 17%,65% 60%,9% 93%);scale:.87;rotate:-9deg;opacity:.36}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);scale:1;rotate:0}}
 }
 @media(max-width:740px){.kw .atelier-title>p:first-child{font-size:12px}.kw .service-context{gap:1em}}
+
+/* The sculpture has its own crop. Camera movement stays within this window. */
+.kw .sculpture-window {
+  position: absolute;
+  inset: 0 0 0 51%;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg,transparent,#000 12%);
+}
+.kw .atelier .sculpture-window .ap-optics {left:55%;width:min(69vw,110svh)}
+.kw .atelier-folio {right:50%}
+.kw .atelier-folio h1 {font-size:clamp(55px,8.6vw,145px)}
+.kw .atelier-actions {display:flex;align-items:center;gap:clamp(20px,3vw,52px);margin-top:1.6rem;pointer-events:auto}
+.kw .atelier-actions a {margin:0}
+.kw .atelier-actions .atelier-pause {position:static;min-height:44px;padding-inline:14px}
+@media(max-width:740px){
+  .kw.front header {background:#151b16;height:68px;border-bottom:1px solid #d4e1cd20}
+  .kw .atelier {height:auto;min-height:0;background:#151b16}
+  .kw .atelier .forge-frame {
+    position:relative;display:flex;flex-direction:column;height:auto;min-height:100svh;
+    padding-top:68px;overflow:visible;
+  }
+  .kw .atelier .forge-frame:after {display:none}
+  .kw .atelier .sculpture-window {
+    position:relative;inset:auto;width:100%;height:clamp(145px,33svh,340px);
+    flex:1 0 auto;mask-image:none;background:radial-gradient(at 64% 45%,#404e40,#161e18 82%);
+    border-bottom:1px solid #c0d0b62e;
+  }
+  .kw .atelier .sculpture-window .ap-optics {top:49%;left:53%;width:min(92vw,52svh)}
+  .kw .atelier-folio {
+    position:relative;inset:auto;width:100%;padding:clamp(22px,4svh,42px) 6% max(24px,env(safe-area-inset-bottom));
+    flex:0 0 auto;background:#151b16;
+  }
+  .kw .atelier-title {width:100%}
+  .kw .atelier-folio h1 {font-size:clamp(48px,13.7vw,80px);line-height:.98;margin:.14em 0 .23em}
+  .kw .atelier-title>p:first-child {letter-spacing:.085em;color:#c5d2c0}
+  .kw .atelier-folio p {max-width:36ch}
+  .kw .atelier-actions {justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .kw .atelier-actions a {margin:0}
+  .kw .demo-room {aspect-ratio:auto;height:auto;display:flex;flex-direction:column;align-items:center}
+  .kw .demo-room .scene-surface {position:relative;inset:auto;width:100%;aspect-ratio:1.35;overflow:hidden}
+  .kw .demo-room .scene-console {position:static;transform:none;margin:0 8px 12px}
+  .kw .demo-room .app-device {height:86%;top:6%}
+  .kw .demo-room .demo-browser {bottom:5%}
+  .kw .demo-room .acquisition {bottom:8%}
+}
+@media(prefers-reduced-motion:reduce){.kw .atelier-actions .film-control{display:none}}
+@media(max-width:740px){
+  .kw .atelier .sculpture-window .ap-optics {
+    left:50%;top:50%;width:min(82vw,35svh);
+    transform:translate(-50%,-50%) rotate(calc(-14deg + var(--depth)*19deg)) scale(calc(1 + var(--depth)*.08));
+  }
+}
+@media(min-width:741px) and (max-height:490px){
+  .kw .atelier {height:auto;min-height:100svh}
+  .kw .atelier .forge-frame {position:relative;min-height:390px;height:100svh}
+  .kw .atelier-folio {padding-top:65px}
+  .kw .atelier-folio h1 {font-size:clamp(42px,6.1vw,67px)}
+  .kw .atelier-actions {margin-top:10px}
+  .kw .atlas nav {margin:12px 0}
+  .kw .atlas nav a {font-size:clamp(30px,8svh,44px)}
+}

@@ -10,6 +10,7 @@ export function ServiceScene({n}: {n:number}) {
   return (
     <div className={`showroom demo-room demo-${n}`} data-mode={mode}>
       <div className="scene-surface" aria-hidden="true"><Demo mode={mode}/></div>
+      <div className="demo-desk">
       <div className="scene-console" role="group" aria-label={`Demonstração de ${services[n][0]}`}>
         {demoModes[n].map((label, index) => (
           <button type="button" key={label} aria-pressed={mode === index} onClick={() => setMode(index)}>
@@ -17,7 +18,8 @@ export function ServiceScene({n}: {n:number}) {
           </button>
         ))}
       </div>
-      <p className="sr-only" role="status">{demoCaptions[n][mode]}</p>
+      <p className="demo-caption" role="status">{demoCaptions[n][mode]}</p>
+      </div>
     </div>
   );
 }
@@ -63,6 +65,7 @@ export function ProjectScene({n,detail=false}:{n:number;detail?:boolean}){
       <a href={detail?'/portfolio':'/portfolio/'+w[1]}>{detail?'← Projetos':'Abrir o case ↗︎'}</a></div>
     <div className="campaign-media">
       <ProjectFilm n={n}/>
+      {!detail && <a className="campaign-film-link" href={"/portfolio/" + w[1]} aria-label={"Abrir o case " + w[0]}><span aria-hidden="true">↗</span></a>}
       <img className="campaign-phone" loading="lazy" src={assets+"mvb"[n]+"1.webp"} alt={`Vista mobile do conceito ${w[0]}`}/>
     </div>
   </article>

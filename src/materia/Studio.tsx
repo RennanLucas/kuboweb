@@ -2,7 +2,7 @@ import { Worktable } from "./Worktable";
 import { CaseGallery } from "./CaseGallery";
 import { Edition } from "./Edition";
 import { Study } from "./Studies";
-import { ProjectScene, ServiceSpread } from "./Campaigns";
+import { ProjectScene, ServiceSpread, ServiceScene } from "./Campaigns";
 import { Aperture } from "./Aperture";
 import { Mark } from "./Mark";
 import { useRef, useState, useEffect } from "react";
@@ -21,6 +21,7 @@ import "./edition.css";
 import "./editorial.css";
 import "./final-refinement.css";
 import "./signature-system.css";
+import "./director-cut.css";
 const wa = "https://wa.me/5511932197334";
 const contactTopics = [...S.map(s => s[0]), "Loja virtual", "Manutenção"];
 const email = "contato.kuboweb@gmail.com";
@@ -174,22 +175,26 @@ function Manifest() {
     </section>
   );
 }
-function ServiceIndex() {
-  return <section className="service-quick-index" aria-label="Especialidades da Kubo Web">
-    <div className="quick-label"><small>01—04 / ESPECIALIDADES</small><span>Estratégia, design e código.</span></div>
-    <nav>{S.map((s,n)=><a href={"/servicos/"+s[1]} key={s[1]}><small>0{n+1}</small><strong>{s[0]}</strong><A/></a>)}</nav>
-  </section>;
-}
-function Services() {
-  return <section id="servicos" className="service-book">
-    <div className="book-heading"><div><small className="act-label">02 / DESCOBERTA</small><h2>Ideias que <em>ganham forma.</em></h2></div><p>Quatro especialidades, da estratégia à aquisição. Explore as demonstrações.</p></div>
-    {S.map((s,n)=><ServiceSpread key={s[1]} n={n}/>)}
-  </section>;
+function Services({page=false}:{page?:boolean}) {
+ const [active,select]=useState(0);
+ const service=S[active], Title=page?"h1":"h2";
+ const tags=[["Direção de arte","Sites responsivos","SEO técnico"],["Oferta e copy","Conversão","Integrações"],["Pesquisa e mídia","Mensuração","Otimização"],["Produto digital","Sistemas sob medida","Interfaces"]];
+ return <section id="servicos" className={"capability-theatre "+(page?"capability-page":"")} aria-labelledby="capability-heading">
+  <div className="capability-head"><div><small>02 / CAPACIDADES DO ESTÚDIO</small><Title id="capability-heading">Estratégia.<br/> Design. <em>Tecnologia.</em></Title></div><p>Da primeira impressão ao produto que as pessoas usam. Explore as possibilidades e veja como cada solução funciona.</p></div>
+  <div className="capability-console">
+   <div className="capability-index" role="group" aria-label="Escolher especialidade">{S.map((s,n)=><button type="button" key={s[1]} aria-pressed={active===n} onClick={()=>select(n)}><span className="cap-number">0{n+1}</span><span className="cap-label">{s[0]}<small>{s[2]}</small></span><A/></button>)}</div>
+   <div className={"capability-stage cap-scene-"+active} key={service[1]}>
+    <div className="capability-stage-head"><span>EXPERIÊNCIA / 0{active+1}</span><span>DEMONSTRAÇÃO CONCEITUAL</span></div>
+    <ServiceScene n={active}/>
+    <div className="capability-detail"><div><h3>{service[3]}</h3><p>{service[4]}</p><ul>{tags[active].map(tag=><li key={tag}>{tag}</li>)}</ul></div><a className="director-button" href={"/servicos/"+service[1]}>Explorar serviço <A/></a></div>
+   </div>
+  </div>
+ </section>;
 }
 function HomeProjects() {
  const shots=[["/materia/mare.webp","/materia/m1.webp"],["/materia/show0.webp","/materia/v1.webp"],["/materia/show1.webp","/materia/b1.webp"]];
  return <section id="projetos" className="home-work pad">
-  <div className="home-work-head"><div><small>03 / DEMONSTRAÇÃO · PORTFÓLIO AUTORAL</small><h2>Projetos <em>em movimento.</em></h2></div><div><p>Três estudos de direção de arte e experiência. Explore os conceitos, as interfaces e os protótipos.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div>
+  <div className="home-work-head"><div><small>03 / PROJETOS SELECIONADOS · ESTUDOS AUTORAIS</small><h2>Projetos <em>em movimento.</em></h2></div><div><p>Três estudos de direção de arte e experiência. Explore os conceitos, as interfaces e os protótipos.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div>
   <div className="home-work-grid">{W.map((w,n)=><a key={w[1]} className={"work-editorial work-editorial-"+n} href={"/portfolio/"+w[1]}><div className="work-editorial-visual"><img src={shots[n][0]} alt={"Interface do conceito "+w[0]} loading="lazy" decoding="async"/><img className="work-editorial-mobile" src={shots[n][1]} alt="" loading="lazy" decoding="async"/><span className="work-editorial-open"><A/></span></div><div className="work-editorial-caption"><div><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3></div><p>{w[3]}</p></div></a>)}</div>
  </section>;
 }
@@ -211,32 +216,14 @@ function Criteria() {
     <div className="craft-intro"><small><i/> Estúdio Kubo Web</small><h2>O detalhe <em>é o todo.</em></h2><p>Três princípios que orientam cada decisão, da primeira impressão ao uso real.</p></div>
     <div className="craft-grid">
       <div className="craft-nav" role="group" aria-label="Princípios do estúdio">{criteriaDetails.map((entry,i)=><button key={entry.title} type="button" aria-pressed={active===i} onClick={()=>setActive(i)}><small>0{i+1}</small><span>{entry.title}</span><A/></button>)}</div>
-      <div className="craft-feature"><div className="craft-image" key={item.image}><img src={item.image} alt={item.alt} decoding="async"/></div><div className="craft-caption" role="status" aria-atomic="true"><small>{item.label}</small><p>{item.description}</p></div></div>
+      <div className="craft-feature"><div className="craft-image" key={item.image}><img src={item.image} alt={item.alt} decoding="async"/></div><div className="craft-caption" role="status" aria-atomic="true"><span className="craft-label">{item.label}</span><p>{item.description}</p></div></div>
     </div>
   </section>;
 }
-function Contact({ topic }: { topic?: string }) {
+function BriefForm({topic}:{topic?:string}) {
   const [error, set] = useState(false);
   const [prepared, prepare] = useState(false);
-  return (
-    <footer id="contato" className="pad">
-      <div className="cols">
-        <div>
-          <small>
-            <i />
-            Contato
-          </small>
-          <h2>
-            Seu próximo
-            <br />
-            <em>projeto.</em>
-          </h2>
-          <a className="under" href={wa}>
-            +55 11 93219-7334 <A />
-          </a>
-          <a className="contact-email" href={"mailto:" + email}>{email} <A /></a>
-        </div>
-        <form
+  return (<form
           data-studio-brief
           action={wa}
           onSubmit={(e) => {
@@ -298,8 +285,15 @@ function Contact({ topic }: { topic?: string }) {
               Mensagem preparada. Confirme o envio no WhatsApp.
             </p>
           )}
-        </form>
-      </div>
+        </form>);
+}
+function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) {
+  return (
+    <footer id={compact?"rodape":"contato"} className={"pad "+(compact?"footer-compact":"")}>
+      {!compact && <div className="cols">
+        <div><small><i/>Contato</small><h2>Vamos criar<br/><em>algo incrível.</em></h2><a className="under" href={wa}>+55 11 93219-7334 <A/></a><a className="contact-email" href={"mailto:"+email}>{email} <A/></a></div>
+        <BriefForm topic={topic}/>
+      </div>}
       <div className="signature-end" aria-hidden="true">
         <div className="signature-strata"/>
         <Mark />
@@ -321,20 +315,10 @@ function Contact({ topic }: { topic?: string }) {
   );
 }
 function ContactIntro() {
-  return <section className="contact-edition pad" aria-labelledby="contact-heading">
-    <div className="contact-cover">
-      <div className="contact-copy"><small>Kubo Web / Contato</small>
-      <h1 id="contact-heading">Toda ideia começa <em>com uma conversa.</em></h1>
-      <p>Conte o que você quer construir. Organizamos o objetivo, o escopo e os próximos passos juntos.</p>
-      <a className="contact-jump" href="#contato">Apresentar meu projeto <A/></a></div>
-      <div className="contact-art" aria-hidden="true"><div className="contact-orbit"/><div className="contact-orbit second"/><img src="/atelier/anel-acetinado.webp" alt=""/><span>ESTÚDIO INDEPENDENTE · BR</span></div>
-    </div>
-    <div className="contact-index">
-      <div><small>01 / BRIEFING</small><h2>O que você tem em mente?</h2><p>Um objetivo, uma referência, uma dúvida. Não precisa ter tudo definido.</p></div>
-      <div><small>02 / DIREÇÃO</small><h2>Qual é o próximo passo?</h2><p>Conversamos sobre entregas, prazos e investimento antes de começar.</p></div>
-      <div><small>03 / DIAGNÓSTICO</small><h2>Ainda explorando?</h2><a className="under" href="/diagnostico">Encontrar o serviço ideal <A/></a></div>
-    </div>
-  </section>;
+ return <section id="contato" className="director-contact pad" aria-labelledby="contact-heading">
+  <div className="contact-main"><div className="contact-intro"><small>05 / INICIE UM PROJETO</small><h1 id="contact-heading">O próximo <em>grande passo.</em></h1><p>Conte o que você quer construir. Vamos organizar o objetivo, o escopo e a proposta.</p><div className="contact-direct"><a href={wa}>Conversar no WhatsApp <A/></a><a href={"mailto:"+email}>{email} <A/></a></div></div><div className="contact-form-panel"><div className="form-panel-head"><span>BRIEFING / 01</span><span>VAMOS CONVERSAR</span></div><BriefForm/></div></div>
+  <div className="contact-index"><div><small>01 / BRIEFING</small><h2>Uma ideia.</h2><p>Um objetivo, uma referência, uma dúvida. Não precisa ter tudo definido.</p></div><div><small>02 / DIREÇÃO</small><h2>Uma proposta.</h2><p>Conversamos sobre entregas, prazos e investimento antes de começar.</p></div><div><small>03 / DIAGNÓSTICO</small><h2>Qual solução?</h2><a className="under" href="/diagnostico">Encontrar o serviço ideal <A/></a></div></div>
+ </section>;
 }
 function EditorialIndex({kind}: {kind: "services" | "projects"}) {
   const projects = kind === "projects";
@@ -758,7 +742,6 @@ export default function Studio({ path }: { path: string }) {
         {home ? (
           <>
             <Aperture />
-            <ServiceIndex />
             <Services />
             <HomeProjects />
             <Manifest />
@@ -773,7 +756,7 @@ export default function Studio({ path }: { path: string }) {
           <><EditorialIndex kind="projects"/><Projects /></>
         ) : u === "/servicos" ? (
           <>
-            <EditorialIndex kind="services"/><Services />
+            <Services page/>
             <div className="other pad extended-services">
               <div><small>OUTRAS SOLUÇÕES</small><h2>Além da <em>primeira entrega.</em></h2></div><nav aria-label="Outras soluções"><a href="/servicos/loja-virtual"><span>01</span><strong>Comércio digital</strong><A/></a><a href="/manutencao"><span>02</span><strong>Manutenção e evolução</strong><A/></a><a href="/guia/investimento-site-profissional"><span>03</span><strong>Planejamento do investimento</strong><A/></a></nav>
             </div>
@@ -809,7 +792,7 @@ export default function Studio({ path }: { path: string }) {
           <Extra u={u} />
         )}
       </main>
-      <Contact topic={S[i]?.[0] || (u === "/servicos/loja-virtual" ? "Loja virtual" : u === "/manutencao" ? "Manutenção" : undefined)} />
+      <Contact compact={u==="/contato"} topic={S[i]?.[0] || (u === "/servicos/loja-virtual" ? "Loja virtual" : u === "/manutencao" ? "Manutenção" : undefined)} />
     </div>
   );
 }

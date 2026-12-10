@@ -32,7 +32,7 @@ export function ServiceSpread({n,detail=false}:{n:number;detail?:boolean}){
       <small className="service-ordinal">0{n+1} / {s[2]}</small><Title>{s[0]}</Title><p>{detail?s[4]:s[3]}</p>
       <a className="spread-link" href={detail?"#contato":"/servicos/"+s[1]}>{detail?s[9]:"Conhecer o serviço"} <span aria-hidden="true">↗︎</span></a>
     </div>
-    <div className="spread-demo" style={{viewTransitionName:"service-"+s[1]}}><ServiceScene n={n}/><small>Demonstração conceitual · {["Linha","Luma","Mapa de aquisição","Rotina"][n]}</small></div>
+    <div className="spread-demo" style={{viewTransitionName:"service-"+s[1]}}><ServiceScene n={n}/><small>Demonstração conceitual · {["Vereda","Luma","Mapa de aquisição","Rotina"][n]}</small></div>
   </article>
 }
 export function ProjectFilm({n}:{n:number}){

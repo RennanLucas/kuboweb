@@ -8,30 +8,18 @@ export const demoModes = [
 ];
 
 export const demoCaptions = [
-  ["A hierarquia começa no wireframe.", "A navegação acompanha a escala da página.", "O mesmo conteúdo passa para uma coluna."],
+  ["A hierarquia começa no wireframe.", "O estudo Vereda demonstra a composição desktop.", "O mesmo conceito se adapta à leitura no celular."],
   ["A primeira tela apresenta o produto.", "Materiais e função ajudam na decisão.", "A ação principal abre o formulário de interesse."],
   ["Busca, redes e indicação levam à página.", "Cliques e contatos são eventos distintos.", "Os eventos orientam ajustes de anúncio e página."],
   ["A agenda dá acesso à próxima sessão.", "A sessão mostra tarefas e horário.", "A interface confirma a alteração de estado."],
 ];
 
-export function WebsiteDemo({mode}: DemoProps) {
-  return <div className="demo-browser">
-    <div className="demo-browser-nav"><b>LINHA.</b><span>{mode===0?"ESTRUTURA / 01":"Coleção　Estúdio"}</span></div>
-    <div className="demo-browser-grid">
-      <div><small>{mode===0?"01 / CONTEÚDO":"Estúdio de mobiliário"}</small><strong>Madeira.<br/><em>Matéria.</em></strong><span>{mode===0?"CTA principal":"Ver coleção ↗"}</span></div>
-      <div className="furniture-study">
-        <svg aria-hidden="true" viewBox="0 0 180 180" preserveAspectRatio="xMidYMid meet">
-          <ellipse cx="88" cy="149" rx="66" ry="10" fill="#263326" opacity=".18"/>
-          {Array.from({length: 22}, (_, rib) => <path key={rib} transform={`translate(${rib * 1.95} ${-rib * .58})`}
-            d="M36 145 C42 133 52 119 52 104 C52 94 40 66 45 43 C47 31 57 32 61 44 L75 87 Q79 97 94 98 L113 100 Q127 102 124 115 L119 145"
-            fill="none" stroke={rib % 3 === 0 ? "#6e4931" : "#a17c55"} strokeWidth="3.5" strokeLinecap="round"/>)}
-        </svg>
-      </div>
-    </div>
-    <div className="demo-browser-end">Coleção de interiores</div>
-  </div>;
+export function WebsiteDemo({mode}:DemoProps) {
+ return <div className={"site-proof site-proof-"+mode}>
+   <div className="site-proof-frame"><div className="site-proof-bar"><span>VEREDA / ESTUDO AUTORAL</span><span>0{mode+1}</span></div>{mode===0?<div className="site-wireframe"><div className="site-wire-header"><b>VEREDA</b><span>PROJETOS　ESTÚDIO</span></div><div className="site-wire-photo"><span>01 / FOTOGRAFIA</span><strong>Arquitetura<br/>e natureza.</strong></div><div className="site-wire-bottom"><span>MEMORIAL</span><span>CONTATO ↗</span></div></div>:<img src={mode===1?"/materia/show0.webp":"/materia/v1.webp"} alt="" decoding="async" loading="lazy"/>}</div>
+   {mode===1&&<img className="site-proof-mobile" src="/materia/v1.webp" alt="" decoding="async" loading="lazy"/>}
+ </div>;
 }
-
 export function LandingDemo({ mode }: DemoProps) {
   return <>
     <div className="lamp-halo"/>

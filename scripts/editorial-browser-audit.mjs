@@ -42,8 +42,12 @@ try {
     results.push({flow:"mobile-menu-close",pass:!(await menu.isVisible())});
     const principle=page.locator(".craft-nav button").nth(1);
     await principle.click();
-    await page.locator(".craft-caption").getByText("02 / Experiência",{exact:true}).waitFor({state:"visible",timeout:5000});
+    await page.locator(".craft-caption .craft-label").getByText("02 / Experiência",{exact:true}).waitFor({state:"visible",timeout:5000});
     results.push({flow:"studio-principles",pass:await principle.getAttribute("aria-pressed")==="true"});
+    await page.goto(base+"/servicos");
+    await page.getByRole("button",{name:/Gestão de Ads/}).click();
+    await page.getByRole("link",{name:"Explorar serviço",exact:true}).waitFor({state:"visible"});
+    results.push({flow:"capability-switch",pass:await page.getByRole("link",{name:"Explorar serviço",exact:true}).getAttribute("href")==="/servicos/anuncios"});
     await page.goto(base+"/servicos/sites-institucionais");
     await page.getByRole("button",{name:"Mobile",exact:true}).click();
     results.push({flow:"service-demo-mobile",pass:await page.locator(".demo-room").getAttribute("data-mode")==="2"});

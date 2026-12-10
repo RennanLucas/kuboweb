@@ -19,3 +19,6 @@ Baseline 7902a2c: 182/183 testes; falha na interação studio-principles. Inspe�
 
 ## Evidências adicionais
 O pipeline também executa axe-core WCAG em 19 rotas representativas desktop/mobile, grava a navegação em WebM com movimento habilitado e mede Lighthouse em quatro rotas nas duas configurações. O relatório separa LCP/CLS/TBT de INP real de campo; a validação de SEO no preview com noindex intencional não é equivalente à de produção. Não presume conformidade WCAG nem CWV de campo. 
+
+## Director's Cut
+User feedback rejected the previous visual direction. New opening uses an original depth-sorted parametric ribbon field (SVG, not photorealistic 4K), large typographic hierarchy and an integrated selectable portfolio exhibit rather than a framed device hero. Services now use a single interactive capability stage with real conceptual project imagery, avoiding four repetitive sections. Contact opens directly on a real briefing instead of a decorative cover. Baseline c1e0fcc: 638 viewport checks passed; mobile flow failed on hidden craft label, and axe found insufficient contrast on Sálvia imprint; both targeted in this cut. Lighthouse baseline mobile home 96, services 80, portfolio 97, contact 87; new measurements required. No visual approval or production release asserted.

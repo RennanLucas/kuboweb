@@ -83,5 +83,5 @@ export function FrameMotion({route}:{route:string}) {
     preference.addEventListener("change",mount);
     return ()=>{preference.removeEventListener("change",mount);detach();delete root.dataset.cinePlaying;delete root.dataset.cinePaused;};
   },[route,paused]);
-  return <><div className="kw-film-rail" ref={marker} aria-hidden="true"><span/></div><button className="cine-pause" type="button" onClick={toggle} aria-label={paused?"Retomar movimento":"Pausar movimento"} title={paused?"Retomar movimento":"Pausar movimento"}><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{paused?<path d="M6 3l12 7-12 7z"/>:<path d="M5 3h3v14H5zm7 0h3v14h-3z"/>}</svg><span>{paused?"Retomar":"Pausar"} motion</span></button></>;
+  return <><div className="kw-film-rail" ref={marker} aria-hidden="true"><span/></div><button className="cine-pause" type="button" onClick={toggle} aria-label={paused?"Retomar movimento":"Pausar movimento"} title={paused?"Retomar movimento":"Pausar movimento"}><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{paused?<path d="M6 3l12 7-12 7z"/>:<path d="M5 3h3v14H5zm7 0h3v14h-3z"/>}</svg><span>{paused?"Retomar":"Pausar"} movimento</span></button></>;
 }

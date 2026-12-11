@@ -1,0 +1,24 @@
+# Kubo Web / Opening Cut
+
+## Direção e narrativa
+
+1. **Matéria.** Uma escultura de titânio, vidro e luz abre o site. O título e a proposta comercial são HTML, legíveis desde o início. A câmera faz uma aproximação breve; não há vídeo obrigatório, canvas na abertura ou espera para liberar a navegação.
+2. **Em cartaz.** Passagem do grafite para papel verde. Nexo, Forma e Atlas têm uma interface demonstrável; o acesso aos cases é um link explícito.
+3. **Projetos.** A lista de projetos apresenta arte de campanha em vez de repetir as interfaces. Nexo usa linhas de luz; Forma, uma peça de mobiliário; Atlas, relevo e topologia. São estudos autorais, não clientes nem resultados comprovados.
+4. **Rotas de apoio.** Estúdio, comércio, manutenção e atendimento têm capas vetoriais leves. Nas cidades, as cores e a composição são parametrizadas por região e slug; são estampas abstratas, não mapas geográficos.
+5. **Ação.** O menu leva a uma URL de contato, tem retorno de foco por teclado e não reutiliza dashboards como fundo mobile. O briefing não envia nada automaticamente: a pessoa revisa no WhatsApp.
+
+Referências de método: [Lusion](https://lusion.co/) (separação entre posição do estúdio e demonstração do trabalho), [Awwwards / Sites of the Day](https://www.awwwards.com/websites/sites_of_the_day/) (padrão de avaliação, não alegação de prêmio). Nenhum logo, código ou composição de terceiros foi copiado.
+
+## Mídia e movimento
+
+- A arte original da abertura tem 1672 × 941 px. A entrega seleciona WebP de 720, 1200 ou 1672 px; não se apresenta como 4K nativo.
+- Forma tem CGI WebP próprio. Nexo, Atlas e as estampas editoriais são vetores que se mantêm nítidos em resoluções altas.
+- Dolly e cortes usam CSS, respeitando movimento reduzido. Conteúdo, CTA e alternativas de teclado não dependem das animações.
+
+## Verificação e limites
+
+- Rodar typecheck, build com `KUBO_PREVIEW=1` e a auditoria de navegador sobre o SHA publicado.
+- Conferir as 58 rotas nas três classes de tela, revisão de teclado e toque, e estados de menu, pesquisa, diagnóstico, formulário, demonstrações e projetos.
+- Inspecionar capturas e vídeos visualmente. A existência de um artefato ou um deploy READY não é aprovação estética.
+- Não promover, mesclar em main, excluir projetos, enviar leads reais nem remover a proteção do preview.

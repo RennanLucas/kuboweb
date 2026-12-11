@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { cases, services } from "./content";
-import {ConceptInterface} from "./ConceptInterface";
 import { AdsDemo, AppDemo, demoCaptions, demoModes, LandingDemo, WebsiteDemo } from "./ServiceDemos";
-const assets="/materia/";
+import { CaseCampaignArt } from "./CaseCampaignArt";
 const demos = [WebsiteDemo, LandingDemo, AdsDemo, AppDemo];
 
 export function ServiceScene({n}: {n:number}) {
@@ -36,7 +35,20 @@ export function ServiceSpread({n,detail=false}:{n:number;detail?:boolean}){
     <div className="spread-demo" style={{viewTransitionName:"service-"+s[1]}}><ServiceScene n={n}/><small>Demonstração conceitual · {["Forma","Forma","Nexo · dados ilustrativos","Atlas"][n]}</small></div>
   </article>
 }
-export function ProjectScene({n,detail=false}:{n:number;detail?:boolean}){
- const w=cases[n],Title=detail?"h1":"h3";
- return <article className={"project-scene project-exhibit project-exhibit-"+n}><div className="campaign-title"><small>0{n+1} / {w[2]} · Estudo conceitual</small><Title>{w[0]}</Title><p>{w[3]}</p><a href={detail?"/portfolio":"/portfolio/"+w[1]}>{detail?"← Projetos":"Abrir o case ↗"}</a></div><div className="project-exhibit-stage"><ConceptInterface project={n}/><span>INTERFACE AUTORAL / DEMONSTRAÇÃO</span></div></article>;
+export function ProjectScene({ n, detail = false }: { n: number; detail?: boolean }) {
+  const work = cases[n];
+  const Title = detail ? "h1" : "h3";
+
+  return <article className={`project-scene project-exhibit project-exhibit-${n}`}>
+    <div className="campaign-title">
+      <small>0{n+1} / {work[2]} · Estudo conceitual</small>
+      <Title>{work[0]}</Title>
+      <p>{work[3]}</p>
+      <a href={detail ? "/portfolio" : "/portfolio/"+work[1]}>{detail ? "← Projetos" : "Abrir o case ↗"}</a>
+      {detail && <div><a className="case-interface-link" href="#telas-do-conceito">Ver a interface <span aria-hidden="true">↓</span></a></div>}
+    </div>
+    <div className="project-exhibit-stage case-campaign-stage">
+      <CaseCampaignArt project={n} priority={detail}/>
+    </div>
+  </article>;
 }

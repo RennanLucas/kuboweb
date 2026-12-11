@@ -1,13 +1,63 @@
-import {useState} from "react";
-import {CinematicField} from "./CinematicField";
-import {ConceptInterface,conceptMeta} from "./ConceptInterface";
-export function Aperture(){
- const [active,setActive]=useState(0),scene=conceptMeta[active];
- return <section className="portfolio-opening" id="inicio" aria-labelledby="aperture-title">
-  <CinematicField/>
-  <div className="po-top"><span><i/> KUBO WEB / ESTÚDIO DIGITAL</span><span>DESIGN / TECNOLOGIA / ESTRATÉGIA</span></div>
-  <div className="po-main"><div className="po-copy"><small>ESTÚDIO CRIATIVO INDEPENDENTE</small><h1 id="aperture-title">O digital<br/><em>em outra escala.</em></h1><p>Sites, landing pages, aplicativos e gestão de anúncios. Unimos direção de arte, engenharia e estratégia para transformar presença digital em experiências de marca.</p><div className="po-actions"><a className="director-button" href="#contato">Iniciar um projeto <span aria-hidden="true">↗</span></a><a className="director-text-link" href="#projetos">Explorar trabalhos ↓</a></div></div>
-  <div className={"po-exhibit po-"+scene.tone} key={scene.slug}><div className="po-exhibit-top"><span>ESTUDO AUTORAL / 0{active+1}</span><span>{scene.kind}</span></div><ConceptInterface project={active}/><div className="po-exhibit-bottom"><div><strong>{scene.name}</strong><p>{scene.caption}</p></div><a href={"/portfolio/"+scene.slug} aria-label={"Abrir case "+scene.name}>↗</a></div></div></div>
-  <div className="po-bottom"><span>ESTÚDIO / PRAIA GRANDE · BRASIL</span><div role="group" aria-label="Selecionar projeto em destaque">{conceptMeta.map((s,i)=><button key={s.slug} type="button" aria-label={`0${i+1} ${s.name}`} aria-pressed={i===active} onClick={()=>setActive(i)}><span>0{i+1}</span>{s.name}</button>)}</div><a href="#servicos">DESCOBRIR ↓</a></div>
- </section>;
+import { useState } from "react";
+import { ConceptInterface, conceptMeta } from "./ConceptInterface";
+import "./opening-cut.css";
+
+const matte = "/signature/materia-";
+
+export function Aperture() {
+  const [active, setActive] = useState(0);
+  const scene = conceptMeta[active];
+
+  return (
+    <>
+      <section className="opening-cut" id="inicio" aria-labelledby="aperture-title">
+        <picture className="opening-cut__matte" aria-hidden="true">
+          <img src={matte + "1200.webp"}
+            srcSet={matte + "720.webp 720w, " + matte + "1200.webp 1200w, " + matte + "1672.webp 1672w"}
+            sizes="100vw" width={1672} height={941}
+            alt="" decoding="async" fetchPriority="high" />
+        </picture>
+        <div className="opening-cut__light" aria-hidden="true" />
+        <div className="opening-cut__frame">
+          <div className="opening-cut__slate"><span>01 / KUBO WEB</span><span>PRAIA GRANDE · BRASIL</span></div>
+          <div className="opening-cut__copy">
+            <p className="opening-cut__eyebrow">Direção de arte & engenharia digital</p>
+            <h1 id="aperture-title">O digital<br/><em>em outra escala.</em></h1>
+            <p className="opening-cut__description">Sites, landing pages, aplicativos e gestão de anúncios. Criamos a presença digital da sua marca, da primeira impressão ao primeiro contato.</p>
+            <div className="opening-cut__actions">
+              <a href="#contato">Iniciar um projeto <span aria-hidden="true">↗</span></a>
+              <a href="#estudo-em-cartaz">Explorar trabalhos <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <div className="opening-cut__colophon"><span>SÉRIE MATERIAL / 001</span><span>TITÂNIO · VIDRO · LUZ</span></div>
+        </div>
+      </section>
+
+      <section className="kubo-screening pad" id="estudo-em-cartaz" aria-labelledby="screen-title">
+        <div className="kubo-screening__index">
+          <p className="opening-cut__eyebrow">02 / Em cartaz</p>
+          <h2 id="screen-title">O design <em>em uso.</em></h2>
+          <p>Estudos autorais do estúdio. Escolha um projeto e veja a interface em contexto.</p>
+          <div className="kubo-screening__controls" role="group" aria-label="Selecionar projeto em destaque">
+            {conceptMeta.map((item, index) => (
+              <button key={item.slug} type="button" aria-label={`0${index + 1} ${item.name}`}
+                aria-controls="kubo-screening-project" aria-pressed={index === active} onClick={() => setActive(index)}>
+                <span aria-hidden="true">0{index + 1}</span>{item.name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="kubo-screening__project" id="kubo-screening-project">
+          <div key={scene.slug} className="kubo-screening__take">
+            <div className="kubo-screening__notation"><span>ESTUDO AUTORAL / 0{active + 1}</span><span>{scene.kind}</span></div>
+            <ConceptInterface project={active}/>
+            <div className="kubo-screening__caption">
+              <p aria-live="polite"><strong>{scene.name}</strong><span>{scene.caption}</span></p>
+              <a href={"/portfolio/" + scene.slug} aria-label={"Abrir case " + scene.name}>Explorar <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
 }

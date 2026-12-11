@@ -195,3 +195,24 @@
  ::view-transition-old(root){animation-duration:160ms}
  ::view-transition-new(root){animation-duration:260ms}
 }
+
+/* Keep the background stationary while the native modal has focus. */
+@supports selector(body:has(dialog[open])) {
+  body:has(.kw .cinematic-menu[open]) { overflow: hidden; }
+}
+.kw .cinematic-menu :is(a,button):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+/* Process chrome is printed on light stock; scene-specific overlays keep their own ink. */
+.kw .method-exhibit .process-proof .process-proof-label { color: #21392b; }
+.kw .method-exhibit .process-proof > h3 { color: #21392b; }
+
+.kw .new-work-preview.work-plate-0 { --plate-ink:#d8edc9; --plate-matte:#102017; --plate-rule:#648269; background:#102017; }
+.kw .new-work-preview.work-plate-1 { --plate-ink:#f5e6d4; --plate-matte:#302219; --plate-rule:#a28a74; background:#302219; }
+.kw .new-work-preview.work-plate-2 { --plate-ink:#def0e6; --plate-matte:#102322; --plate-rule:#5d7b73; background:#102322; }
+.kw .new-portfolio-item .new-work-preview { padding:clamp(14px,2.4vw,45px); }
+.kw .menu-concept .cinema-plate { display:block; width:100%; min-height:180px; object-fit:contain; }
+.kw .city-edition .edition-copy h1 { overflow-wrap: normal; text-wrap: balance; }
+.kw .city-edition .edition-copy h1 em { font-size:.9em; }
+@media (max-width: 550px) {
+  .kw .cinematic-menu .menu-aperture { display:none; }
+  .kw .city-edition .edition-copy h1 { font-size:clamp(2.3rem, 11vw, 3.7rem); }
+}

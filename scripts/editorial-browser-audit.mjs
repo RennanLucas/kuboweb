@@ -10,7 +10,7 @@ const browser = await chromium.launch({headless:true});
 const results=[];
 try {
  for (const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:740},{width:375,height:812},{width:430,height:932},{width:768,height:1024},{width:1024,height:768},{width:1280,height:800},{width:1920,height:1080},{width:2560,height:1440},{width:3840,height:2160}]) {
-  const context = await browser.newContext({viewport,reducedMotion:"reduce",deviceScaleFactor:1});
+  const context = await browser.newContext({viewport,reducedMotion:"reduce",deviceScaleFactor:1,hasTouch:viewport.width <= 430});
   const page = await context.newPage();
   // No real leads, tracking requests, or external messages are sent.
   await context.route("**/*",route=>route.request().url().startsWith(base+"/")?route.continue():route.abort());
@@ -25,18 +25,30 @@ try {
     await page.waitForFunction(()=>Array.from(document.images).every(img=>img.complete),null,{timeout:12000}).catch(()=>{});
     const layout=await page.evaluate(()=>({headings:[...document.querySelectorAll("main h1")].length,overflow:document.documentElement.scrollWidth-innerWidth,brokenImages:[...document.images].filter(img=>(!img.complete||!img.naturalWidth)&&img.getAttribute("src")).map(img=>img.getAttribute("src"))}));
     const name=(path==="/"?"home":path.slice(1).replaceAll("/","-"))+"-"+viewport.width;
-    if([390,1440].includes(viewport.width) || (path==="/" && viewport.width!==320)) await page.screenshot({path:"audit-results/"+name+".png",fullPage:true,animations:"disabled",timeout:20000});
+    if([390,768,1440].includes(viewport.width) || (path==="/" && viewport.width!==320)) await page.screenshot({path:"audit-results/"+name+".png",fullPage:true,animations:"disabled",timeout:20000});
     results.push({path,width:viewport.width,status:response?.status(),...layout,errors,pass:response?.ok()&&layout.headings===1&&layout.overflow<=2&&layout.brokenImages.length===0&&errors.length===0});
    }catch(e){results.push({path,width:viewport.width,pass:false,errors:[...errors,String(e)]})}
    finally{page.off("pageerror",onError)}
   }
-  if([320,390,1440].includes(viewport.width)){
+  if([320,390,768,1440].includes(viewport.width)){
    const check=async(name,path,fn)=>{
     try{await page.goto(base+path,{waitUntil:"domcontentloaded"});if(!await fn())throw new Error("Assertion failed");results.push({flow:name,width:viewport.width,pass:true});}
     catch(e){results.push({flow:name,width:viewport.width,pass:false,errors:[String(e)]});await page.screenshot({path:"audit-results/failed-"+name+"-"+viewport.width+".png",fullPage:true,timeout:15000}).catch(()=>{});}
    };
+   await check("opening-artwork-and-links","/",async()=>{
+    const artwork=page.locator(".opening-cut__matte img");
+    await artwork.evaluate(img=>img.decode());
+    return await artwork.evaluate(img=> {
+     const matte=getComputedStyle(img.parentElement);
+     const frame=img.closest(".opening-cut").getBoundingClientRect();
+     return img.naturalWidth>0 && img.currentSrc.includes("/signature/materia-") &&
+       matte.maskImage==="none" && Math.abs(img.getBoundingClientRect().width-frame.width) <= 2;
+    }) &&
+     await page.locator(".opening-cut h1").isVisible() &&
+     await page.getByRole("link",{name:"Explorar trabalhos"}).getAttribute("href")==="#estudo-em-cartaz";
+   });
    await check("hero-project-switch","/",async()=>{for(const [n,label] of [[2,"Forma"],[3,"Atlas"],[1,"Nexo"]]){await page.getByRole("button",{name:"0"+n+" "+label,exact:true}).click();if(!await page.getByRole("link",{name:"Abrir case "+label,exact:true}).isVisible())return false;}return true;});
-   if(viewport.width<768)await check("mobile-menu","/",async()=>{await page.getByRole("button",{name:"Menu",exact:true}).click();const menu=page.getByRole("dialog",{name:"Navegação"});if(!await menu.isVisible())return false;await page.keyboard.press("Escape");await menu.waitFor({state:"hidden"});return true;});
+   await check("menu-keyboard","/",async()=>{await page.getByRole("button",{name:"Menu",exact:true}).click();const menu=page.getByRole("dialog",{name:"Navegação"});if(!await menu.isVisible()||!await menu.getByRole("button",{name:/Fechar/}).evaluate(node=>document.activeElement===node))return false;await page.keyboard.press("Tab");if(!await menu.evaluate(node=>node.contains(document.activeElement)))return false;await page.keyboard.press("Escape");await menu.waitFor({state:"hidden"});return await page.getByRole("button",{name:"Menu",exact:true}).evaluate(node=>document.activeElement===node);});
    await check("studio-principles","/",async()=>{for(const i of [1,2,0]){const button=page.locator(".craft-nav button").nth(i);await button.click();const caption=page.locator(".craft-caption .craft-label");await caption.waitFor({state:"visible"});if(await caption.textContent()!==["01 / Direção visual","02 / Experiência","03 / Estratégia"][i]||await button.getAttribute("aria-pressed")!=="true")return false;}return true;});
    await check("process-development","/",async()=>{await page.getByRole("button",{name:"Desenvolvimento",exact:true}).click();return await page.locator(".process-proof").getByText("Da informação à decisão.",{exact:true}).isVisible();});
    await check("capability-switch","/servicos",async()=>{await page.getByRole("button",{name:/Gestão de Ads/}).click();const link=page.getByRole("link",{name:"Explorar serviço",exact:true});await link.waitFor({state:"visible"});return await link.getAttribute("href")==="/servicos/anuncios";});
@@ -47,6 +59,12 @@ try {
    await check("process-scenes","/",async()=>{for(const [label,scene] of [["Imersão","discovery"],["Direção criativa","art"],["Experiência","flow"],["Desenvolvimento","engineering"],["Lançamento","quality"]]){await page.getByRole("button",{name:label,exact:true}).click();if(!await page.locator(".method-"+scene).isVisible())return false;}return true;});
    await check("concept-commerce","/portfolio/forma",async()=>{await page.locator(".case-interactive").getByRole("button",{name:/Selecionar peça/}).click();return await page.locator(".case-interactive").getByText("1 ITEM NA SELEÇÃO").isVisible();});
    await check("city-directory","/atendimento",async()=>{await page.getByRole("searchbox").fill("Santos");return await page.locator(".directory").getByRole("link",{name:/Santos/}).count()===1;});
+   await check("city-directory-empty-recovery","/atendimento",async()=>{
+    await page.getByRole("searchbox").fill("cidade-inexistente-qa");
+    await page.getByRole("heading",{name:"Não encontrou sua cidade?"}).waitFor({state:"visible"});
+    await page.getByRole("button",{name:"Limpar busca"}).click();
+    return await page.locator(".directory a").count()===cities.length;
+   });
    await check("faq-expansion","/faq",async()=>{await page.locator("main details summary").first().click();return await page.locator("main details").first().getAttribute("open")!==null;});
    await check("diagnostico-app","/diagnostico",async()=>{await page.getByRole("button",{name:/Ainda não tenho site/}).click();await page.getByRole("button",{name:/Criar um aplicativo ou sistema/}).click();await page.getByRole("button",{name:/^Não.*apresentar/i}).click();await page.getByRole("button",{name:/^Não.*contato/i}).click();await page.getByRole("button",{name:/Posicionamento e imagem/}).click();return await page.getByRole("heading",{name:"Aplicativos",exact:true}).isVisible();});
    await check("briefing-whitespace-validation","/contato",async()=>{await page.locator("select[name=topic]").selectOption({label:"Loja virtual"});await page.locator("textarea[name=brief]").fill("   ");await page.getByRole("button",{name:/Abrir no WhatsApp/}).click();return await page.getByRole("alert").isVisible();});

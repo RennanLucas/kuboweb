@@ -3,7 +3,7 @@ import {createRequire} from "node:module";
 import {mkdir,writeFile,rename} from "node:fs/promises";
 import {spawnSync} from "node:child_process";
 const require=createRequire(import.meta.url);
-const base="http://127.0.0.1:4173";
+const base=process.env.BASE_URL || "http://127.0.0.1:4173";
 const routes=["/","/servicos","/portfolio","/sobre","/contato","/diagnostico","/faq","/atendimento","/manutencao","/servicos/sites-institucionais","/servicos/landing-pages","/servicos/aplicativos","/servicos/anuncios","/servicos/loja-virtual","/portfolio/nexo","/portfolio/forma","/portfolio/atlas","/guia/investimento-site-profissional","/criacao-de-sites-santos"];
 const out="audit-results/signature";
 await mkdir(out,{recursive:true});
@@ -55,7 +55,12 @@ try{
   await stateCheck("/portfolio/forma","case-mobile",async()=>{await p.getByRole("group",{name:"Formato da demonstração"}).getByRole("button",{name:"Mobile",exact:true}).click()});
   await stateCheck("/servicos","ads",async()=>{await p.getByRole("button",{name:/Gestão de Ads/}).click()});
   if(label==="mobile")await stateCheck("/","menu-open",async()=>{await p.getByRole("button",{name:"Menu",exact:true}).click()});
-  try{await p.goto(base+"/",{waitUntil:"domcontentloaded"});await p.waitForTimeout(900);results.interactiveStates.push({route:"/",viewport:label,state:"webgl",rendered:await p.locator(".cinema-field canvas[data-ready=true]").count()===1,fallbackAllowed:true});}catch(e){results.errors.push({route:"/",viewport:label,state:"webgl",message:String(e)})}
+  await stateCheck("/","opening-forma",async()=>{await p.getByRole("button",{name:"02 Forma",exact:true}).click();await p.getByRole("link",{name:"Abrir case Forma",exact:true}).waitFor({state:"visible"});await p.locator(".opening-cut__matte img").evaluate(img=>img.decode());});
+  await stateCheck("/atendimento","directory-empty",async()=>{await p.getByRole("searchbox").fill("cidade-inexistente-qa");await p.getByRole("heading",{name:"Não encontrou sua cidade?"}).waitFor({state:"visible"});});
+  await stateCheck("/faq","faq-expanded",async()=>{await p.locator("main summary").first().click();});
+  await stateCheck("/contato","briefing-validation",async()=>{await p.locator("textarea[name=brief]").fill("   ");await p.getByRole("button",{name:/Abrir no WhatsApp/}).click();await p.getByRole("alert").waitFor({state:"visible"});});
+  await stateCheck("/","opening-atlas",async()=>{await p.getByRole("button",{name:"03 Atlas",exact:true}).click();await p.getByRole("link",{name:"Abrir case Atlas",exact:true}).waitFor({state:"visible"});});
+
   await ctx.close();
   if(video){const from=await video.path();const file=out+"/navigation-"+label+".webm";await rename(from,file);results.recordings.push(file)}
  }

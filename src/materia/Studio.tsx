@@ -1,11 +1,13 @@
 import { Worktable } from "./Worktable";
 import { CaseGallery } from "./CaseGallery";
+import { CaseCampaignArt } from "./CaseCampaignArt";
+import { EditorialPlate } from "./EditorialPlate";
 import { Edition } from "./Edition";
 import { ConceptInterface } from "./ConceptInterface";
 import { ProjectScene, ServiceSpread, ServiceScene } from "./Campaigns";
 import { Aperture } from "./Aperture";
 import { Mark } from "./Mark";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useId } from "react";
 import { services as S, cases as W } from "./content";
 import SEO from "../components/SEO";
 import { faqs } from "../data/faqs";
@@ -73,6 +75,7 @@ function Header() {
   const [active, preview] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const closing = useRef(false);
   const menuNotes = ["Experiências digitais com identidade.", "Explore os estudos autorais do estúdio.", "Da estratégia ao produto digital.", "Conheça o nosso método e direção.", "Encontre uma solução para o seu negócio.", "Conte o que deseja construir."];
   const closeMenu = () => {
@@ -103,7 +106,7 @@ function Header() {
           <a href="/servicos" aria-current={location.pathname.startsWith("/servicos")?"page":undefined}>Serviços</a>
           <a href="/sobre" aria-current={location.pathname==="/sobre"?"page":undefined}>Estúdio</a>
         </nav>
-        <a className="start" href="#contato">
+        <a className="start" href="/contato">
           <i />
           Iniciar projeto
           <A />
@@ -114,7 +117,7 @@ function Header() {
           aria-expanded={menuOpen}
           aria-controls="studio-menu"
           ref={menuButton}
-          onClick={() => { const node=ref.current; if(node && !node.open){ closing.current=false; preview(0); node.showModal(); setMenuOpen(true); } }}
+          onClick={() => { const node=ref.current; if(node && !node.open){ closing.current=false; preview(0); node.showModal(); setMenuOpen(true); closeButton.current?.focus({ preventScroll: true }); } }}
         >
           <span>Menu</span>
           <b />
@@ -123,10 +126,10 @@ function Header() {
       <dialog id="studio-menu" className="atlas cinematic-menu" onCancel={e=>{e.preventDefault(); closeMenu()}} onClose={()=>{ closing.current=false; setMenuOpen(false); menuButton.current?.focus({preventScroll:true}); }} ref={ref} aria-label="Navegação">
         <div>
           <Logo />
-          <button onClick={closeMenu}>Fechar ×</button>
+          <button type="button" ref={closeButton} onClick={closeMenu}>Fechar ×</button>
         </div>
         <aside aria-hidden="true" className="menu-aperture">
-          <div className="menu-concept" key={active}><div className="menu-scene-label">KUBO WEB / 0{active+1}</div><ConceptInterface project={active%3}/><p>{menuNotes[active]}</p></div>
+          <div className="menu-concept" key={active}><div className="menu-scene-label">KUBO WEB / 0{active+1}</div><EditorialPlate kind={active === 1 ? "local" : active === 4 ? "guide" : "studio"}/><p>{menuNotes[active]}</p></div>
         </aside>
         <nav>
           {[
@@ -135,7 +138,7 @@ function Header() {
             ["Serviços", "/servicos"],
             ["Estúdio", "/sobre"],
             ["Diagnóstico", "/diagnostico"],
-            ["Contato", "#contato"],
+            ["Contato", "/contato"],
           ].map(([n, u], index) => (
             <a
               key={u}
@@ -202,7 +205,7 @@ function Services({page=false}:{page?:boolean}) {
  </section>;
 }
 function HomeProjects(){
- return <section id="projetos" className="home-work pad new-portfolio"><div className="home-work-head"><div><small>03 / ESTUDOS AUTORAIS</small><h2>Ideias que <em>ganham vida.</em></h2></div><div><p>Três conceitos independentes, com interfaces construídas para demonstrar design e engenharia.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div><div className="new-portfolio-list">{W.map((w,n)=><article key={w[1]} className={"new-portfolio-item new-work-"+n}><div className="new-work-info"><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3><p>{w[3]}</p><a href={"/portfolio/"+w[1]} className="under">Explorar case <A/></a></div><div className="new-work-preview"><ConceptInterface project={n}/></div></article>)}</div></section>
+ return <section id="projetos" className="home-work pad new-portfolio"><div className="home-work-head"><div><small>03 / ESTUDOS AUTORAIS</small><h2>Ideias que <em>ganham vida.</em></h2></div><div><p>Três conceitos independentes, com interfaces construídas para demonstrar design e engenharia.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div><div className="new-portfolio-list">{W.map((w,n)=><article key={w[1]} className={"new-portfolio-item new-work-"+n}><div className="new-work-info"><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3><p>{w[3]}</p><a href={"/portfolio/"+w[1]} className="under">Explorar case <A/></a></div><div className={"new-work-preview work-plate-" + n}><CaseCampaignArt project={n}/></div></article>)}</div></section>
 }
 const criteriaDetails = [
   { title:"Forma", label:"01 / Direção visual", description:"Partimos da identidade, da voz e das escolhas de cada marca." },
@@ -221,6 +224,7 @@ function Criteria() {
   </section>;
 }
 function BriefForm({topic}:{topic?:string}) {
+  const errorId = useId();
   const [error, set] = useState(false);
   const [prepared, prepare] = useState<string | null>(null);
   return (<form
@@ -258,7 +262,7 @@ function BriefForm({topic}:{topic?:string}) {
             <textarea
               name="brief"
               aria-invalid={error || undefined}
-              aria-describedby={error ? "brief-error" : undefined}
+              aria-describedby={error ? errorId : undefined}
               required
               maxLength={750}
               onChange={() => {
@@ -268,8 +272,8 @@ function BriefForm({topic}:{topic?:string}) {
               placeholder="Qual é o seu objetivo?"
             />
           </label>
-          {error && <p id="brief-error" role="alert">Descreva o projeto antes de continuar.</p>}
-          <button className="btn">
+          {error && <p id={errorId} role="alert">Descreva o projeto antes de continuar.</p>}
+          <button type="submit" className="btn">
             Abrir no WhatsApp <A />
           </button>
           <span>Você revisa a mensagem antes de enviar.</span>
@@ -301,7 +305,7 @@ function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) 
         <a href="/faq">Dúvidas</a>
         <a href="/contato">Contato</a>
         <a href="/atendimento">Atendimento</a>
-        <a href="#topo">Voltar ao topo ↑</a>
+        <a href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a>
       </div>
       <div className="footer-colophon"><span>© {new Date().getFullYear()} Kubo Web</span><span>Praia Grande / SP · Brasil</span><a href="https://www.instagram.com/kuboweb_oficial" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
     </footer>
@@ -535,7 +539,7 @@ function Extra({ u }: { u: string }) {
           ];
   return (
     <section className={"pad extra intro "+(city?"city-edition":u==="/atendimento"?"directory-edition":u==="/manutencao"?"care-edition":u==="/servicos/loja-virtual"?"shop-edition":"guide-edition")}>
-      {city ? <Edition kind="local" leading="Criação de sites em" focus={city.nome}><p>{city.estado} · Atendimento online</p></Edition>
+      {city ? <Edition kind="local" leading="Criação de sites em" focus={city.nome} locality={city}><p>{city.estado} · Atendimento online</p></Edition>
         : u === "/atendimento" ? <Edition kind="directory" leading="Onde" focus="atendemos"><p>Encontre o atendimento da Kubo Web na sua cidade.</p></Edition>
         : u === "/manutencao" ? <Edition kind="care" leading="Manutenção" focus="de sites"><p>Conteúdo, atualizações e operação depois da publicação.</p></Edition>
         : u === "/servicos/loja-virtual" ? <Edition kind="shop" leading="Sua loja," focus="online."><p>Do catálogo ao primeiro pedido.</p></Edition>

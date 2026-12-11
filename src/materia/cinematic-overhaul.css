@@ -237,3 +237,12 @@
 .kw .catalogue-mark-2 { background:repeating-radial-gradient(ellipse at 70% 25%,#1b3740 0 4px,#93ae9e 4px 5px,#1b3740 5px 7px) }
 .kw .new-portfolio-item[id] { scroll-margin-block-start:clamp(65px,9vw,110px) }
 @media (max-width:780px){ .kw .portfolio-catalogue{grid-template-columns:minmax(0,1fr);gap:28px} }
+
+/* Put the regional imprint on the outside edge on narrow screens, not beneath headline ink. */
+@media (max-width:740px) {
+  .kw :is(.ed-local,.ed-directory,.ed-care,.ed-guide,.ed-faq) .edition-art { opacity:.9 }
+  .kw .edition-art .cinema-plate {
+    width:74%; height:96%; right:-1%; top:3%; opacity:.68;
+    mask-image:linear-gradient(90deg,transparent 2%,#000 47%);
+  }
+}

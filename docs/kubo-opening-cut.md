@@ -22,3 +22,10 @@ Referências de método: [Lusion](https://lusion.co/) (separação entre posiç�
 - Conferir as 58 rotas nas três classes de tela, revisão de teclado e toque, e estados de menu, pesquisa, diagnóstico, formulário, demonstrações e projetos.
 - Inspecionar capturas e vídeos visualmente. A existência de um artefato ou um deploy READY não é aprovação estética.
 - Não promover, mesclar em main, excluir projetos, enviar leads reais nem remover a proteção do preview.
+
+## Critérios práticos de revisão
+
+- A abertura ocupa a primeira dobra sem sobrepor a linha editorial no menu. A arte preenche o lado direito em desktop e o fundo do mobile sem esconder links.
+- O estudo em cartaz é uma seção independente, não o mockup flutuante antigo; os controles devem continuar clicáveis sobre toda a faixa.
+- Nas capas municipais, comparar cidades curtas e longas em 390, 768 e 1440 px. O mesmo sistema visual é intencional; o selo regional não deve sumir na versão pequena.
+- Na revisão do processo, verificar contraste de legenda e título no papel claro antes de olhar a cena interna. O teclado deve fechar o menu e devolver o foco ao botão inicial.

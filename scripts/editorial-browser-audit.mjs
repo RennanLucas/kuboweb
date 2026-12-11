@@ -48,6 +48,27 @@ try {
     const plate=page.locator(".edition-cover .cinema-plate");
     return shapes.size===variants.length && await plate.isVisible() && await plate.locator("text > g").count()===0 && (await plate.textContent()).includes("CATÁLOGO / COMPRA");
    });
+   await check("commerce-vitrine-sacola-entrega","/servicos/loja-virtual",async()=>{
+    const demo=page.locator(".commercial-spread");
+    await demo.getByRole("button",{name:"Entrega",exact:true}).click();
+    if(!await demo.getByText("Adicione um item para ver o resumo da entrega.").isVisible())return false;
+    await demo.getByRole("button",{name:"Ver vitrine",exact:true}).click();
+    await demo.getByLabel("Acabamento para a demonstração").selectOption("Carvalho");
+    await demo.getByRole("button",{name:"Adicionar à sacola",exact:true}).click();
+    await demo.getByRole("button",{name:"Aumentar quantidade",exact:true}).click();
+    await demo.getByRole("button",{name:"Revisar entrega",exact:true}).click();
+    if(!await demo.getByText("2 × Poltrona F–01 · Carvalho",{exact:true}).isVisible() || !await demo.getByRole("heading",{name:"Antes de finalizar"}).evaluate(node=>node===document.activeElement))return false;
+    await demo.getByRole("button",{name:"Voltar à sacola",exact:true}).click();
+    await demo.getByRole("button",{name:"Diminuir quantidade",exact:true}).click();
+    await demo.getByRole("button",{name:"Diminuir quantidade",exact:true}).click();
+    return await demo.getByText("Sua sacola está vazia.",{exact:true}).isVisible();
+   });
+   await check("care-read-and-brief","/manutencao",async()=>{
+    const timeline=page.locator(".care-timeline");
+    if(await timeline.getByRole("listitem").count()!==3)return false;
+    await page.getByRole("link",{name:/Solicitar proposta/}).click();
+    return await page.locator("footer select[name=topic]").inputValue()==="Manutenção" && await page.getByRole("heading",{name:/Vamos cuidar do seu site/}).isVisible();
+   });
    await check("opening-artwork-and-links","/",async()=>{
     const artwork=page.locator("img.opening-cut__matte");
     await artwork.evaluate(img=>img.decode());

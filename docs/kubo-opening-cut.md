@@ -40,3 +40,7 @@ Referências de método: [Lusion](https://lusion.co/) (separação entre posiç�
 ### Revisão visual das capas
 
 Cinco famílias de pranchas regionais usam traçados próprios e variação por cidade; são ilustrações abstratas, não mapas nem dados locais. A capa de comércio usa volumes de embalagem em perspectiva para ligar vitrine, pedido e entrega. O SVG mantém o rodapé tipográfico separado da geometria.
+
+### Acabamento comercial e pós-lançamento
+
+A página de loja demonstra um percurso completo sem venda, pagamento ou cadastro real: vitrine, escolha conceitual de acabamento, quantidade e revisão. Usa a mídia autoral de Forma para vincular o capítulo comercial ao portfólio. A manutenção foi redesenhada como uma sequência editorial de conteúdo, operação e plano, preservando preço e escopo existentes. O contato compartilhado dá continuidade ao tom do site; loja e manutenção têm chamadas próprias.

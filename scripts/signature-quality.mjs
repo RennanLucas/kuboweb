@@ -60,6 +60,8 @@ try{
   await stateCheck("/servicos/landing-pages","editorial-sequence",async()=>{await p.locator("[data-service-chapter] button").nth(2).click();});
   await stateCheck("/servicos/anuncios","editorial-signal",async()=>{await p.locator("[data-service-chapter] button").nth(1).click();});
   await stateCheck("/servicos/aplicativos","editorial-system",async()=>{await p.locator("[data-service-chapter] summary").click();});
+  await stateCheck("/servicos/loja-virtual","commerce-bag",async()=>{await p.locator(".commercial-spread").getByRole("button",{name:"Adicionar à sacola",exact:true}).click();});
+  await stateCheck("/servicos/loja-virtual","commerce-delivery",async()=>{const stage=p.locator(".commercial-spread");await stage.getByRole("button",{name:"Adicionar à sacola",exact:true}).click();await stage.getByRole("button",{name:"Revisar entrega",exact:true}).click();});
   await stateCheck("/atendimento","directory-empty",async()=>{await p.getByRole("searchbox").fill("cidade-inexistente-qa");await p.getByRole("heading",{name:"Não encontrou sua cidade?"}).waitFor({state:"visible"});});
   await stateCheck("/faq","faq-expanded",async()=>{await p.locator("main summary").first().click();});
   await stateCheck("/contato","briefing-validation",async()=>{await p.locator("textarea[name=brief]").fill("   ");await p.getByRole("button",{name:/Abrir no WhatsApp/}).click();await p.getByRole("alert").waitFor({state:"visible"});});

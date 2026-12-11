@@ -1,5 +1,6 @@
 import { Worktable } from "./Worktable";
 import { ServiceChapters } from "./ServiceChapters";
+import { CommerceStage, CareTimeline } from "./CommerceStage";
 import "./chapters.css";
 import { CaseGallery } from "./CaseGallery";
 import { CaseCampaignArt } from "./CaseCampaignArt";
@@ -287,10 +288,11 @@ function BriefForm({topic}:{topic?:string}) {
         </form>);
 }
 function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) {
+  const prompt = topic === "Loja virtual" ? ["Vamos planejar","a sua loja."] : topic === "Manutenção" ? ["Vamos cuidar","do seu site."] : ["Conte a ideia.","A gente dá forma."];
   return (
     <footer id={compact?"rodape":"contato"} className={"pad "+(compact?"footer-compact":"")}>
       {!compact && <div className="cols">
-        <div><small><i/>Contato</small><h2>Vamos criar<br/><em>algo incrível.</em></h2><a className="under" href={wa}>+55 11 93219-7334 <A/></a><a className="contact-email" href={"mailto:"+email}>{email} <A/></a></div>
+        <div><small><i/>Contato</small><h2>{prompt[0]}<br/><em>{prompt[1]}</em></h2><a className="under" href={wa}>+55 11 93219-7334 <A/></a><a className="contact-email" href={"mailto:"+email}>{email} <A/></a></div>
         <BriefForm topic={topic}/>
       </div>}
       <div className="closing-cut">
@@ -567,7 +569,8 @@ function Extra({ u }: { u: string }) {
               ].map(([label,detail,slug],idx)=><li key={slug}><a href={"/servicos/"+slug}><span aria-hidden="true">0{idx+1}</span><span><strong>{label}</strong><small>{detail}</small></span><A /></a></li>)}
             </ol></nav>
           </section>}
-          <div className="delivery">
+          {u==="/servicos/loja-virtual" && <CommerceStage />}
+          {u==="/manutencao" ? <CareTimeline items={rows}/> : <div className="delivery">
             <h2 className="sr-only">Detalhes do serviço</h2>
             {rows.map(([t, d], i) => (
               <div key={t}>
@@ -576,7 +579,7 @@ function Extra({ u }: { u: string }) {
                 <p>{d}</p>
               </div>
             ))}
-          </div>
+          </div>}
           <a href="/diagnostico" className="under">
             Fazer o diagnóstico ↗︎
           </a>

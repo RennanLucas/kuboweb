@@ -101,3 +101,41 @@
   .kw .craft-criteria .craft-caption .craft-label,.kw .craft-criteria .craft-caption p {grid-column:1;}
   .kw .craft-criteria .craft-image {aspect-ratio:1.35;}
 }
+
+
+/* Exhibition cut: the work itself becomes the visual anchor, not a small UI card. */
+.kw .director-hero-content{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(16px,2.4vw,44px)}
+.kw .director-hero-copy h1{font-size:clamp(64px,8.35vw,146px)}
+.kw .director-project{width:100%;max-width:760px;align-self:center;margin:0 0 26px;padding:0;border:0;background:none;backdrop-filter:none}
+.kw .director-project-meta{border-top:1px solid var(--dc-rule);padding:12px 0 4px;margin:0 0 10px}
+.kw .director-project-image{aspect-ratio:1.25;isolation:isolate;background:radial-gradient(ellipse at 35% 20%,#80968a,#20372b 70%);perspective:1200px}
+.kw .director-project.coast .director-project-image{background:radial-gradient(ellipse at 35% 20%,#8eaba9,#274c4a 75%)}
+.kw .director-project.botanical .director-project-image{background:radial-gradient(ellipse at 35% 20%,#b6aa91,#504e38 75%)}
+.kw .director-project-image>img:first-child{position:absolute;left:5%;top:10%;width:82%;height:68%;object-fit:cover;object-position:top;transform:rotateY(-7deg) rotateZ(-2deg);box-shadow:0 24px 45px #07140e99;border:1px solid #dce9dc66}
+.kw .director-project-image>img.director-project-phone{position:absolute;z-index:1;left:auto;right:4%;top:auto;bottom:5%;width:23%;height:72%;object-fit:cover;object-position:top;border:4px solid #14231c;border-radius:10px;transform:rotateZ(5deg);box-shadow:0 18px 28px #07140e99}
+.kw .director-project-image:hover>img:first-child{transform:rotateY(-3deg) rotateZ(-1deg) scale(1.025)}
+.kw .director-project-image:hover>img.director-project-phone{transform:rotateZ(2deg) translateY(-4px)}
+.kw .director-project-caption{padding-top:14px;margin:0;border-bottom:1px solid var(--dc-rule);padding-bottom:15px}
+.kw .director-project-caption>div{display:grid;gap:5px}.kw .director-project-caption small{font-size:9px;letter-spacing:.15em;color:#c7d8ca}
+.kw .director-project-caption strong{font-size:clamp(30px,3vw,48px)}
+.kw .director-case-arrow{z-index:3}
+.kw .director-hero-foot button:focus-visible,.kw .director-project-image:focus-visible{outline:2px solid var(--dc-accent);outline-offset:3px}
+@media(max-width:900px) and (min-width:741px){.kw .director-hero-copy h1{font-size:clamp(48px,7.7vw,72px)}}
+@media(max-width:740px){
+ .kw .director-hero-content{grid-template-columns:minmax(0,1fr);gap:20px}
+ .kw .director-hero-copy h1{font-size:clamp(48px,12.2vw,82px)}
+ .kw .director-project{margin:8px 0 10px}
+ .kw .director-project-image{aspect-ratio:1.5}
+ .kw .director-project-caption strong{font-size:30px}
+ .kw .director-hero-foot [role=group]{min-width:0;flex:1;justify-content:space-between}
+ .kw .director-hero-foot button{flex:1;justify-content:center;min-height:48px}
+}
+@media(max-width:360px){
+ .kw .director-hero-copy h1{font-size:49px}
+ .kw .director-hero-foot button{padding-inline:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .kw .director-project-image img{transition:none}
+ .kw .director-project-image:hover>img:first-child{transform:rotateY(-7deg) rotateZ(-2deg)}
+ .kw .director-project-image:hover>img.director-project-phone{transform:rotateZ(5deg)}
+}

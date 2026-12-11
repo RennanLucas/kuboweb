@@ -27,7 +27,7 @@ function NexoPlate() {
     <rect x="43" y="47" width="876" height="538" fill={`url(#${id}-grid)`} stroke="#93a98d" strokeOpacity=".25"/>
     <g fill="none" stroke={`url(#${id}-thread)`}>
       {Array.from({length:32}, (_,i)=><path key={i} d={filament(i)} opacity={.27+i/75} strokeWidth={i%7===0?2.25:1.15}/>)}
-      <path d={filament(1)} stroke="#ebffd6" strokeWidth="2.5" opacity=".94"/>
+      <path className="kw-motion-trace" pathLength="1" d={filament(1)} stroke="#ebffd6" strokeWidth="2.5" opacity=".94"/>
     </g>
     <g fill="none" stroke="#cfedc4" opacity=".62"><path d="M756 84v467M130 443h722" strokeDasharray="2 8"/><circle cx="756" cy="170" r="31"/><circle cx="756" cy="170" r="7" fill="#e3ffc5"/><path d="M756 170l60 61h57"/><circle cx="360" cy="362" r="13"/><circle cx="360" cy="362" r="3" fill="#c6f4b5"/></g>
   </svg>;
@@ -51,7 +51,7 @@ function AtlasPlate() {
     <rect width="960" height="640" fill={`url(#${id}-atlas-fog)`}/>
     <rect x="43" y="47" width="876" height="538" fill={`url(#${id}-atlas-grid)`} stroke="#719083" strokeOpacity=".32"/>
     <g fill="none" stroke="#8aaea0">{ridgelines.map((d,i)=><path key={i} d={d} opacity={i%4===0?.58:.3} strokeWidth={i%4===0?1.8:1.05}/>)}</g>
-    <path d="M150 395L256 344 301 359 369 388 462 262 502 264 576 190 693 244 741 232 808 147" fill="none" stroke="#b5dbad" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round"/>
+    <path className="kw-motion-trace" pathLength="1" d="M150 395L256 344 301 359 369 388 462 262 502 264 576 190 693 244 741 232 808 147" fill="none" stroke="#b5dbad" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round"/>
     <path d="M369 388L459 439 601 460 693 363 764 398 842 325M462 262L396 178 329 189 260 128" fill="none" stroke="#e0ae76" strokeWidth="2" strokeDasharray="4 6"/>
     {stations.map(([x,y],i)=><g key={x} fill="none" stroke={i===3?"#f9c084":"#bfe0c3"}><circle cx={x} cy={y} r={i===3?31:15} opacity=".57"/><circle cx={x} cy={y} r={i===3?11:5} fill={i===3?"#f9c084":"#bfe0c3"}/></g>)}
     <path d="M59 549h134m-67-9v18m-67-15v12m134-12v12M883 82v50m-24-26h48" fill="none" stroke="#bed1c4" opacity=".55"/>

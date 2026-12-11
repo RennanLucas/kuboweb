@@ -49,6 +49,20 @@ try{
     results.interactiveStates.push({route,viewport:label,state,screenshot:filename});
    }catch(e){results.errors.push({route,viewport:label,state,message:String(e)})}
   };
+  await stateCheck("/portfolio/atlas","scroll-art-depth",async()=>{
+   const art=p.locator(".case-campaign-plate").first();
+   await art.scrollIntoViewIfNeeded();
+   await p.waitForFunction(()=>document.querySelector(".case-campaign-plate")?.style.getPropertyValue("--kw-depth"));
+   const before=await art.evaluate(el=>el.style.getPropertyValue("--kw-depth"));
+   await p.evaluate(()=>window.scrollBy({top:175,behavior:"instant"}));
+   await p.waitForFunction(value=>document.querySelector(".case-campaign-plate")?.style.getPropertyValue("--kw-depth")!==value,before);
+   await p.emulateMedia({reducedMotion:"reduce"});
+   try{
+    await p.waitForFunction(()=>!document.querySelector(".kw")?.hasAttribute("data-frame-motion"));
+    if(await p.locator(".kw-film-rail").isVisible())throw new Error("Reduced motion must hide the film rail");
+   }finally{await p.emulateMedia({reducedMotion:"no-preference"});}
+   await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-frame-motion"));
+  });
   await stateCheck("/","process-art",async()=>{await p.getByRole("button",{name:"Direção criativa",exact:true}).click()});
   await stateCheck("/","process-quality",async()=>{await p.getByRole("button",{name:"Lançamento",exact:true}).click()});
   await stateCheck("/","principles",async()=>{await p.locator(".craft-nav button").nth(1).click()});

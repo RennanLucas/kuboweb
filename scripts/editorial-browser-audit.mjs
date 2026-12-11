@@ -69,6 +69,9 @@ try {
     await page.getByRole("link",{name:/Solicitar proposta/}).click();
     return await page.locator("footer select[name=topic]").inputValue()==="Manutenção" && await page.getByRole("heading",{name:/Vamos cuidar do seu site/}).isVisible();
    });
+   await check("motion-reduction-stays-off","/",async()=>{
+    return !await page.locator(".kw-film-rail").isVisible() && await page.locator(".kw").getAttribute("data-frame-motion")===null;
+   });
    await check("opening-artwork-and-links","/",async()=>{
     const artwork=page.locator("img.opening-cut__matte");
     await artwork.evaluate(img=>img.decode());

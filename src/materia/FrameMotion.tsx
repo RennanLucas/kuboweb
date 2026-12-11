@@ -1,0 +1,77 @@
+import {useEffect,useRef} from "react";
+import "./frame-motion.css";
+
+const frames = [
+  ".opening-cut", ".kubo-screening", ".capability-console", ".new-portfolio-item",
+  ".case-campaign-plate", ".service-chapter", ".edition-cover", ".commercial-spread",
+  ".care-timeline", ".quiz", ".closing-cut",
+].join(",");
+
+export function FrameMotion({route}:{route:string}) {
+  const marker=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const rail=marker.current;
+    const root=rail?.closest<HTMLElement>(".kw");
+    if(!rail || !root || !("IntersectionObserver" in window))return;
+    const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
+    let detach=()=>{};
+    function mount(){
+      detach();
+      if(preference.matches||!root||!rail)return;
+      const scenes=[...root.querySelectorAll<HTMLElement>(frames)];
+      const active=new Set<HTMLElement>();
+      const within=(value:number,min:number,max:number)=>Math.min(max,Math.max(min,value));
+      let handle=0;
+      const update=()=>{
+        handle=0;
+        const h=window.innerHeight||1;
+        const depth=window.innerWidth<800?27:44;
+        const end=document.documentElement.scrollHeight-h;
+        const progress=end>0?within(window.scrollY/end,0,1):0;
+        const positions=[...active].map(scene=>{
+          const bounds=scene.getBoundingClientRect();
+          const lens=within((h*.53-bounds.top-bounds.height*.5)/(h*.65),-1,1);
+          const exposure=within((h*.92-bounds.top)/Math.min(h*.67,bounds.height+130),0,1);
+          return {scene,lens,exposure};
+        });
+        rail.style.setProperty("--kw-progress",progress.toFixed(3));
+        for(const {scene,lens,exposure} of positions){
+          scene.style.setProperty("--kw-depth",(lens*depth).toFixed(1)+"px");
+          scene.style.setProperty("--kw-exposure",exposure.toFixed(3));
+          scene.style.setProperty("--kw-beam",(exposure*210-105).toFixed(1)+"%");
+        }
+      };
+      const queue=()=>{if(!handle)handle=requestAnimationFrame(update);};
+      const visible=new IntersectionObserver(entries=>{
+        for(const entry of entries){
+          const scene=entry.target as HTMLElement;
+          if(entry.isIntersecting){active.add(scene);scene.dataset.frameExposed="true";}
+          else active.delete(scene);
+        }
+        queue();
+      },{rootMargin:"15% 0px"});
+      root.dataset.frameMotion="on";
+      for(const scene of scenes){scene.dataset.frame="true";visible.observe(scene);}
+      window.addEventListener("scroll",queue,{passive:true});
+      window.addEventListener("resize",queue,{passive:true});
+      queue();
+      detach=()=>{
+        visible.disconnect();
+        window.removeEventListener("scroll",queue);
+        window.removeEventListener("resize",queue);
+        cancelAnimationFrame(handle);
+        delete root.dataset.frameMotion;
+        rail.style.removeProperty("--kw-progress");
+        for(const scene of scenes){
+          delete scene.dataset.frame;
+          delete scene.dataset.frameExposed;
+          for(const prop of ["--kw-depth","--kw-exposure","--kw-beam"])scene.style.removeProperty(prop);
+        }
+      };
+    }
+    mount();
+    preference.addEventListener("change",mount);
+    return ()=>{preference.removeEventListener("change",mount);detach();};
+  },[route]);
+  return <div className="kw-film-rail" ref={marker} aria-hidden="true"><span/></div>;
+}

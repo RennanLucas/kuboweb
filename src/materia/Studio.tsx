@@ -1,3 +1,4 @@
+import { FrameMotion } from "./FrameMotion";
 import { Worktable } from "./Worktable";
 import { ServiceChapters } from "./ServiceChapters";
 import { CommerceStage, CareTimeline } from "./CommerceStage";
@@ -653,6 +654,7 @@ export default function Studio({ path }: { path: string }) {
     );
   return (
     <div className={"kw " + (home ? "front" : "inside")} id="topo">
+      <FrameMotion route={u}/>
       <SEO
         title={names[u]}
         path={u}

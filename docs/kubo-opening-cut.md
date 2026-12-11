@@ -44,3 +44,7 @@ Cinco famílias de pranchas regionais usam traçados próprios e variação por 
 ### Acabamento comercial e pós-lançamento
 
 A página de loja demonstra um percurso completo sem venda, pagamento ou cadastro real: vitrine, escolha conceitual de acabamento, quantidade e revisão. Usa a mídia autoral de Forma para vincular o capítulo comercial ao portfólio. A manutenção foi redesenhada como uma sequência editorial de conteúdo, operação e plano, preservando preço e escopo existentes. O contato compartilhado dá continuidade ao tom do site; loja e manutenção têm chamadas próprias.
+
+### Movimento no percurso completo
+
+A câmera se desloca com a rolagem, em vez de repetir uma animação automática. Abertura, pranchas dos cases, capas regionais, capítulos dos serviços e encerramento usam profundidades distintas. Nos cases Nexo e Atlas, o traço em destaque se forma no enquadramento. Mudanças de cena no menu, nos serviços, nos destaques e na sacola têm um corte suave. Sem travar rolagem, sem deslocar links no fluxo da página e sem esconder texto à espera de JavaScript. Com movimento reduzido, o controlador e a linha de progresso se desligam, inclusive quando a preferência muda com a página aberta.

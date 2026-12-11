@@ -21,7 +21,7 @@ try{
     await p.goto(base+route,{waitUntil:"domcontentloaded",timeout:20000});
     await p.locator("main").waitFor({state:"visible"});
     await p.evaluate(()=>document.fonts.ready);
-    const assets=await p.evaluate(()=>{const images=[...document.images].map(i=>({src:i.getAttribute("src"),alt:i.alt,width:i.naturalWidth,height:i.naturalHeight,visible:!!i.getClientRects().length}));const backgrounds=new Set();for(const el of document.querySelectorAll("body *")){if(!el.getClientRects().length)continue;for(const pseudo of [null,"::before","::after"]){const value=getComputedStyle(el,pseudo).backgroundImage;for(const match of value.matchAll(/url\\(["\']?([^"\')]+)["\']?\\)/g))backgrounds.add(match[1])}}return {images,backgrounds:[...backgrounds]}});results.assets.push({route,viewport:label,...assets});
+    const assets=await p.evaluate(()=>{const images=[...document.images].map(i=>({src:i.getAttribute("src"),alt:i.alt,width:i.naturalWidth,height:i.naturalHeight,visible:!!i.getClientRects().length}));const backgrounds=new Set();for(const el of document.querySelectorAll("body *")){if(!el.getClientRects().length)continue;for(const pseudo of [null,"::before","::after"]){const value=getComputedStyle(el,pseudo).backgroundImage;for(const match of value.matchAll(/url\(([^)]+)\)/g))backgrounds.add(match[1].replace(/^["']|["']$/g,""))}}return {images,backgrounds:[...backgrounds]}});results.assets.push({route,viewport:label,...assets});
     // Capture natural motion and visit the entire page, including the footer.
     await p.waitForTimeout(700);
     await p.addScriptTag({path:require.resolve("axe-core/axe.min.js")});

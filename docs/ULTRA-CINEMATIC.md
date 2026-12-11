@@ -25,3 +25,6 @@ User feedback rejected the previous visual direction. New opening uses an origin
 
 ## Portfolio revision
 User rejected the earlier three conceptual projects and the low-poly hero, lamp and basic workflow illustration. Replaced visible work with Nexo, Forma and Atlas: original responsive HTML/CSS interfaces and illustrative data, not actual clients. Old route names redirect to the new cases in Vercel; old assets remain in Git history for rollback. New interface components are reusable and have local-state interactions. The Forma product illustration is vector art, not photography/CGI. Actual rendered quality and all remaining legacy visual assets still need inspection; this is not a completion certificate.
+
+### Active imagery
+Removed the old studio cover image, hero render, lamp, legacy portfolio screenshot displays and manifest background from the active presentation. Internal covers use typographic compositions or the new concepts. The quality runner inventories visible img elements and CSS background URLs for individual route review. This does not automatically judge image aesthetics. Original photographs and cinematic video/CGI remain outstanding.

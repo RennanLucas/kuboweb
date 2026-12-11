@@ -196,9 +196,9 @@ function HomeProjects(){
  return <section id="projetos" className="home-work pad new-portfolio"><div className="home-work-head"><div><small>03 / ESTUDOS AUTORAIS</small><h2>Ideias que <em>ganham vida.</em></h2></div><div><p>Três conceitos independentes, com interfaces construídas para demonstrar design e engenharia.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div><div className="new-portfolio-list">{W.map((w,n)=><article key={w[1]} className={"new-portfolio-item new-work-"+n}><div className="new-work-info"><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3><p>{w[3]}</p><a href={"/portfolio/"+w[1]} className="under">Explorar case <A/></a></div><div className="new-work-preview"><ConceptInterface project={n}/></div></article>)}</div></section>
 }
 const criteriaDetails = [
-  { title:"Forma", label:"01 / Direção visual", description:"Partimos das imagens, da voz e das escolhas de cada marca.", image:"", alt:"" },
-  { title:"Uso", label:"02 / Experiência", description:"Testamos a leitura, o toque e o teclado desde o primeiro protótipo.", image:"", alt:"" },
-  { title:"Percurso", label:"03 / Estratégia", description:"Do anúncio ao contato, testamos cada ação separadamente.", image:"", alt:"" },
+  { title:"Forma", label:"01 / Direção visual", description:"Partimos da identidade, da voz e das escolhas de cada marca." },
+  { title:"Uso", label:"02 / Experiência", description:"Testamos a leitura, o toque e o teclado desde o primeiro protótipo." },
+  { title:"Percurso", label:"03 / Estratégia", description:"Do anúncio ao contato, testamos cada ação separadamente." },
 ];
 function Criteria() {
   const [active,setActive]=useState(0);

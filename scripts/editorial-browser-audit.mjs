@@ -30,53 +30,89 @@ try {
    }catch(e){results.push({path,width:viewport.width,pass:false,errors:[...errors,String(e)]})}
    finally{page.off("pageerror",onError)}
   }
-  if(viewport.width===390){
-   try{
-    await page.goto(base+"/");
+  if([320,390,1440].includes(viewport.width)){
+   const check=async(name,path,fn)=>{
+    try{
+     await page.goto(base+path,{waitUntil:"domcontentloaded"});
+     const pass=await fn();
+     if(!pass) throw new Error("Assertion returned false");
+     results.push({flow:name,width:viewport.width,pass:true});
+    }catch(e){
+     const diagnostics=await page.locator(".craft-caption, .craft-label").evaluateAll(nodes=>nodes.map(n=>({text:n.textContent,display:getComputedStyle(n).display,visibility:getComputedStyle(n).visibility,rect:n.getBoundingClientRect().toJSON()}))).catch(()=>[]);
+     results.push({flow:name,width:viewport.width,pass:false,errors:[String(e)],diagnostics});
+     await page.screenshot({path:"audit-results/failed-"+name+"-"+viewport.width+".png",fullPage:true,timeout:15000}).catch(()=>{});
+    }
+   };
+   await check("hero-project-switch","/",async()=>{
     await page.getByRole("button",{name:"02 Maré",exact:true}).click();
-    results.push({flow:"hero-project-switch",pass:await page.getByRole("link",{name:"Abrir case Maré",exact:true}).isVisible()});
-    await page.getByRole("button",{name:"Menu",exact:true}).click();
-    const menu=page.getByRole("dialog",{name:"Navegação"});
-    results.push({flow:"mobile-menu-open",pass:await menu.isVisible()});
-    await page.keyboard.press("Escape");
-    results.push({flow:"mobile-menu-close",pass:!(await menu.isVisible())});
-    const principle=page.locator(".craft-nav button").nth(1);
-    await principle.click();
-    await page.locator(".craft-caption .craft-label").getByText("02 / Experiência",{exact:true}).waitFor({state:"visible",timeout:5000});
-    results.push({flow:"studio-principles",pass:await principle.getAttribute("aria-pressed")==="true"});
-    await page.goto(base+"/servicos");
+    return await page.getByRole("link",{name:"Abrir case Maré",exact:true}).isVisible();
+   });
+   if(viewport.width<768){
+    await check("mobile-menu-open","/",async()=>{
+     await page.getByRole("button",{name:"Menu",exact:true}).click();
+     return await page.getByRole("dialog",{name:"Navegação"}).isVisible();
+    });
+    await check("mobile-menu-close","/",async()=>{
+     await page.getByRole("button",{name:"Menu",exact:true}).click();
+     const menu=page.getByRole("dialog",{name:"Navegação"});
+     await page.keyboard.press("Escape");
+     await menu.waitFor({state:"hidden"});
+     return !(await menu.isVisible());
+    });
+   }
+   await check("studio-principles","/",async()=>{
+    const labels=["01 / Direção visual","02 / Experiência","03 / Estratégia"];
+    for(const index of [1,2,0]){
+     const principle=page.locator(".craft-nav button").nth(index);
+     await principle.click();
+     const caption=page.locator(".craft-caption .craft-label").filter({hasText:labels[index]});
+     await caption.waitFor({state:"visible",timeout:5000});
+     await caption.scrollIntoViewIfNeeded();
+     if(await caption.textContent()!==labels[index]||await principle.getAttribute("aria-pressed")!=="true") return false;
+    }
+    return true;
+   });
+   await check("capability-switch","/servicos",async()=>{
     await page.getByRole("button",{name:/Gestão de Ads/}).click();
-    await page.getByRole("link",{name:"Explorar serviço",exact:true}).waitFor({state:"visible"});
-    results.push({flow:"capability-switch",pass:await page.getByRole("link",{name:"Explorar serviço",exact:true}).getAttribute("href")==="/servicos/anuncios"});
-    await page.goto(base+"/servicos/sites-institucionais");
+    const link=page.getByRole("link",{name:"Explorar serviço",exact:true});
+    await link.waitFor({state:"visible"});
+    return await link.getAttribute("href")==="/servicos/anuncios";
+   });
+   await check("service-demo-mobile","/servicos/sites-institucionais",async()=>{
     await page.getByRole("button",{name:"Mobile",exact:true}).click();
-    results.push({flow:"service-demo-mobile",pass:await page.locator(".demo-room").getAttribute("data-mode")==="2"});
-    await page.goto(base+"/portfolio/vereda");
+    return await page.locator(".demo-room").getAttribute("data-mode")==="2";
+   });
+   await check("case-gallery-keyboard","/portfolio/vereda",async()=>{
     await page.getByRole("button",{name:/Ampliar Abertura da residência/}).click();
     const reader=page.getByRole("dialog",{name:"Telas de Vereda"});
     await page.keyboard.press("ArrowRight");
-    results.push({flow:"case-gallery-keyboard",pass:await reader.getByText("Fachada no celular",{exact:true}).isVisible()});
+    const pass=await reader.getByText("Fachada no celular",{exact:true}).isVisible();
     await page.keyboard.press("Escape");
-    await page.goto(base+"/atendimento");
+    await reader.waitFor({state:"hidden"});
+    return pass;
+   });
+   await check("city-directory","/atendimento",async()=>{
     await page.getByRole("searchbox").fill("Santos");
-    results.push({flow:"city-directory",pass:await page.locator(".directory").getByRole("link",{name:/Santos/}).count()===1});
-    await page.goto(base+"/faq");
+    return await page.locator(".directory").getByRole("link",{name:/Santos/}).count()===1;
+   });
+   await check("faq-expansion","/faq",async()=>{
     await page.locator("main details summary").first().click();
-    results.push({flow:"faq-expansion",pass:await page.locator("main details").first().getAttribute("open")!==null});
-    await page.goto(base+"/diagnostico");
+    return await page.locator("main details").first().getAttribute("open")!==null;
+   });
+   await check("diagnostico-app","/diagnostico",async()=>{
     await page.getByRole("button",{name:/Ainda não tenho site/}).click();
     await page.getByRole("button",{name:/Criar um aplicativo ou sistema/}).click();
     await page.getByRole("button",{name:/^Não.*apresentar/i}).click();
     await page.getByRole("button",{name:/^Não.*contato/i}).click();
     await page.getByRole("button",{name:/Posicionamento e imagem/}).click();
-    const found=await page.getByRole("heading",{name:"Aplicativos",exact:true}).isVisible();
-    results.push({flow:"diagnostico-app",pass:found});
-    await page.goto(base+"/contato");
+    return await page.getByRole("heading",{name:"Aplicativos",exact:true}).isVisible();
+   });
+   await check("briefing-whitespace-validation","/contato",async()=>{
     await page.locator("select[name=topic]").selectOption({label:"Loja virtual"});
     await page.locator("textarea[name=brief]").fill("   ");
     await page.getByRole("button",{name:/Abrir no WhatsApp/}).click();
-    results.push({flow:"briefing-whitespace-validation",pass:await page.getByRole("alert").isVisible()});
-   }catch(e){results.push({flow:"mobile-interactions",pass:false,errors:[String(e)]})}
+    return await page.getByRole("alert").isVisible();
+   });
   }
   await context.close();
  }

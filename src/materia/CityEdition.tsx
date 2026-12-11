@@ -66,7 +66,7 @@ function ServiceLinks({ brief }: {brief:CityBrief}) {
   const order: Service[]=[brief.service, ...(["site","landing","ads"] as const).filter(s=>s!==brief.service)];
   return <nav className="city-film__services" aria-label="Soluções para sua região">
     <ol>{order.map((key,index)=>{
-      const {name,path}=serviceOptions[key]; return <li key={key}><a href={`/servicos/${path}`}><span aria-hidden="true">0{index+1}</span><strong>{name}</strong><span aria-hidden="true">↗</span></a></li>;
+      const {name,path}=serviceOptions[key]; return <li key={key}><a href={`/servicos/${path}`}><span aria-hidden="true">0{index+1}</span><strong>{name}</strong><span aria-hidden="true">↗︎</span></a></li>;
     })}</ol>
   </nav>;
 }
@@ -162,14 +162,14 @@ export function CityEdition({city}:{city:Cidade}) {
         <h1 id="city-film-title"><span>Criação de sites em</span> {city.nome}</h1>
         <p className="city-film__logline">{brief.subtitle}</p>
         <p className="city-film__body">{brief.body}</p>
-        <div className="city-film__actions"><a href="#contato">Pedir proposta <span aria-hidden="true">↗</span></a><a href="#city-story-title">Explorar a página <span aria-hidden="true">↓</span></a></div>
+        <div className="city-film__actions"><a href="#contato">Pedir proposta <span aria-hidden="true">↗︎</span></a><a href="#city-story-title">Explorar a página <span aria-hidden="true">↓</span></a></div>
       </div>
       <Shot city={city} brief={brief}/>
     </section>
     <CityChapter city={city} brief={brief}/>
     <aside className="city-film__close" aria-label="Próximo passo">
       <p>Qual caminho faz sentido para o seu negócio?</p>
-      <a href="/diagnostico">Fazer o diagnóstico <span aria-hidden="true">↗</span></a>
+      <a href="/diagnostico">Fazer o diagnóstico <span aria-hidden="true">↗︎</span></a>
     </aside>
   </article>;
 }

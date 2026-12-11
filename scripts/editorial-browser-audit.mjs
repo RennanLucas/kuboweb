@@ -101,12 +101,17 @@ try {
     return !await page.locator(".kw-film-rail").isVisible() && await page.locator(".kw").getAttribute("data-frame-motion")===null;
    });
    await check("cinema-access-reduced-motion","/criacao-de-sites-santos",async()=>{
-    const cover=page.locator(".cine-edition");
-    const image=cover.locator(".cine-cover-photo img");
-    await image.evaluate(img=>img.decode());
-    return await image.isVisible() && await cover.getAttribute("data-cine-art")==="serra" &&
+    const cover=page.locator(".city-film__opening");
+    const artwork=cover.locator("svg[data-art='santos']");
+    return await artwork.isVisible() &&
       !await page.getByRole("button",{name:"Pausar movimento"}).isVisible() &&
-      await cover.locator(".cine-atmosphere i").first().evaluate(el=>getComputedStyle(el).animationName==="none");
+      await artwork.locator(".city-film__optics").evaluate(el=>getComputedStyle(el).animationName==="none");
+   });
+   await check("orbit-access-reduced-motion","/",async()=>{
+    const orbit=page.locator(".kubo-orbit");
+    await orbit.getByRole("button",{name:/Aplicativos/}).click();
+    return await orbit.locator(".kubo-orbit__spin").evaluate(el=>getComputedStyle(el).animationName==="none") &&
+      await orbit.getByRole("link",{name:"Explorar Aplicativos"}).getAttribute("href")==="/servicos/aplicativos";
    });
    await check("opening-artwork-and-links","/",async()=>{
     const artwork=page.locator("img.opening-cut__matte");

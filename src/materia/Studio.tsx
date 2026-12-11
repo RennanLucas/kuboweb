@@ -205,7 +205,7 @@ function Services({page=false}:{page?:boolean}) {
  </section>;
 }
 function HomeProjects(){
- return <section id="projetos" className="home-work pad new-portfolio"><div className="home-work-head"><div><small>03 / ESTUDOS AUTORAIS</small><h2>Ideias que <em>ganham vida.</em></h2></div><div><p>Três conceitos independentes, com interfaces construídas para demonstrar design e engenharia.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div><div className="new-portfolio-list">{W.map((w,n)=><article key={w[1]} className={"new-portfolio-item new-work-"+n}><div className="new-work-info"><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3><p>{w[3]}</p><a href={"/portfolio/"+w[1]} className="under">Explorar case <A/></a></div><div className={"new-work-preview work-plate-" + n}><CaseCampaignArt project={n}/></div></article>)}</div></section>
+ return <section id="projetos" className="home-work pad new-portfolio"><div className="home-work-head"><div><small>03 / ESTUDOS AUTORAIS</small><h2>Ideias que <em>ganham vida.</em></h2></div><div><p>Três conceitos independentes, com interfaces construídas para demonstrar design e engenharia.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div><div className="new-portfolio-list">{W.map((w,n)=><article key={w[1]} id={"case-" + w[1]} className={"new-portfolio-item new-work-"+n}><div className="new-work-info"><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3><p>{w[3]}</p><a href={"/portfolio/"+w[1]} className="under">Explorar case <A/></a></div><div className={"new-work-preview work-plate-" + n}><CaseCampaignArt project={n}/></div></article>)}</div></section>
 }
 const criteriaDetails = [
   { title:"Forma", label:"01 / Direção visual", description:"Partimos da identidade, da voz e das escolhas de cada marca." },
@@ -695,7 +695,13 @@ export default function Studio({ path }: { path: string }) {
         ) : j >= 0 ? (
           <Case n={j} />
         ) : u === "/portfolio" ? (
-          <><section className="portfolio-title pad"><small>PORTFÓLIO / LABORATÓRIO CRIATIVO</small><h1>Projetos <em>com propósito.</em></h1><p>Estudos independentes de design, produto e engenharia. Não representam clientes reais.</p></section><HomeProjects /></>
+          <><section className="portfolio-title pad portfolio-catalogue" aria-labelledby="catalogue-title">
+            <div><small>PORTFÓLIO / LABORATÓRIO CRIATIVO</small><h1 id="catalogue-title">Projetos <em>com propósito.</em></h1><p>Estudos independentes de design, produto e engenharia. Não representam clientes reais.</p></div>
+            <nav aria-label="Índice dos projetos" className="portfolio-catalogue__index">
+              <p>ÍNDICE DA EDIÇÃO <span>03 ESTUDOS</span></p>
+              {W.map(([name,slug,discipline],n)=><a key={slug} href={"#case-" + slug}><span className={"catalogue-mark catalogue-mark-" + n} aria-hidden="true"/><span><strong>{name}</strong><small>{discipline}</small></span><A/></a>)}
+            </nav>
+          </section><HomeProjects /></>
         ) : u === "/servicos" ? (
           <>
             <Services page/>

@@ -11,21 +11,19 @@ export function Aperture() {
   return (
     <>
       <section className="opening-cut" id="inicio" aria-labelledby="aperture-title">
-        <picture className="opening-cut__matte" aria-hidden="true">
-          <img src={matte + "1200.webp"}
-            srcSet={matte + "720.webp 720w, " + matte + "1200.webp 1200w, " + matte + "1672.webp 1672w"}
-            sizes="100vw" width={1672} height={941}
-            alt="" decoding="async" fetchPriority="high" />
-        </picture>
+        <img className="opening-cut__matte"
+          src={matte + "1200.webp"}
+          srcSet={matte + "720.webp 720w, " + matte + "1200.webp 1200w, " + matte + "1672.webp 1672w"}
+          sizes="100vw" width={1672} height={942} alt="" fetchPriority="high" />
         <div className="opening-cut__light" aria-hidden="true" />
         <div className="opening-cut__frame">
-          <div className="opening-cut__slate"><span>01 / KUBO WEB</span><span>PRAIA GRANDE · BRASIL</span></div>
+          <div className="opening-cut__slate"><span>01 / ESTÚDIO INDEPENDENTE</span><span>PRAIA GRANDE · BRASIL</span></div>
           <div className="opening-cut__copy">
             <p className="opening-cut__eyebrow">Direção de arte & engenharia digital</p>
             <h1 id="aperture-title">O digital<br/><em>em outra escala.</em></h1>
             <p className="opening-cut__description">Sites, landing pages, aplicativos e gestão de anúncios. Criamos a presença digital da sua marca, da primeira impressão ao primeiro contato.</p>
             <div className="opening-cut__actions">
-              <a href="#contato">Iniciar um projeto <span aria-hidden="true">↗</span></a>
+              <a href="#contato">Iniciar um projeto <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
               <a href="#estudo-em-cartaz">Explorar trabalhos <span aria-hidden="true">↓</span></a>
             </div>
           </div>

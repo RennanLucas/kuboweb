@@ -55,7 +55,7 @@ try{
   await stateCheck("/portfolio/forma","case-mobile",async()=>{await p.getByRole("group",{name:"Formato da demonstração"}).getByRole("button",{name:"Mobile",exact:true}).click()});
   await stateCheck("/servicos","ads",async()=>{await p.getByRole("button",{name:/Gestão de Ads/}).click()});
   if(label==="mobile")await stateCheck("/","menu-open",async()=>{await p.getByRole("button",{name:"Menu",exact:true}).click()});
-  await stateCheck("/","opening-forma",async()=>{await p.getByRole("button",{name:"02 Forma",exact:true}).click();await p.getByRole("link",{name:"Abrir case Forma",exact:true}).waitFor({state:"visible"});await p.locator(".opening-cut__matte img").evaluate(img=>img.decode());});
+  await stateCheck("/","opening-forma",async()=>{await p.getByRole("button",{name:"02 Forma",exact:true}).click();await p.getByRole("link",{name:"Abrir case Forma",exact:true}).waitFor({state:"visible"});await p.locator("img.opening-cut__matte").evaluate(img=>img.decode());});
   await stateCheck("/atendimento","directory-empty",async()=>{await p.getByRole("searchbox").fill("cidade-inexistente-qa");await p.getByRole("heading",{name:"Não encontrou sua cidade?"}).waitFor({state:"visible"});});
   await stateCheck("/faq","faq-expanded",async()=>{await p.locator("main summary").first().click();});
   await stateCheck("/contato","briefing-validation",async()=>{await p.locator("textarea[name=brief]").fill("   ");await p.getByRole("button",{name:/Abrir no WhatsApp/}).click();await p.getByRole("alert").waitFor({state:"visible"});});

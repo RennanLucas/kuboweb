@@ -36,10 +36,10 @@ try {
     catch(e){results.push({flow:name,width:viewport.width,pass:false,errors:[String(e)]});await page.screenshot({path:"audit-results/failed-"+name+"-"+viewport.width+".png",fullPage:true,timeout:15000}).catch(()=>{});}
    };
    await check("opening-artwork-and-links","/",async()=>{
-    const artwork=page.locator(".opening-cut__matte img");
+    const artwork=page.locator("img.opening-cut__matte");
     await artwork.evaluate(img=>img.decode());
     return await artwork.evaluate(img=> {
-     const matte=getComputedStyle(img.parentElement);
+     const matte=getComputedStyle(img);
      const frame=img.closest(".opening-cut").getBoundingClientRect();
      return img.naturalWidth>0 && img.currentSrc.includes("/signature/materia-") &&
        matte.maskImage==="none" && Math.abs(img.getBoundingClientRect().width-frame.width) <= 2;
@@ -54,6 +54,12 @@ try {
    await check("capability-switch","/servicos",async()=>{await page.getByRole("button",{name:/Gestão de Ads/}).click();const link=page.getByRole("link",{name:"Explorar serviço",exact:true});await link.waitFor({state:"visible"});return await link.getAttribute("href")==="/servicos/anuncios";});
    await check("service-demo-mobile","/servicos/sites-institucionais",async()=>{await page.getByRole("button",{name:"Mobile",exact:true}).click();return await page.locator(".demo-room").getAttribute("data-mode")==="2";});
    await check("landing-demo-action","/servicos/landing-pages",async()=>{await page.getByRole("button",{name:"Ação",exact:true}).click();return await page.locator(".landing-act-2").isVisible();});
+   await check("portfolio-index-link","/portfolio",async()=>{
+    const index=page.getByRole("navigation",{name:"Índice dos projetos"});
+    await index.getByRole("link",{name:/Forma/}).click();
+    return new URL(page.url()).hash==="#case-forma" &&
+      await page.locator("#case-forma").getByRole("heading",{name:"Forma",exact:true}).isVisible();
+   });
    await check("case-interface-switch","/portfolio/forma",async()=>{await page.getByRole("group",{name:"Escolher tela"}).getByRole("button",{name:"Detalhes",exact:true}).click();return await page.locator(".case-interface-review .concept-mode-1").isVisible();});
    await check("case-device-switch","/portfolio/forma",async()=>{const group=page.getByRole("group",{name:"Formato da demonstração"});await group.getByRole("button",{name:"Mobile",exact:true}).click();const stage=page.locator(".case-device-mobile");if(!await stage.isVisible())return false;await group.getByRole("button",{name:"Desktop",exact:true}).click();return await page.locator(".case-device-desktop").isVisible();});
    await check("process-scenes","/",async()=>{for(const [label,scene] of [["Imersão","discovery"],["Direção criativa","art"],["Experiência","flow"],["Desenvolvimento","engineering"],["Lançamento","quality"]]){await page.getByRole("button",{name:label,exact:true}).click();if(!await page.locator(".method-"+scene).isVisible())return false;}return true;});

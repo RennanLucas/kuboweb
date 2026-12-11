@@ -6,17 +6,16 @@
   background: #0d1511; color: #f2f4ec;
 }
 .kw .opening-cut__matte, .kw .opening-cut__light { position: absolute; inset: 0; z-index: -2; pointer-events: none }
-.kw .opening-cut picture.opening-cut__matte {
-  inset:0; width:100%; height:100%; max-width:none; transform:none; translate:none;
-  mask-image:none; animation:none; scale:none;
+.kw .opening-cut > img.opening-cut__matte {
+  display:block; width:100%; height:100%; max-width:none;
+  object-fit:cover; object-position:72% center;
 }
-.kw .opening-cut__matte img { animation:none; translate:none; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 72% center }
 .kw .opening-cut__light {
   z-index: -1;
   background: linear-gradient(90deg,#0d1511f7 0%,#0d1511d9 23%,#0d151177 49%,#0d151107 75%),
     linear-gradient(0deg,#0d1511e3,transparent 35%,transparent 87%,#0d1511a1);
 }
-.kw .opening-cut__frame { display: grid; grid-template-rows: auto 1fr auto; gap: clamp(26px,6vh,64px); min-width: 0; padding: clamp(23px,4vh,48px) var(--frame-x) clamp(17px,3vh,35px) }
+.kw .opening-cut__frame { display: grid; grid-template-rows: auto 1fr auto; gap: clamp(26px,6vh,64px); min-width: 0; padding: clamp(84px,11vh,116px) var(--frame-x) clamp(17px,3vh,35px) }
 .kw .opening-cut__slate, .kw .opening-cut__colophon, .kw .kubo-screening__notation {
   display: flex; justify-content: space-between; gap: 14px; align-items: center;
   font: 600 .68rem/1.5 Kubo, sans-serif; letter-spacing: .13em; text-transform: uppercase;
@@ -58,16 +57,16 @@
 .kw .kubo-screening__caption p span { font-size:.84rem; color:#38513f }
 .kw .kubo-screening__caption a { color:#1c3425; text-decoration:underline; text-underline-offset:4px }
 @media(prefers-reduced-motion:no-preference) {
-  .kw .opening-cut__matte img { animation: opening-dolly 1.35s cubic-bezier(.19,1,.22,1) both }
+  .kw .opening-cut > img.opening-cut__matte { animation: opening-dolly 1.35s cubic-bezier(.19,1,.22,1) both }
   .kw .kubo-screening__take { animation: opening-cut-in .42s cubic-bezier(.19,1,.22,1) both }
   @keyframes opening-dolly { from{transform:scale(1.075)} to{transform:scale(1)} }
   @keyframes opening-cut-in { from{opacity:.65;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
 }
 @media(max-width:780px) {
   .kw .opening-cut { min-height:min(790px,calc(100svh - 48px)) }
-  .kw .opening-cut__matte img { object-position:74% center }
+  .kw .opening-cut > img.opening-cut__matte { object-position:74% center }
   .kw .opening-cut__light { background:linear-gradient(90deg,#0d1511d9,#0d151155 80%),linear-gradient(0deg,#0d1511f7 0%,#0d15118c 42%,#0d151128 76%,#0d151194) }
-  .kw .opening-cut__copy { align-self:end; padding-top:clamp(58px,15vh,142px) }
+  .kw .opening-cut__copy { align-self:end; padding-top:clamp(32px,11vh,108px) }
   .kw .opening-cut h1 { font-size:clamp(52px,9.7vw,90px) }
   .kw .kubo-screening { grid-template-columns:minmax(0,1fr) }
 }
@@ -75,4 +74,23 @@
   .kw .opening-cut__slate,.kw .opening-cut__colophon { font-size:.61rem; letter-spacing:.085em }
   .kw .opening-cut__actions { column-gap:15px }
   .kw .opening-cut__actions a { font-size:.8rem }
+}
+
+.kw .opening-cut__slate > span:last-child { background:#0d1511b8; padding-inline:.38rem; }
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .kw .opening-cut__light::after {
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(126deg,transparent 35%,#bbdec3 56%,transparent 70%);
+      mix-blend-mode:screen; opacity:0;
+      animation:opening-light-pass linear both;
+      animation-timeline:scroll(root);
+      animation-range:0px 42svh;
+    }
+    @keyframes opening-light-pass {
+      0% { opacity:0; transform:translateX(-14%); }
+      42% { opacity:.09; }
+      100% { opacity:0; transform:translateX(18%); }
+    }
+  }
 }

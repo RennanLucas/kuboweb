@@ -65,3 +65,39 @@
 @media(max-width:740px){.kw .director-hero{padding-top:90px;min-height:0}.kw .director-hero-content{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:12px;min-height:0}.kw .director-hero-top{font-size:9px;letter-spacing:.06em}.kw .director-hero-top span:last-child{font-size:8px}.kw .director-hero-copy{padding-block:30px 7px}.kw .director-hero-copy>small{font-size:10px;margin-bottom:19px}.kw .director-hero-copy h1{font-size:clamp(55px,12.5vw,83px);max-width:100%}.kw .director-hero-copy p{margin:22px 0 18px;font-size:16px;max-width:33ch}.kw .director-actions{gap:12px}.kw .director-button,.kw .director-text-link{font-size:13px;gap:10px;min-height:47px;padding:12px}.kw .director-text-link{padding-inline:0}.kw .director-atmosphere>img{width:175%;max-width:none;position:absolute;left:-65%;top:0;height:100%;object-fit:cover;opacity:.62}.kw .director-atmosphere:after{background:linear-gradient(180deg,#0d1713 3%,#0d1713d5 26%,#0d171354 56%,#0d1713 97%)}.kw .director-project{width:100%;margin:12px 0 20px;padding:10px}.kw .director-project-image{aspect-ratio:2.15}.kw .director-hero-foot{gap:4px}.kw .director-hero-foot>div:first-child{display:none}.kw .director-hero-foot button{padding:10px 7px;min-height:47px;font-size:13px}.kw .director-scroll{font-size:9px;letter-spacing:.03em}.kw .director-project-caption strong{font-size:24px}.kw .capability-head,.kw .capability-console,.kw .contact-main{grid-template-columns:1fr;gap:22px}.kw .capability-head :is(h1,h2){font-size:clamp(51px,11.4vw,77px)}.kw .capability-head p{font-size:16px}.kw .capability-index button{min-height:65px;grid-template-columns:24px 1fr 20px;padding-block:10px}.kw .cap-label{font-size:25px}.kw .cap-label small{font-size:12px;margin-top:3px}.kw .capability-stage{padding:14px}.kw .capability-stage-head{font-size:8px}.kw .capability-stage .scene-surface{aspect-ratio:1.45}.kw .capability-detail h3{font-size:28px}.kw .capability-detail p{font-size:15px}.kw .contact-intro h1{font-size:clamp(53px,12vw,80px)}.kw .contact-intro small{margin-bottom:18px}.kw .contact-form-panel{padding:20px 16px}.kw .contact-form-panel textarea{min-height:115px}.kw .director-contact .contact-index{margin-top:35px}.kw .site-proof-frame{width:90%}.kw .site-proof-2 .site-proof-frame{width:34%}.kw .site-wireframe{padding:5%}.kw .site-wire-header,.kw .site-wire-bottom{font-size:7px}}
 @media(max-width:360px){.kw .director-hero-copy h1{font-size:49px}.kw .director-hero-foot button{padding-inline:5px;font-size:12px}.kw .director-hero-foot button span{display:none}.kw .director-actions{gap:8px}.kw .director-button{padding:11px}.kw .contact-intro h1{font-size:48px}}
 @media(prefers-reduced-motion:reduce){.kw .director-atmosphere>img{transform:none;animation:none!important}}
+
+
+/* Editorial principle exhibit: explicit layout independent of the legacy criteria grid. */
+.kw .craft-criteria,.kw .craft-criteria .craft-grid,.kw .craft-criteria .craft-feature {
+  content-visibility:visible; contain-intrinsic-size:none; min-inline-size:0;
+}
+.kw .craft-criteria .craft-grid { align-items:start; }
+.kw .craft-criteria .craft-feature {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:0;
+  position:relative; isolation:isolate;
+}
+.kw .craft-criteria .craft-image {
+  min-inline-size:0; background:radial-gradient(ellipse at 30% 10%,#52715b55,transparent 65%),#22352a;
+  border-color:#b3c5a755;
+}
+.kw .craft-criteria .craft-caption {
+  position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);
+  align-items:start; min-block-size:88px; gap:clamp(12px,2vw,24px); padding:20px 0;
+  visibility:visible; overflow:visible; background:transparent;
+}
+.kw .craft-criteria .craft-caption .craft-label {
+  grid-column:1; min-inline-size:0; min-block-size:1em; line-height:1.45;
+  overflow-wrap:anywhere; opacity:1; color:#c8ddc9;
+}
+.kw .craft-criteria .craft-caption p {grid-column:2; margin:0; color:#e7eee3; max-width:44ch;}
+.kw .craft-criteria .craft-nav button:focus-visible {
+  outline:2px solid #d4e8be; outline-offset:3px;
+}
+.kw .craft-criteria .craft-nav button[aria-pressed=true] {
+  background:linear-gradient(90deg,#c4e3bd15,transparent); box-shadow:inset 2px 0 #c4e3bd;
+}
+@media(max-width:740px) {
+  .kw .craft-criteria .craft-caption {grid-template-columns:minmax(0,1fr);gap:8px;min-block-size:0;padding:16px 0;}
+  .kw .craft-criteria .craft-caption .craft-label,.kw .craft-criteria .craft-caption p {grid-column:1;}
+  .kw .craft-criteria .craft-image {aspect-ratio:1.35;}
+}

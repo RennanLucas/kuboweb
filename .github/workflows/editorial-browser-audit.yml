@@ -1,7 +1,7 @@
 name: Kubo editorial browser audit
 on:
   push:
-    branches: [design/kubo-final-refinement]
+    branches: [design/kubo-final-refinement, design/kubo-quality-hardening]
   workflow_dispatch:
 permissions:
   contents: read

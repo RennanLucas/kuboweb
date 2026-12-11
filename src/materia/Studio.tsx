@@ -71,9 +71,14 @@ function Logo() {
 function Header() {
   const ref = useRef<HTMLDialogElement>(null);
   const [active, preview] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closing = useRef(false);
+  const menuNotes = ["Experiências digitais com identidade.", "Explore os estudos autorais do estúdio.", "Da estratégia ao produto digital.", "Conheça o nosso método e direção.", "Encontre uma solução para o seu negócio.", "Conte o que deseja construir."];
   const closeMenu = () => {
     const node = ref.current;
-    if (!node) return;
+    if (!node || !node.open || closing.current) return;
+    closing.current = true;
     if (
       !node.animate ||
       matchMedia("(prefers-reduced-motion:reduce)").matches
@@ -106,19 +111,22 @@ function Header() {
         <button
           aria-label="Menu"
           aria-haspopup="dialog"
-          onClick={() => ref.current?.showModal()}
+          aria-expanded={menuOpen}
+          aria-controls="studio-menu"
+          ref={menuButton}
+          onClick={() => { const node=ref.current; if(node && !node.open){ closing.current=false; preview(0); node.showModal(); setMenuOpen(true); } }}
         >
           <span>Menu</span>
           <b />
         </button>
       </header>
-      <dialog className="atlas" onCancel={e=>{e.preventDefault(); closeMenu()}} ref={ref} aria-label="Navegação">
+      <dialog id="studio-menu" className="atlas cinematic-menu" onCancel={e=>{e.preventDefault(); closeMenu()}} onClose={()=>{ closing.current=false; setMenuOpen(false); menuButton.current?.focus({preventScroll:true}); }} ref={ref} aria-label="Navegação">
         <div>
           <Logo />
           <button onClick={closeMenu}>Fechar ×</button>
         </div>
         <aside aria-hidden="true" className="menu-aperture">
-          <div className="menu-concept"><ConceptInterface project={active%3}/></div>
+          <div className="menu-concept" key={active}><div className="menu-scene-label">KUBO WEB / 0{active+1}</div><ConceptInterface project={active%3}/><p>{menuNotes[active]}</p></div>
         </aside>
         <nav>
           {[
@@ -139,7 +147,7 @@ function Header() {
               onClick={() => ref.current?.close()}
             >
               
-              <span>{n}</span>
+              <small aria-hidden="true" className="menu-chapter">0{index+1}</small><span>{n}</span>
               <A />
             </a>
           ))}

@@ -23,6 +23,7 @@ import "./final-refinement.css";
 import "./signature-system.css";
 import "./director-cut.css";
 import "./portfolio-edition.css";
+import "./cinematic-overhaul.css";
 const wa = "https://wa.me/5511932197334";
 const contactTopics = [...S.map(s => s[0]), "Loja virtual", "Manutenção"];
 const email = "contato.kuboweb@gmail.com";
@@ -213,7 +214,7 @@ function Criteria() {
 }
 function BriefForm({topic}:{topic?:string}) {
   const [error, set] = useState(false);
-  const [prepared, prepare] = useState(false);
+  const [prepared, prepare] = useState<string | null>(null);
   return (<form
           data-studio-brief
           action={wa}
@@ -227,24 +228,17 @@ function BriefForm({topic}:{topic?:string}) {
               e.currentTarget.querySelector("textarea")?.focus();
               return;
             }
-            prepare(true);
-            try { window._kw?.("whatsapp_click", "briefing_whatsapp"); } catch { /* Tracking must not interrupt contact. */ }
-            window.open(
-              wa +
-                "?text=" +
-                encodeURIComponent(
-                  "Olá, Kubo! " +
-                    (s ? "Tenho interesse em " + s + ". " : "") +
-                    note,
-                ),
-              "_blank",
-              "noopener,noreferrer",
+            const destination = wa + "?text=" + encodeURIComponent(
+              "Olá, Kubo! " + (s ? "Tenho interesse em " + s + ". " : "") + note,
             );
+            prepare(destination);
+            try { window._kw?.("whatsapp_click", "briefing_whatsapp"); } catch { /* Tracking must not interrupt contact. */ }
+            window.open(destination, "_blank", "noopener,noreferrer");
           }}
         >
           <label>
             O que você precisa?
-            <select onChange={() => prepare(false)} name="topic" defaultValue={topic || ""}>
+            <select onChange={() => prepare(null)} name="topic" defaultValue={topic || ""}>
               <option value="">Quero conversar sobre uma ideia</option>
               {contactTopics.map((topic) => (
                 <option key={topic}>{topic}</option>
@@ -261,7 +255,7 @@ function BriefForm({topic}:{topic?:string}) {
               maxLength={750}
               onChange={() => {
                 set(false);
-                prepare(false);
+                prepare(null);
               }}
               placeholder="Qual é o seu objetivo?"
             />
@@ -273,7 +267,7 @@ function BriefForm({topic}:{topic?:string}) {
           <span>Você revisa a mensagem antes de enviar.</span>
           {prepared && (
             <p role="status">
-              Mensagem preparada. Confirme o envio no WhatsApp.
+              Mensagem preparada. Confirme o envio no WhatsApp. Se a janela não abrir, <a href={prepared} target="_blank" rel="noopener noreferrer">continue por este link</a>.
             </p>
           )}
         </form>);

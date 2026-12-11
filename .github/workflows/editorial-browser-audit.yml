@@ -43,6 +43,9 @@ jobs:
             done
           fi
           node scripts/signature-quality.mjs
+      - name: Create lightweight visual review sheets
+        if: always()
+        run: node scripts/make-review-sheets.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -55,10 +58,11 @@ jobs:
           name: kubo-review-keyframes
           path: |
             audit-results/report.json
+            audit-results/contact-sheets/*.jpg
             audit-results/home-390.png
             audit-results/home-1440.png
             audit-results/signature/quality.json
             audit-results/signature/state-*-original-orbit.png
-            audit-results/signature/state-*-regional-*.png
+            audit-results/signature/state-*-city-*.png
             audit-results/signature/state-*-home-*.png
           if-no-files-found: ignore

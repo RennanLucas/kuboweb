@@ -36,7 +36,7 @@ export function OrbitShowcase() {
   const [active, setActive] = useState(0);
   const current=fields[active];
   return <section className="kubo-orbit" aria-labelledby="kubo-orbit-title">
-    <div className="kubo-orbit__edition"><span>02 / ESTÚDIO EM MOVIMENTO</span><span>KW—26 &nbsp; · &nbsp; MATÉRIA DIGITAL</span></div>
+    <div className="kubo-orbit__edition"><span>ESTÚDIO EM MOVIMENTO</span><span>KW—26 &nbsp; · &nbsp; MATÉRIA DIGITAL</span></div>
     <div className="kubo-orbit__intro">
       <div><h2 id="kubo-orbit-title">Quatro forças.<br/><em>Uma direção.</em></h2></div>
       <p>Da forma como sua marca aparece ao jeito como as pessoas usam seu produto. Escolha uma frente para ver o que a Kubo constrói.</p>
@@ -60,7 +60,7 @@ export function OrbitShowcase() {
       </div>
       <div id="kubo-orbit-details" className="kubo-orbit__details">
         <div aria-live="polite"><strong>{current.headline}</strong><p>{current.caption}</p></div>
-        <a href={current.href}>Explorar {current.name}<span aria-hidden="true">↗</span></a>
+        <a href={current.href}>Explorar {current.name}<span aria-hidden="true" className="kubo-orbit__arrow"><Glyph path="M5 19 19 5M7 5h12v12"/></span></a>
       </div>
     </div>
   </section>;

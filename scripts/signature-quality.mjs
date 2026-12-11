@@ -64,10 +64,10 @@ try{
    await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-frame-motion"));
   });
   await stateCheck("/criacao-de-sites-manaus","living-cover-pause",async()=>{
-    const beam=p.locator(".cine-edition .cine-atmosphere i").first();
+    const beam=p.locator(".city-film__optics").first();
     await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-playing"));
     const initial=await beam.evaluate(el=>getComputedStyle(el).transform);
-    await p.waitForFunction(value=>{const e=document.querySelector(".cine-edition .cine-atmosphere i");return e&&getComputedStyle(e).transform!==value},initial);
+    await p.waitForFunction(value=>{const e=document.querySelector(".city-film__optics");return e&&getComputedStyle(e).transform!==value},initial);
     try {
      await p.getByRole("button",{name:"Pausar movimento",exact:true}).click();
      await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-paused"));
@@ -93,16 +93,18 @@ try{
       await p.evaluate(()=>localStorage.removeItem("kubo-motion"));
     }
   });
-  for (const [city,cut] of [["sao-jose-dos-campos","vertical"],["curitiba","wide"],["brasilia","diptych"],["recife","aperture"],["manaus","branch"]]) {
-    await stateCheck("/criacao-de-sites-"+city,"regional-"+cut,async()=>{
-      const chapter=p.locator(".regional-cut[data-cut='"+cut+"']");
-      await chapter.scrollIntoViewIfNeeded();
-      const shot=chapter.locator(".regional-cut__material img");
+  for (const [city, layout] of [["sao-jose-dos-campos","tower"],["curitiba","folio"],["brasilia","stage"],["recife","spread"],["santos","ribbon"],["manaus","index"]]) {
+    await stateCheck("/criacao-de-sites-"+city,"city-"+city+"-"+layout,async()=>{
+      const shot=p.locator(".city-film[data-city='"+city+"'][data-layout='"+layout+"'] svg[data-art='"+city+"']").first();
+      await shot.scrollIntoViewIfNeeded();
       await shot.waitFor({state:"visible"});
-      await p.waitForFunction(()=>document.querySelector(".regional-cut__material img")?.naturalWidth > 0);
-      if(await chapter.getByRole("link").count()!==3)throw Error("Regional chapter needs three service links");
-      const initial=await shot.evaluate(el=>getComputedStyle(el).transform);
-      await p.waitForFunction(value=>getComputedStyle(document.querySelector(".regional-cut__material img")).transform!==value,initial);
+      const optics=shot.locator(".city-film__optics");
+      const initial=await optics.evaluate(el=>getComputedStyle(el).transform);
+      await p.waitForFunction(value=>getComputedStyle(document.querySelector(".city-film__optics")).transform!==value,initial);
+      if(await p.getByRole("navigation",{name:"Soluções para sua região"}).getByRole("link").count()!==3)throw Error("City has missing service links");
+      if(city==="recife")await p.getByRole("button",{name:"Lançar uma oferta",exact:true}).click();
+      if(city==="santos")await p.getByRole("button",{name:"Processo",exact:true}).click();
+      if(city==="manaus")await p.getByText("Entrei por um anúncio",{exact:true}).click();
     });
   }
   await stateCheck("/","original-orbit",async()=>{

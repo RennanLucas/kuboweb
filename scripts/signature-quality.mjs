@@ -105,6 +105,23 @@ try{
       await p.waitForFunction(value=>getComputedStyle(document.querySelector(".regional-cut__material img")).transform!==value,initial);
     });
   }
+  await stateCheck("/","original-orbit",async()=>{
+    const section=p.locator(".kubo-orbit");
+    const spin=section.locator(".kubo-orbit__spin");
+    await spin.scrollIntoViewIfNeeded();
+    await p.waitForFunction(()=>document.querySelector(".kubo-orbit")?.getAttribute("data-frame-visible")==="true");
+    const before=await spin.evaluate(el=>getComputedStyle(el).transform);
+    await p.waitForFunction(value=>getComputedStyle(document.querySelector(".kubo-orbit__spin")).transform!==value,before);
+    await section.getByRole("button",{name:/Aplicativos/}).click();
+    if(await section.getByRole("link",{name:"Explorar Aplicativos"}).getAttribute("href")!=="/servicos/aplicativos")throw Error("Orbit service link is incorrect");
+    try{
+      await p.getByRole("button",{name:"Pausar movimento",exact:true}).click();
+      await p.waitForFunction(()=>getComputedStyle(document.querySelector(".kubo-orbit__spin")).animationPlayState==="paused");
+    } finally {
+      if(await p.getByRole("button",{name:"Retomar movimento",exact:true}).count())await p.getByRole("button",{name:"Retomar movimento",exact:true}).click();
+      await p.evaluate(()=>localStorage.removeItem("kubo-motion"));
+    }
+  });
   await stateCheck("/","process-art",async()=>{await p.getByRole("button",{name:"Direção criativa",exact:true}).click()});
   await stateCheck("/","process-quality",async()=>{await p.getByRole("button",{name:"Lançamento",exact:true}).click()});
   await stateCheck("/","principles",async()=>{await p.locator(".craft-nav button").nth(1).click()});

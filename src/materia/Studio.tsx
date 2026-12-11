@@ -1,3 +1,4 @@
+import { OrbitShowcase } from "./OrbitShowcase";
 import { RegionalCut } from "./RegionalCut";
 import { SceneAtmosphere } from "./SceneAtmosphere";
 import { FrameMotion } from "./FrameMotion";
@@ -671,6 +672,7 @@ export default function Studio({ path }: { path: string }) {
         {home ? (
           <>
             <Aperture />
+            <OrbitShowcase />
             <Services />
             <HomeProjects />
             <Manifest />

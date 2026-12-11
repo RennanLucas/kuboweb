@@ -1,0 +1,50 @@
+.kw .kubo-orbit{--paper:#f2f1e6;--ink:#192720;--stroke:#a1a89a;background:var(--paper);color:var(--ink);padding:clamp(30px,5vw,82px) var(--g) clamp(48px,7vw,110px);position:relative;isolation:isolate}
+.kw .kubo-orbit__edition,.kw .kubo-orbit__diagnostic,.kw .kubo-orbit__coordinate{display:flex;justify-content:space-between;gap:.6rem;font:600 .67rem/1.35 ui-monospace,monospace;letter-spacing:.1em;color:#45564a;text-transform:uppercase}
+.kw .kubo-orbit__edition{padding-block:12px;border-block:1px solid #9b9f91}
+.kw .kubo-orbit__intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);align-items:end;gap:clamp(20px,5vw,80px);padding:clamp(25px,4vw,66px) 0 clamp(20px,4vw,58px)}
+.kw .kubo-orbit__intro h2{font-size:clamp(2.5rem,7.3vw,8.4rem);line-height:.88;margin:0;letter-spacing:-.07em;color:#17261d}
+.kw .kubo-orbit__intro h2 em{color:#46624f}
+.kw .kubo-orbit__intro p{font-size:clamp(1rem,1.7vw,1.5rem);line-height:1.55;margin:0;max-width:27ch;color:#344438}
+.kw .kubo-orbit__plate{container-type:inline-size;position:relative;isolation:isolate;min-height:clamp(330px,47vw,740px);display:grid;align-items:center;overflow:clip;border:1px solid #838f80;background:radial-gradient(ellipse at 48% 54%,#f5f7ed 0%,var(--kubo-orbit-tint,#d8e3d3) 59%,#a0b3a1 100%);color:#23382b}
+.kw .kubo-orbit__plate::after{position:absolute;inset:3.5%;content:"";border:1px solid #60766651;pointer-events:none}
+.kw .kubo-orbit__diagnostic,.kw .kubo-orbit__coordinate{position:absolute;left:5%;right:5%;color:#354e3f;z-index:2}
+.kw .kubo-orbit__diagnostic{top:7%}.kw .kubo-orbit__coordinate{bottom:7%}
+.kw .kubo-orbit__field{position:absolute;inset:9% 0 8%;perspective:1250px;display:grid;place-items:center;isolation:isolate;--kubo-orbit-radius:clamp(110px,26cqw,400px)}
+.kw .kubo-orbit__rail{width:77%;height:58%;position:absolute;border:1px solid #4c655085;border-radius:50%;transform:rotate(-11deg);background:repeating-radial-gradient(ellipse,#6e85651d 0px,transparent 1px,transparent 22px);mask-image:linear-gradient(100deg,#000,transparent 44%,#000 68%)}
+.kw .kubo-orbit__object{position:absolute;width:min(55cqw,630px);filter:drop-shadow(0 13px 13px #243c2450);z-index:0}
+.kw .kubo-orbit__sculpture{display:block;width:100%;height:auto}
+.kw .kubo-orbit__axis{position:absolute;width:0;height:0;transform:rotateX(-10deg) rotateZ(-8deg);transform-style:preserve-3d}
+.kw .kubo-orbit__spin{transform-style:preserve-3d;position:absolute;transform:rotateY(0deg)}
+.kw .kubo-orbit__satellite{position:absolute;left:0;top:0;display:flex;align-items:center;gap:clamp(5px,1.4cqw,21px);width:clamp(88px,19cqw,260px);padding:clamp(5px,1.5cqw,22px);min-height:clamp(38px,6.8cqw,96px);color:#23392a;background:linear-gradient(135deg,#f4f7ed 0%,var(--kubo-orbit-tint) 100%);border:1px solid #829582;box-shadow:0 10px 50px #2942333a,inset 0 1px #fff;border-radius:5px;backface-visibility:hidden;transform:translate(-50%,-50%) rotateY(var(--kubo-orbit-angle)) translateZ(var(--kubo-orbit-radius));}
+.kw .kubo-orbit__satellite[data-lit="true"]{background:linear-gradient(135deg,#f7f9f2,var(--kubo-orbit-tint) 67%,#9fb99b);border-color:#4c7053}
+.kw .kubo-orbit__satellite svg{width:clamp(11px,2.6cqw,34px);height:auto;display:block;flex:none}
+.kw .kubo-orbit__satellite strong,.kw .kubo-orbit__satellite small{display:block;white-space:nowrap;color:#203124;font-size:clamp(.54rem,1.8cqw,1.35rem);line-height:1.25}
+.kw .kubo-orbit__satellite small{font:600 clamp(.44rem,1cqw,.65rem)/1.2 ui-monospace,monospace;letter-spacing:.07em;margin-bottom:4px}
+.kw .kubo-orbit__console{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,50px);border-bottom:1px solid var(--stroke);padding:18px 0;align-items:start}
+.kw .kubo-orbit__selectors,.kw .kubo-orbit__details{display:flex;gap:8px;flex-wrap:wrap}
+.kw .kubo-orbit__selectors button{display:flex;align-items:center;gap:.45em;min-height:44px;padding:.4rem .65rem;color:#21352a;background:transparent;border:1px solid #98a398;font-size:.8rem;cursor:pointer}
+.kw .kubo-orbit__selectors button span{font:600 .63rem/1 ui-monospace,monospace;color:#486450}
+.kw .kubo-orbit__selectors button[aria-pressed="true"]{background:#243b2d;color:#f6f6eb;border-color:#243b2d}
+.kw .kubo-orbit__selectors button[aria-pressed="true"] span{color:#c3e0c4}
+.kw .kubo-orbit__details{align-items:center;justify-content:space-between;gap:12px 22px}
+.kw .kubo-orbit__details strong{color:#263e2e;font-size:1.13rem}
+.kw .kubo-orbit__details p{margin:3px 0 0;line-height:1.5;color:#354b3c;font-size:.92rem}
+.kw .kubo-orbit__details a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;color:#1e392a;text-decoration:underline;text-underline-offset:.27em;font-weight:650}
+.kw .kubo-orbit :is(button,a):focus-visible{outline:2px solid #2e6744;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .kw .kubo-orbit__spin{animation:kw-orbit-revolve 24s linear infinite both;animation-play-state:paused}
+ .kw .kubo-orbit__sculpture{animation:kw-orbit-float 8s ease-in-out infinite alternate;animation-play-state:paused}
+ .kw[data-cine-playing] .kubo-orbit[data-frame-visible="true"] :is(.kubo-orbit__spin,.kubo-orbit__sculpture){animation-play-state:running}
+ @keyframes kw-orbit-revolve{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+ @keyframes kw-orbit-float{from{transform:translate3d(0,3px,0) rotate(-2deg)}to{transform:translate3d(0,-12px,0) rotate(3deg)}}
+}
+@media(max-width:740px){
+ .kw .kubo-orbit__intro,.kw .kubo-orbit__console{grid-template-columns:minmax(0,1fr)}
+ .kw .kubo-orbit__intro h2{font-size:clamp(2.4rem,11.6vw,5rem)}
+ .kw .kubo-orbit__plate{min-height:clamp(275px,77vw,430px)}
+ .kw .kubo-orbit__object{width:min(72cqw,490px)}
+ .kw .kubo-orbit__diagnostic,.kw .kubo-orbit__coordinate,.kw .kubo-orbit__edition{font-size:.54rem;letter-spacing:.045em}
+ .kw .kubo-orbit__field{--kubo-orbit-radius:clamp(70px,30cqw,195px)}
+ .kw .kubo-orbit__satellite{width:clamp(82px,28cqw,180px)}
+ .kw .kubo-orbit__satellite strong{font-size:clamp(.6rem,2.5cqw,1rem)}
+}

@@ -8,7 +8,7 @@ const routes=["/","/servicos","/portfolio","/sobre","/contato","/diagnostico","/
 const out="audit-results/signature";
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true});
-const results={accessibility:[],recordings:[],lighthouse:[],assets:[],errors:[]};
+const results={accessibility:[],recordings:[],lighthouse:[],assets:[],interactiveStates:[],errors:[]};
 try{
  for(const [label,viewport] of [["desktop",{width:1440,height:900}],["mobile",{width:390,height:844}]]){
   const ctx=await browser.newContext({viewport,reducedMotion:"no-preference",recordVideo:{dir:out,size:viewport}});
@@ -34,6 +34,28 @@ try{
     }
    }catch(e){results.errors.push({route,viewport:label,message:String(e)})}
   }
+  // Inspect expanded interactive states as well as initial route snapshots. No external actions.
+  const stateCheck=async(route,state,action)=>{
+   try{
+    await p.goto(base+route,{waitUntil:"domcontentloaded"});
+    await p.locator("main").waitFor({state:"visible"});
+    await action();
+    await p.waitForTimeout(600);
+    await p.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
+    const findings=await p.evaluate(async()=>{const r=await window.axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]}});return {passes:r.passes.length,violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.length}))}});
+    results.accessibility.push({route,viewport:label,state,...findings});
+    const filename=out+"/state-"+label+"-"+state+".png";
+    await p.screenshot({path:filename,fullPage:state!=="menu-open",timeout:20000});
+    results.interactiveStates.push({route,viewport:label,state,screenshot:filename});
+   }catch(e){results.errors.push({route,viewport:label,state,message:String(e)})}
+  };
+  await stateCheck("/","process-art",async()=>{await p.getByRole("button",{name:"Direção criativa",exact:true}).click()});
+  await stateCheck("/","process-quality",async()=>{await p.getByRole("button",{name:"Lançamento",exact:true}).click()});
+  await stateCheck("/","principles",async()=>{await p.locator(".craft-nav button").nth(1).click()});
+  await stateCheck("/portfolio/forma","case-mobile",async()=>{await p.getByRole("group",{name:"Formato da demonstração"}).getByRole("button",{name:"Mobile",exact:true}).click()});
+  await stateCheck("/servicos","ads",async()=>{await p.getByRole("button",{name:/Gestão de Ads/}).click()});
+  if(label==="mobile")await stateCheck("/","menu-open",async()=>{await p.getByRole("button",{name:"Menu",exact:true}).click()});
+  try{await p.goto(base+"/",{waitUntil:"domcontentloaded"});await p.waitForTimeout(900);results.interactiveStates.push({route:"/",viewport:label,state:"webgl",rendered:await p.locator(".cinema-field canvas[data-ready=true]").count()===1,fallbackAllowed:true});}catch(e){results.errors.push({route:"/",viewport:label,state:"webgl",message:String(e)})}
   await ctx.close();
   if(video){const from=await video.path();const file=out+"/navigation-"+label+".webm";await rename(from,file);results.recordings.push(file)}
  }
@@ -49,5 +71,5 @@ for(const [label,flags] of [["mobile",[]],["desktop",["--preset=desktop"]]]){
 }
 await writeFile(out+"/quality.json",JSON.stringify(results,null,2));
 const issues=results.accessibility.flatMap(r=>r.violations.map(v=>({route:r.route,viewport:r.viewport,id:v.id,impact:v.impact})));
-console.log(JSON.stringify({accessibilityRuns:results.accessibility.length,issues,recordings:results.recordings,lighthouse:results.lighthouse,errors:results.errors},null,2));
+console.log(JSON.stringify({accessibilityRuns:results.accessibility.length,issues,recordings:results.recordings,interactiveStates:results.interactiveStates,lighthouse:results.lighthouse,errors:results.errors},null,2));
 if(results.errors.length||issues.some(v=>["critical","serious"].includes(v.impact)))process.exitCode=1;

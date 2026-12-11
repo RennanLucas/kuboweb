@@ -72,6 +72,14 @@ try {
    await check("motion-reduction-stays-off","/",async()=>{
     return !await page.locator(".kw-film-rail").isVisible() && await page.locator(".kw").getAttribute("data-frame-motion")===null;
    });
+   await check("cinema-access-reduced-motion","/criacao-de-sites-santos",async()=>{
+    const cover=page.locator(".cine-edition");
+    const image=cover.locator(".cine-cover-photo img");
+    await image.evaluate(img=>img.decode());
+    return await image.isVisible() && await cover.getAttribute("data-cine-art")==="serra" &&
+      !await page.getByRole("button",{name:"Pausar movimento"}).isVisible() &&
+      await cover.locator(".cine-atmosphere i").first().evaluate(el=>getComputedStyle(el).animationName==="none");
+   });
    await check("opening-artwork-and-links","/",async()=>{
     const artwork=page.locator("img.opening-cut__matte");
     await artwork.evaluate(img=>img.decode());

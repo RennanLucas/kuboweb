@@ -63,6 +63,21 @@ try{
    }finally{await p.emulateMedia({reducedMotion:"no-preference"});}
    await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-frame-motion"));
   });
+  await stateCheck("/criacao-de-sites-manaus","living-cover-pause",async()=>{
+    const beam=p.locator(".cine-edition .cine-atmosphere i").first();
+    await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-playing"));
+    const initial=await beam.evaluate(el=>getComputedStyle(el).transform);
+    await p.waitForFunction(value=>{const e=document.querySelector(".cine-edition .cine-atmosphere i");return e&&getComputedStyle(e).transform!==value},initial);
+    try {
+     await p.getByRole("button",{name:"Pausar movimento",exact:true}).click();
+     await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-paused"));
+     if(await beam.evaluate(el=>getComputedStyle(el).animationName)!=="none")throw Error("Ambient animation kept running");
+     await p.reload({waitUntil:"domcontentloaded"});
+     await p.getByRole("button",{name:"Retomar movimento",exact:true}).waitFor();
+     await p.getByRole("button",{name:"Retomar movimento",exact:true}).click();
+     await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-playing"));
+    } finally {await p.evaluate(()=>localStorage.removeItem("kubo-motion"));}
+  });
   await stateCheck("/","process-art",async()=>{await p.getByRole("button",{name:"Direção criativa",exact:true}).click()});
   await stateCheck("/","process-quality",async()=>{await p.getByRole("button",{name:"Lançamento",exact:true}).click()});
   await stateCheck("/","principles",async()=>{await p.locator(".craft-nav button").nth(1).click()});

@@ -48,3 +48,9 @@ A página de loja demonstra um percurso completo sem venda, pagamento ou cadastr
 ### Movimento no percurso completo
 
 A câmera se desloca com a rolagem, em vez de repetir uma animação automática. Abertura, pranchas dos cases, capas regionais, capítulos dos serviços e encerramento usam profundidades distintas. Nos cases Nexo e Atlas, o traço em destaque se forma no enquadramento. Mudanças de cena no menu, nos serviços, nos destaques e na sacola têm um corte suave. Sem travar rolagem, sem deslocar links no fluxo da página e sem esconder texto à espera de JavaScript. Com movimento reduzido, o controlador e a linha de progresso se desligam, inclusive quando a preferência muda com a página aberta.
+
+### Montagem: matéria, luz e movimento contínuo
+
+Novos estudos CGI abastecem a abertura, as cinco famílias municipais, as páginas auxiliares e três projetos conceituais. Os recortes regionais são paisagens abstratas, não fotos documentais. Os gráficos e protótipos continuam nas páginas como explicar o projeto, não como substituto da direção de arte. As imagens WebP têm dimensões e pesos próprios para web, sem prometer 4K nativo.
+
+Os primeiros planos têm movimento ambiente de luz e câmera, inclusive sem rolar. A rolagem continua livre. Pausar movimento é uma escolha persistente no navegador e a preferência de movimento reduzido do sistema tem precedência. Os loops fora de vista são pausados por IntersectionObserver e as interações funcionam sem animar.

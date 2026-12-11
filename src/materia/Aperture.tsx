@@ -1,3 +1,4 @@
+import {SceneAtmosphere} from "./SceneAtmosphere";
 import { useState } from "react";
 import { ConceptInterface, conceptMeta } from "./ConceptInterface";
 import "./opening-cut.css";
@@ -16,6 +17,7 @@ export function Aperture() {
           srcSet={matte + "720.webp 720w, " + matte + "1200.webp 1200w, " + matte + "1672.webp 1672w"}
           sizes="100vw" width={1672} height={942} alt="" fetchPriority="high" />
         <div className="opening-cut__light" aria-hidden="true" />
+        <SceneAtmosphere tone="metal"/>
         <div className="opening-cut__frame">
           <div className="opening-cut__slate"><span>01 / ESTÚDIO INDEPENDENTE</span><span>PRAIA GRANDE · BRASIL</span></div>
           <div className="opening-cut__copy">

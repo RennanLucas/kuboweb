@@ -1,3 +1,4 @@
+import {SceneAtmosphere} from "./SceneAtmosphere";
 import { useState } from "react";
 import { cases, services } from "./content";
 import { AdsDemo, AppDemo, demoCaptions, demoModes, LandingDemo, WebsiteDemo } from "./ServiceDemos";
@@ -26,7 +27,9 @@ export function ServiceScene({n}: {n:number}) {
 
 export function ServiceSpread({n,detail=false}:{n:number;detail?:boolean}){
   const s=services[n],Title=detail?"h1":"h3";
-  return <article className={'spread spread-'+n} id={detail?undefined:'demo-'+s[1]}>
+  return <article className={'spread spread-'+n} id={detail?undefined:'demo-'+s[1]} data-cine-service={detail?n:undefined}>
+    {detail&&<div className="cine-service-shot" aria-hidden="true"><img src={`/materia/cinema/${["estudio","forma","nexo","atlas"][n]}.webp`} alt="" width="760" height="510" fetchPriority="high" decoding="async"/></div>}
+    <SceneAtmosphere tone={n===1?'warm':n===3?'cool':'green'}/>
     <div className="spread-copy">
       {detail && <a href="/servicos" className="spread-back">← Serviços</a>}
       <small className="service-ordinal">0{n+1} / {s[2]}</small><Title>{s[0]}</Title><p>{detail?s[4]:s[3]}</p>

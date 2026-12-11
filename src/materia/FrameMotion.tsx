@@ -1,23 +1,31 @@
-import {useEffect,useRef} from "react";
+import {useEffect,useRef,useState} from "react";
 import "./frame-motion.css";
 
 const frames = [
   ".opening-cut", ".kubo-screening", ".capability-console", ".new-portfolio-item",
   ".case-campaign-plate", ".service-chapter", ".edition-cover", ".commercial-spread",
-  ".care-timeline", ".quiz", ".closing-cut",
+  ".care-timeline", ".quiz", ".closing-cut", ".spread", ".capability-head", ".portfolio-catalogue", ".director-contact",
 ].join(",");
 
 export function FrameMotion({route}:{route:string}) {
   const marker=useRef<HTMLDivElement>(null);
+  const [paused,setPaused]=useState(()=>{try{return typeof window!=="undefined" && window.localStorage.getItem("kubo-motion")==="paused";}catch{return false;}});
+  function toggle(){const next=!paused;setPaused(next);try{window.localStorage.setItem("kubo-motion",next?"paused":"playing");}catch{/* Preference remains local for this page. */}}
   useEffect(()=>{
     const rail=marker.current;
     const root=rail?.closest<HTMLElement>(".kw");
-    if(!rail || !root || !("IntersectionObserver" in window))return;
+    if(!rail || !root)return;
     const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
     let detach=()=>{};
     function mount(){
       detach();
-      if(preference.matches||!root||!rail)return;
+      if(!root||!rail)return;
+      delete root.dataset.cinePlaying;
+      delete root.dataset.cinePaused;
+      if(preference.matches)return;
+      if(paused){root.dataset.cinePaused="true";return;}
+      root.dataset.cinePlaying="true";
+      if(!("IntersectionObserver" in window))return;
       const scenes=[...root.querySelectorAll<HTMLElement>(frames)];
       const active=new Set<HTMLElement>();
       const within=(value:number,min:number,max:number)=>Math.min(max,Math.max(min,value));
@@ -45,6 +53,7 @@ export function FrameMotion({route}:{route:string}) {
       const visible=new IntersectionObserver(entries=>{
         for(const entry of entries){
           const scene=entry.target as HTMLElement;
+          scene.dataset.frameVisible=String(entry.isIntersecting);
           if(entry.isIntersecting){active.add(scene);scene.dataset.frameExposed="true";}
           else active.delete(scene);
         }
@@ -65,13 +74,14 @@ export function FrameMotion({route}:{route:string}) {
         for(const scene of scenes){
           delete scene.dataset.frame;
           delete scene.dataset.frameExposed;
+          delete scene.dataset.frameVisible;
           for(const prop of ["--kw-depth","--kw-exposure","--kw-beam"])scene.style.removeProperty(prop);
         }
       };
     }
     mount();
     preference.addEventListener("change",mount);
-    return ()=>{preference.removeEventListener("change",mount);detach();};
-  },[route]);
-  return <div className="kw-film-rail" ref={marker} aria-hidden="true"><span/></div>;
+    return ()=>{preference.removeEventListener("change",mount);detach();delete root.dataset.cinePlaying;delete root.dataset.cinePaused;};
+  },[route,paused]);
+  return <><div className="kw-film-rail" ref={marker} aria-hidden="true"><span/></div><button className="cine-pause" type="button" onClick={toggle} aria-label={paused?"Retomar movimento":"Pausar movimento"} title={paused?"Retomar movimento":"Pausar movimento"}><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{paused?<path d="M6 3l12 7-12 7z"/>:<path d="M5 3h3v14H5zm7 0h3v14h-3z"/>}</svg><span>{paused?"Retomar":"Pausar"} motion</span></button></>;
 }

@@ -1,3 +1,4 @@
+import {SceneAtmosphere} from "./SceneAtmosphere";
 import { useId } from "react";
 import "./case-campaign-art.css";
 
@@ -15,7 +16,7 @@ function NexoPlate() {
     const shift = index * 5.5;
     return `M -85 ${524+shift} C 132 ${514+shift}, 226 ${333+shift}, 359 ${357+shift} S 561 ${509-shift*.2}, 674 ${353-shift*.58} S 713 ${82+shift*.4}, 1037 ${20+shift*2.2}`;
   };
-  return <svg viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="case-plate-media">
+  return <svg viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="case-plate-media cine-overlay">
     <defs>
       <linearGradient id={id+"-nexo-bg"} x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#07140e"/><stop offset="1" stopColor="#163224"/></linearGradient>
       <linearGradient id={id+"-thread"} gradientUnits="userSpaceOnUse" x1="10" x2="960" y1="550" y2="50"><stop stopColor="#304b3a"/><stop offset=".47" stopColor="#8db895"/><stop offset=".81" stopColor="#d9f9bb"/><stop offset="1" stopColor="#729ea7"/></linearGradient>
@@ -41,7 +42,7 @@ const stations = [[150,395], [256,344], [369,388], [462,262], [576,190], [693,24
 
 function AtlasPlate() {
   const id=useId().replace(/:/g, "");
-  return <svg viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="case-plate-media">
+  return <svg viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="case-plate-media cine-overlay">
     <defs>
       <linearGradient id={id+"-atlas-bg"} x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#173332"/><stop offset="1" stopColor="#08191d"/></linearGradient>
       <radialGradient id={id+"-atlas-fog"} cx=".55" cy=".39"><stop stopColor="#82a584" stopOpacity=".41"/><stop offset="1" stopColor="#416258" stopOpacity="0"/></radialGradient>
@@ -63,9 +64,10 @@ export function CaseCampaignArt({ project, priority = false }: CaseArtProps) {
   if (!plate) return null;
 
   return <figure className={`case-campaign-plate case-campaign-plate-${project}`}>
-    <div className="case-plate-view">
-      {project===0 ? <NexoPlate/> : project===2 ? <AtlasPlate/> :
-        <img className="case-plate-media" src="/materia/cases/forma-f01.webp" width="1440" height="960" alt="Poltrona conceitual de nogueira e alumínio escovado, iluminada por um feixe de luz cálida." loading={priority?"eager":"lazy"} fetchPriority={priority?"high":"auto"} decoding="async"/>}
+    <div className="case-plate-view cine-photograph">
+      <img className="case-plate-media" src={`/materia/cinema/${["nexo","forma","atlas"][project]}.webp`} width="760" height="510" alt={["Filamento de vidro verde e titânio em composição escultural.","Estudo da coleção Forma: poltrona de madeira e metal sob luz de fim de tarde.","Relevo de metal com uma rede de conexões luminosas."][project]} loading={priority?"eager":"lazy"} fetchPriority={priority?"high":"auto"} decoding="async"/>
+      {project===0 ? <NexoPlate/> : project===2 ? <AtlasPlate/> : null}
+      <SceneAtmosphere tone={project===1?"warm":project===2?"cool":"green"}/>
     </div>
     <figcaption><span>Prancha {plate.index}<strong>{plate.label}</strong></span><span>{plate.material}</span></figcaption>
   </figure>;

@@ -1,3 +1,4 @@
+import { SceneAtmosphere } from "./SceneAtmosphere";
 import { FrameMotion } from "./FrameMotion";
 import { Worktable } from "./Worktable";
 import { ServiceChapters } from "./ServiceChapters";
@@ -30,6 +31,7 @@ import "./signature-system.css";
 import "./director-cut.css";
 import "./portfolio-edition.css";
 import "./cinematic-overhaul.css";
+import "./cinema.css";
 const wa = "https://wa.me/5511932197334";
 const contactTopics = [...S.map(s => s[0]), "Loja virtual", "Manutenção"];
 const email = "contato.kuboweb@gmail.com";
@@ -197,7 +199,7 @@ function Services({page=false}:{page?:boolean}) {
  const service=S[active], Title=page?"h1":"h2";
  const tags=[["Direção de arte","Sites responsivos","SEO técnico"],["Oferta e copy","Conversão","Integrações"],["Pesquisa e mídia","Mensuração","Otimização"],["Produto digital","Sistemas sob medida","Interfaces"]];
  return <section id="servicos" className={"capability-theatre "+(page?"capability-page":"")} aria-labelledby="capability-heading">
-  <div className="capability-head"><div><small>02 / CAPACIDADES DO ESTÚDIO</small><Title id="capability-heading">Estratégia.<br/> Design. <em>Tecnologia.</em></Title></div><p>Da primeira impressão ao produto que as pessoas usam. Explore as possibilidades e veja como cada solução funciona.</p></div>
+  <div className="capability-head"><SceneAtmosphere tone="metal"/><div><small>02 / CAPACIDADES DO ESTÚDIO</small><Title id="capability-heading">Estratégia.<br/> Design. <em>Tecnologia.</em></Title></div><p>Da primeira impressão ao produto que as pessoas usam. Explore as possibilidades e veja como cada solução funciona.</p></div>
   <div className="capability-console">
    <div className="capability-index" role="group" aria-label="Escolher especialidade">{S.map((s,n)=><button type="button" key={s[1]} aria-pressed={active===n} onClick={()=>select(n)}><span className="cap-number">0{n+1}</span><span className="cap-label">{s[0]}<small>{s[2]}</small></span><A/></button>)}</div>
    <div className={"capability-stage cap-scene-"+active} key={service[1]}>
@@ -297,6 +299,7 @@ function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) 
         <BriefForm topic={topic}/>
       </div>}
       <div className="closing-cut">
+        <SceneAtmosphere tone="green"/>
         <img className="closing-cut__matte" src="/signature/materia-720.webp" width={720} height={406} loading="lazy" decoding="async" alt="" />
         <div className="closing-cut__line"><span>ENCERRAMENTO</span><span>ESTÚDIO DIGITAL / PRAIA GRANDE</span></div>
         <div className="closing-cut__mark" aria-hidden="true"><Mark /><img src="/signature/word.svg" alt="" /></div>
@@ -313,6 +316,7 @@ function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) 
 }
 function ContactIntro() {
  return <section id="contato" className="director-contact pad" aria-labelledby="contact-heading">
+  <SceneAtmosphere tone="metal" still="estudio"/>
   <div className="contact-main"><div className="contact-intro"><small>05 / INICIE UM PROJETO</small><h1 id="contact-heading">O próximo <em>grande passo.</em></h1><p>Conte o que você quer construir. Vamos organizar o objetivo, o escopo e a proposta.</p><div className="contact-direct"><a href={wa}>Conversar no WhatsApp <A/></a><a href={"mailto:"+email}>{email} <A/></a></div></div><div className="contact-form-panel"><div className="form-panel-head"><span>BRIEFING / 01</span><span>VAMOS CONVERSAR</span></div><BriefForm/></div></div>
   <div className="contact-index"><div><small>01 / BRIEFING</small><h2>Uma ideia.</h2><p>Um objetivo, uma referência, uma dúvida. Não precisa ter tudo definido.</p></div><div><small>02 / DIREÇÃO</small><h2>Uma proposta.</h2><p>Conversamos sobre entregas, prazos e investimento antes de começar.</p></div><div><small>03 / DIAGNÓSTICO</small><h2>Qual solução?</h2><a className="under" href="/diagnostico">Encontrar o serviço ideal <A/></a></div></div>
  </section>;
@@ -401,6 +405,7 @@ function Quiz() {
     r = getRecommendation(answers);
   return (
     <section className="pad quiz">
+      <SceneAtmosphere tone="cool" still="instrumento"/>
       <small>
         Diagnóstico /{" "}
         {q ? i + 1 + " de " + questions.length : "Recomendação inicial"}
@@ -689,6 +694,7 @@ export default function Studio({ path }: { path: string }) {
           <Case n={j} />
         ) : u === "/portfolio" ? (
           <><section className="portfolio-title pad portfolio-catalogue" aria-labelledby="catalogue-title">
+            <SceneAtmosphere tone="green" still="nexo"/>
             <div><small>PORTFÓLIO / LABORATÓRIO CRIATIVO</small><h1 id="catalogue-title">Projetos <em>com propósito.</em></h1><p>Estudos independentes de design, produto e engenharia. Não representam clientes reais.</p></div>
             <nav aria-label="Índice dos projetos" className="portfolio-catalogue__index">
               <p>ÍNDICE DA EDIÇÃO <span>03 ESTUDOS</span></p>

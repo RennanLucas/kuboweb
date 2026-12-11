@@ -35,6 +35,19 @@ try {
     try{await page.goto(base+path,{waitUntil:"domcontentloaded"});if(!await fn())throw new Error("Assertion failed");results.push({flow:name,width:viewport.width,pass:true});}
     catch(e){results.push({flow:name,width:viewport.width,pass:false,errors:[String(e)]});await page.screenshot({path:"audit-results/failed-"+name+"-"+viewport.width+".png",fullPage:true,timeout:15000}).catch(()=>{});}
    };
+   await check("illustrated-regions-and-commerce","/criacao-de-sites-santos",async()=>{
+    const variants = [["santos","SERRA / RETÍCULA"],["curitiba","HORIZONTE / CAMPOS"],["brasilia","PLANALTO / ESTRATOS"],["recife","LITORAL / VENTOS"],["manaus","RIOS / CONFLUÊNCIAS"]];
+    const shapes=new Set();
+    for(const [city,terrain] of variants){
+     await page.goto(base+"/criacao-de-sites-"+city,{waitUntil:"domcontentloaded"});
+     const plate=page.locator(".edition-cover svg[data-terrain]");
+     if(await plate.getAttribute("data-terrain")!==terrain || !await plate.isVisible())return false;
+     shapes.add(await plate.locator("path[stroke-dasharray='5 7']").getAttribute("d"));
+    }
+    await page.goto(base+"/servicos/loja-virtual",{waitUntil:"domcontentloaded"});
+    const plate=page.locator(".edition-cover .cinema-plate");
+    return shapes.size===variants.length && await plate.isVisible() && await plate.locator("text > g").count()===0 && (await plate.textContent()).includes("CATÁLOGO / COMPRA");
+   });
    await check("opening-artwork-and-links","/",async()=>{
     const artwork=page.locator("img.opening-cut__matte");
     await artwork.evaluate(img=>img.decode());

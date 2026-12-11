@@ -36,3 +36,7 @@ Referências de método: [Lusion](https://lusion.co/) (separação entre posiç�
 - As páginas municipais agora conectam a edição local às três soluções correspondentes. Os preços, o modelo de atendimento online e o conteúdo do briefing foram preservados.
 - O encerramento reúne o crédito do estúdio, a marca, os caminhos de navegação e a volta ao topo. A imagem de rodapé é carregada sob demanda, e a navegação funciona sem interação externa.
 - A auditoria inclui mudança de estágio nos quatro capítulos, expansão do escopo, navegação no município de nome longo e links do rodapé.
+
+### Revisão visual das capas
+
+Cinco famílias de pranchas regionais usam traçados próprios e variação por cidade; são ilustrações abstratas, não mapas nem dados locais. A capa de comércio usa volumes de embalagem em perspectiva para ligar vitrine, pedido e entrega. O SVG mantém o rodapé tipográfico separado da geometria.

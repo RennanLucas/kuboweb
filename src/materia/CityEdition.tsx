@@ -115,7 +115,7 @@ function SantosScene({ brief }: {brief:CityBrief}) {
         {docks.map(({name},i)=><button key={name} type="button" aria-pressed={dock===i} onClick={()=>selectDock(i)}><span aria-hidden="true">0{i+1}</span>{name}</button>)}
       </div>
       <div className="city-santos-deck__sheet" aria-live="polite">
-        <i aria-hidden="true">0{dock+1}</i><h3>{docks[dock].heading}</h3><p>{docks[dock].copy}</p>
+        <span className="city-santos-deck__count" aria-hidden="true">0{dock+1}</span><h3>{docks[dock].heading}</h3><p>{docks[dock].copy}</p>
       </div>
     </div>
     <ServiceLinks brief={brief}/>

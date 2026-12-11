@@ -117,7 +117,7 @@
 .kw .city-santos-deck .city-film__controls{flex-direction:column;justify-content:flex-start}
 .kw .city-santos-deck .city-film__controls button{border-radius:0;border:0;border-bottom:1px solid #9ab7c1;text-align:left}
 .kw .city-santos-deck .city-film__controls button span{display:inline-block;margin-inline-end:.85rem}
-.kw .city-santos-deck__sheet i{color:#c2eaf1;font:600 clamp(1.9rem,5vw,4.9rem)/.9 ui-monospace,monospace}
+.kw .city-santos-deck__count{color:#c2eaf1;font:600 clamp(1.9rem,5vw,4.9rem)/.9 ui-monospace,monospace}
 .kw .city-manaus-fork{grid-column:2;min-width:0}
 .kw .city-manaus-fork details{border-top:1px solid var(--ce-line);padding:.9rem .3rem}
 .kw .city-manaus-fork details:last-child{border-bottom:1px solid var(--ce-line)}
@@ -178,4 +178,4 @@
  .kw .city-film .city-recife-route__bridge{gap:.35rem;margin-top:1.4rem}
 }
 
-.kw .city-santos-deck__sheet i{display:block;width:max-content;white-space:nowrap}
+.kw .city-santos-deck__count{display:block;width:max-content;line-height:1;white-space:nowrap;margin-bottom:.25rem}

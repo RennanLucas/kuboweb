@@ -1,4 +1,6 @@
 import { Worktable } from "./Worktable";
+import { ServiceChapters } from "./ServiceChapters";
+import "./chapters.css";
 import { CaseGallery } from "./CaseGallery";
 import { CaseCampaignArt } from "./CaseCampaignArt";
 import { EditorialPlate } from "./EditorialPlate";
@@ -291,22 +293,17 @@ function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) 
         <div><small><i/>Contato</small><h2>Vamos criar<br/><em>algo incrível.</em></h2><a className="under" href={wa}>+55 11 93219-7334 <A/></a><a className="contact-email" href={"mailto:"+email}>{email} <A/></a></div>
         <BriefForm topic={topic}/>
       </div>}
-      <div className="signature-end" aria-hidden="true">
-        <div className="signature-strata"/>
-        <Mark />
-        <img src="/signature/word.svg" alt="" />
+      <div className="closing-cut">
+        <img className="closing-cut__matte" src="/signature/materia-720.webp" width={720} height={406} loading="lazy" decoding="async" alt="" />
+        <div className="closing-cut__line"><span>ENCERRAMENTO</span><span>ESTÚDIO DIGITAL / PRAIA GRANDE</span></div>
+        <div className="closing-cut__mark" aria-hidden="true"><Mark /><img src="/signature/word.svg" alt="" /></div>
+        <div className="closing-cut__tail"><span>Direção de arte · Engenharia digital</span><a href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a></div>
       </div>
-      <div className="foot">
+      <nav aria-label="Navegação do rodapé" className="credits-index">
         <Logo />
-        <a href="/portfolio">Projetos</a>
-        <a href="/servicos">Serviços</a>
-        <a href="/sobre">Estúdio</a>
-        <a href="/diagnostico">Diagnóstico</a>
-        <a href="/faq">Dúvidas</a>
-        <a href="/contato">Contato</a>
-        <a href="/atendimento">Atendimento</a>
-        <a href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a>
-      </div>
+        <div><h2>Explore o estúdio</h2><ul><li><a href="/portfolio">Projetos</a></li><li><a href="/servicos">Serviços</a></li><li><a href="/sobre">Estúdio</a></li></ul></div>
+        <div><h2>Planeje seu projeto</h2><ul><li><a href="/diagnostico">Diagnóstico</a></li><li><a href="/faq">Dúvidas</a></li><li><a href="/atendimento">Atendimento</a></li><li><a href="/contato">Contato</a></li></ul></div>
+      </nav>
       <div className="footer-colophon"><span>© {new Date().getFullYear()} Kubo Web</span><span>Praia Grande / SP · Brasil</span><a href="https://www.instagram.com/kuboweb_oficial" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
     </footer>
   );
@@ -331,19 +328,7 @@ function Service({ n }: { n: number }) {
           </a>}
         </div>
       </section>
-      <section className="pad delivery">
-        <h2>O que está incluído</h2>
-        {s.slice(6, 9).map((x, i) => (
-          <div key={x}>
-            <small>0{i + 1}</small>
-            <h3>{x.split("|")[0]}</h3>
-            <p>{x.split("|")[1]}</p>
-          </div>
-        ))}
-        <a href="/portfolio" className="under">
-          Ver portfólio <A />
-        </a>
-      </section>
+      <ServiceChapters n={n} scope={s.slice(6,9)} />
       <section className="service-next pad">
         <div><small>PRÓXIMO PASSO / PROJETO</small><h2>Da ideia <em>à entrega.</em></h2><p>Organizamos objetivos, entregas e prioridades antes de definir a proposta.</p><a className="under" href="#contato">{s[9]} <A/></a></div>
         <nav aria-label="Outros serviços"><small>Explore também</small>{S.filter((_,index)=>index!==n).map(item=><a key={item[1]} href={"/servicos/"+item[1]}>{item[0]} <A/></a>)}</nav>
@@ -569,16 +554,19 @@ function Extra({ u }: { u: string }) {
         </>
       ) : (
         <>
-          {city && (
-            <div className="cols">
-              <h2>Do briefing à entrega, online.</h2>
-              <p>
-                Atendemos empresas e profissionais de {city.nome}, {city.estado}
-                , por reunião online e WhatsApp. Acompanhamos as aprovações, a
-                revisão das telas e a publicação a distância.
-              </p>
+          {city && <section className="local-chapter" aria-labelledby="local-approach">
+            <div><p className="local-chapter__eyebrow">{city.regiao.toUpperCase()} / {city.uf} · ATENDIMENTO ONLINE</p>
+              <h2 id="local-approach">Da conversa <em>ao lançamento.</em></h2>
+              <p className="local-chapter__lead">Atendemos empresas e profissionais de {city.nome} por reunião online e WhatsApp. Você acompanha a proposta, revisa as telas e aprova a publicação a distância.</p>
             </div>
-          )}
+            <nav aria-label="Soluções para sua região"><ol className="local-chapter__items">
+              {[
+               ["Site institucional","Apresente serviços e facilite o primeiro contato.","sites-institucionais"],
+               ["Landing page","Dê uma página própria a uma oferta ou campanha.","landing-pages"],
+               ["Google Ads","Leve a campanha a um destino organizado para medir as oportunidades.","anuncios"],
+              ].map(([label,detail,slug],idx)=><li key={slug}><a href={"/servicos/"+slug}><span aria-hidden="true">0{idx+1}</span><span><strong>{label}</strong><small>{detail}</small></span><A /></a></li>)}
+            </ol></nav>
+          </section>}
           <div className="delivery">
             <h2 className="sr-only">Detalhes do serviço</h2>
             {rows.map(([t, d], i) => (

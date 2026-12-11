@@ -29,3 +29,10 @@ Referências de método: [Lusion](https://lusion.co/) (separação entre posiç�
 - O estudo em cartaz é uma seção independente, não o mockup flutuante antigo; os controles devem continuar clicáveis sobre toda a faixa.
 - Nas capas municipais, comparar cidades curtas e longas em 390, 768 e 1440 px. O mesmo sistema visual é intencional; o selo regional não deve sumir na versão pequena.
 - Na revisão do processo, verificar contraste de legenda e título no papel claro antes de olhar a cena interna. O teclado deve fechar o menu e devolver o foco ao botão inicial.
+
+## Segundo corte: além da abertura
+
+- Os quatro serviços têm capítulos próprios. Websites usam camadas de arquitetura; landing pages, sequência de leitura; anúncios, um sinal ao longo do percurso; aplicativos, camadas de produto. Cada desenho é vetorial e responde à etapa selecionada. A alternativa “Ver todas as etapas” deixa o escopo completo disponível em texto.
+- As páginas municipais agora conectam a edição local às três soluções correspondentes. Os preços, o modelo de atendimento online e o conteúdo do briefing foram preservados.
+- O encerramento reúne o crédito do estúdio, a marca, os caminhos de navegação e a volta ao topo. A imagem de rodapé é carregada sob demanda, e a navegação funciona sem interação externa.
+- A auditoria inclui mudança de estágio nos quatro capítulos, expansão do escopo, navegação no município de nome longo e links do rodapé.

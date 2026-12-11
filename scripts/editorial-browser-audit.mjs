@@ -52,6 +52,28 @@ try {
    await check("studio-principles","/",async()=>{for(const i of [1,2,0]){const button=page.locator(".craft-nav button").nth(i);await button.click();const caption=page.locator(".craft-caption .craft-label");await caption.waitFor({state:"visible"});if(await caption.textContent()!==["01 / Direção visual","02 / Experiência","03 / Estratégia"][i]||await button.getAttribute("aria-pressed")!=="true")return false;}return true;});
    await check("process-development","/",async()=>{await page.getByRole("button",{name:"Desenvolvimento",exact:true}).click();return await page.locator(".process-proof").getByText("Da informação à decisão.",{exact:true}).isVisible();});
    await check("capability-switch","/servicos",async()=>{await page.getByRole("button",{name:/Gestão de Ads/}).click();const link=page.getByRole("link",{name:"Explorar serviço",exact:true});await link.waitFor({state:"visible"});return await link.getAttribute("href")==="/servicos/anuncios";});
+   for (const [slug,key] of [["sites-institucionais","architecture"],["landing-pages","sequence"],["anuncios","signal"],["aplicativos","system"]]) {
+    await check("service-editorial-"+key,"/servicos/"+slug,async()=>{
+      const chapter=page.locator('[data-service-chapter="'+key+'"]');
+      const items=chapter.getByRole("button");
+      if(await items.count()!==3) return false;
+      const details=chapter.getByRole("status");
+      const initial=await details.textContent();
+      await items.nth(1).click();
+      if(await details.textContent()===initial || await items.nth(1).getAttribute("aria-pressed")!=="true") return false;
+      await chapter.getByText("Ver todas as etapas",{exact:true}).click();
+      return await chapter.locator("details").getAttribute("open")!==null;
+    });
+   }
+   await check("city-service-path","/criacao-de-sites-sao-jose-dos-campos",async()=>{
+    const local=page.getByRole("navigation",{name:"Soluções para sua região"});
+    return await local.getByRole("link",{name:/Landing page/}).getAttribute("href")==="/servicos/landing-pages";
+   });
+   await check("credits-navigation","/",async()=>{
+    const footer=page.getByRole("navigation",{name:"Navegação do rodapé"});
+    const link=footer.getByRole("link",{name:"Dúvidas",exact:true});
+    return await link.getAttribute("href")==="/faq"&&await page.getByRole("link",{name:/Voltar ao topo/}).getAttribute("href")==="#topo";
+   });
    await check("service-demo-mobile","/servicos/sites-institucionais",async()=>{await page.getByRole("button",{name:"Mobile",exact:true}).click();return await page.locator(".demo-room").getAttribute("data-mode")==="2";});
    await check("landing-demo-action","/servicos/landing-pages",async()=>{await page.getByRole("button",{name:"Ação",exact:true}).click();return await page.locator(".landing-act-2").isVisible();});
    await check("portfolio-index-link","/portfolio",async()=>{

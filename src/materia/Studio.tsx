@@ -1,4 +1,4 @@
-import { RegionalCut } from "./RegionalCut";
+import { CityEdition } from "./CityEdition";
 import { SceneAtmosphere } from "./SceneAtmosphere";
 import { FrameMotion } from "./FrameMotion";
 import { Worktable } from "./Worktable";
@@ -482,6 +482,7 @@ function Extra({ u }: { u: string }) {
       norm(c.nome + " " + c.uf).includes(norm(f)),
     ),
     city = cidades.find((c) => "/criacao-de-sites-" + c.slug === u);
+  if (city) return <CityEdition city={city}/>;
   const rows =
     u === "/manutencao"
       ? [
@@ -532,9 +533,8 @@ function Extra({ u }: { u: string }) {
             ],
           ];
   return (
-    <section className={"pad extra intro "+(city?"city-edition":u==="/atendimento"?"directory-edition":u==="/manutencao"?"care-edition":u==="/servicos/loja-virtual"?"shop-edition":"guide-edition")}>
-      {city ? <Edition kind="local" leading="Criação de sites em" focus={city.nome} locality={city}><p>{city.estado} · Atendimento online</p></Edition>
-        : u === "/atendimento" ? <Edition kind="directory" leading="Onde" focus="atendemos"><p>Encontre o atendimento da Kubo Web na sua cidade.</p></Edition>
+    <section className={"pad extra intro "+(u==="/atendimento"?"directory-edition":u==="/manutencao"?"care-edition":u==="/servicos/loja-virtual"?"shop-edition":"guide-edition")}>
+      {u === "/atendimento" ? <Edition kind="directory" leading="Onde" focus="atendemos"><p>Encontre o atendimento da Kubo Web na sua cidade.</p></Edition>
         : u === "/manutencao" ? <Edition kind="care" leading="Manutenção" focus="de sites"><p>Conteúdo, atualizações e operação depois da publicação.</p></Edition>
         : u === "/servicos/loja-virtual" ? <Edition kind="shop" leading="Sua loja," focus="online."><p>Do catálogo ao primeiro pedido.</p></Edition>
         : <Edition kind="guide" leading="Guia de" focus="investimento"><p>Valores iniciais e escopo para planejar seu próximo site.</p></Edition>}
@@ -563,7 +563,6 @@ function Extra({ u }: { u: string }) {
         </>
       ) : (
         <>
-          {city && <RegionalCut city={city} />}
           {u==="/servicos/loja-virtual" && <CommerceStage />}
           {u==="/manutencao" ? <CareTimeline items={rows}/> : <div className="delivery">
             <h2 className="sr-only">Detalhes do serviço</h2>

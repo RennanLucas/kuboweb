@@ -4,7 +4,7 @@ import "./frame-motion.css";
 const frames = [
   ".opening-cut", ".kubo-screening", ".capability-console", ".new-portfolio-item",
   ".case-campaign-plate", ".service-chapter", ".edition-cover", ".commercial-spread",
-  ".care-timeline", ".quiz", ".closing-cut", ".spread", ".capability-head", ".portfolio-catalogue", ".director-contact", ".regional-cut",
+  ".care-timeline", ".quiz", ".closing-cut", ".spread", ".capability-head", ".portfolio-catalogue", ".director-contact", ".city-film__opening",
 ].join(",");
 
 export function FrameMotion({route}:{route:string}) {

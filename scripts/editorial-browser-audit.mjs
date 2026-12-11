@@ -12,6 +12,7 @@ try {
  for (const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:740},{width:375,height:812},{width:430,height:932},{width:768,height:1024},{width:1024,height:768},{width:1280,height:800},{width:1920,height:1080},{width:2560,height:1440},{width:3840,height:2160}]) {
   const context = await browser.newContext({viewport,reducedMotion:"reduce",deviceScaleFactor:1,hasTouch:viewport.width <= 430});
   const page = await context.newPage();
+  const cityIdentities={shape:new Set(),trace:new Set(),story:new Set(),brief:new Set()};
   // No real leads, tracking requests, or external messages are sent.
   await context.route("**/*",route=>route.request().url().startsWith(base+"/")?route.continue():route.abort());
   for(const path of routes){
@@ -24,6 +25,22 @@ try {
     await page.evaluate(async()=>{await document.fonts.ready;for(const img of document.images) img.loading="eager";});
     await page.waitForFunction(()=>Array.from(document.images).every(img=>img.complete),null,{timeout:12000}).catch(()=>{});
     const layout=await page.evaluate(()=>({headings:[...document.querySelectorAll("main h1")].length,overflow:document.documentElement.scrollWidth-innerWidth,brokenImages:[...document.images].filter(img=>(!img.complete||!img.naturalWidth)&&img.getAttribute("src")).map(img=>img.getAttribute("src"))}));
+    if(cities.includes(path)){
+     const expected=path.replace("/criacao-de-sites-","");
+     const edition=page.locator(".city-film");
+     const art=edition.locator("svg[data-art]");
+     const [slug,rendered,shape,trace,story,brief,reduced]=await Promise.all([
+      edition.getAttribute("data-city"),art.getAttribute("data-art"),
+      art.locator(".city-film__silhouette").getAttribute("d"),art.locator(".city-film__trace").getAttribute("d"),
+      edition.getByRole("heading",{level:2}).textContent(),edition.locator(".city-film__logline").textContent(),
+      art.locator(".city-film__optics").evaluate(node=>getComputedStyle(node).animationName==="none"),
+     ]);
+     if(slug!==expected||rendered!==expected||!shape||!trace||!story||!brief||!reduced)throw Error("City has no independent static/reduced composition: "+expected);
+     for(const [key,value] of Object.entries({shape,trace,story,brief})){
+      if(cityIdentities[key].has(value))throw Error("Reused city "+key+": "+expected);
+      cityIdentities[key].add(value);
+     }
+    }
     const name=(path==="/"?"home":path.slice(1).replaceAll("/","-"))+"-"+viewport.width;
     if([390,768,1440].includes(viewport.width) || (path==="/" && viewport.width!==320)) await page.screenshot({path:"audit-results/"+name+".png",fullPage:true,animations:"disabled",timeout:20000});
     results.push({path,width:viewport.width,status:response?.status(),...layout,errors,pass:response?.ok()&&layout.headings===1&&layout.overflow<=2&&layout.brokenImages.length===0&&errors.length===0});
@@ -35,18 +52,29 @@ try {
     try{await page.goto(base+path,{waitUntil:"domcontentloaded"});if(!await fn())throw new Error("Assertion failed");results.push({flow:name,width:viewport.width,pass:true});}
     catch(e){results.push({flow:name,width:viewport.width,pass:false,errors:[String(e)]});await page.screenshot({path:"audit-results/failed-"+name+"-"+viewport.width+".png",fullPage:true,timeout:15000}).catch(()=>{});}
    };
-   await check("illustrated-regions-and-commerce","/criacao-de-sites-santos",async()=>{
-    const variants = [["santos","SERRA / RETÍCULA"],["curitiba","HORIZONTE / CAMPOS"],["brasilia","PLANALTO / ESTRATOS"],["recife","LITORAL / VENTOS"],["manaus","RIOS / CONFLUÊNCIAS"]];
-    const shapes=new Set();
-    for(const [city,terrain] of variants){
-     await page.goto(base+"/criacao-de-sites-"+city,{waitUntil:"domcontentloaded"});
-     const plate=page.locator(".edition-cover svg[data-terrain]");
-     if(await plate.getAttribute("data-terrain")!==terrain || !await plate.isVisible())return false;
-     shapes.add(await plate.locator("path[stroke-dasharray='5 7']").getAttribute("d"));
-    }
-    await page.goto(base+"/servicos/loja-virtual",{waitUntil:"domcontentloaded"});
+   await check("illustrated-commerce","/servicos/loja-virtual",async()=>{
     const plate=page.locator(".edition-cover .cinema-plate");
-    return shapes.size===variants.length && await plate.isVisible() && await plate.locator("text > g").count()===0 && (await plate.textContent()).includes("CATÁLOGO / COMPRA");
+    return await plate.isVisible() && await plate.locator("text > g").count()===0 && (await plate.textContent()).includes("CATÁLOGO / COMPRA");
+   });
+   await check("recife-director-path","/criacao-de-sites-recife",async()=>{
+    const route=page.locator(".city-recife-route");
+    await route.getByRole("button",{name:"Lançar uma oferta",exact:true}).click();
+    if(!await route.getByText("Vi um anúncio",{exact:true}).isVisible())return false;
+    await route.getByRole("button",{name:"Ajustar uma campanha",exact:true}).click();
+    return await route.getByText("Cliquei numa promessa",{exact:true}).isVisible() &&
+      await route.getByRole("button",{name:"Ajustar uma campanha",exact:true}).getAttribute("aria-pressed")==="true";
+   });
+   await check("santos-work-sequence","/criacao-de-sites-santos",async()=>{
+    const deck=page.locator(".city-santos-deck");
+    await deck.getByRole("button",{name:"Processo",exact:true}).click();
+    if(!await deck.getByText("Mostre o que havia para resolver.",{exact:true}).isVisible())return false;
+    await deck.getByRole("button",{name:"Contato",exact:true}).click();
+    return await deck.getByText("Deixe a próxima ação já no cais.",{exact:true}).isVisible();
+   });
+   await check("manaus-two-doors","/criacao-de-sites-manaus",async()=>{
+    const contrast=page.locator(".city-manaus-fork");
+    await contrast.getByText("Entrei por um anúncio",{exact:true}).click();
+    return await contrast.getByText("Comece na oferta que levou a pessoa até lá.",{exact:false}).isVisible();
    });
    await check("commerce-vitrine-sacola-entrega","/servicos/loja-virtual",async()=>{
     const demo=page.locator(".commercial-spread");

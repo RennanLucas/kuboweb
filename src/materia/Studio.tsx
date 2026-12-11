@@ -1,3 +1,4 @@
+import { RegionalCut } from "./RegionalCut";
 import { SceneAtmosphere } from "./SceneAtmosphere";
 import { FrameMotion } from "./FrameMotion";
 import { Worktable } from "./Worktable";
@@ -562,19 +563,7 @@ function Extra({ u }: { u: string }) {
         </>
       ) : (
         <>
-          {city && <section className="local-chapter" aria-labelledby="local-approach">
-            <div><p className="local-chapter__eyebrow">{city.regiao.toUpperCase()} / {city.uf} · ATENDIMENTO ONLINE</p>
-              <h2 id="local-approach">Da conversa <em>ao lançamento.</em></h2>
-              <p className="local-chapter__lead">Atendemos empresas e profissionais de {city.nome} por reunião online e WhatsApp. Você acompanha a proposta, revisa as telas e aprova a publicação a distância.</p>
-            </div>
-            <nav aria-label="Soluções para sua região"><ol className="local-chapter__items">
-              {[
-               ["Site institucional","Apresente serviços e facilite o primeiro contato.","sites-institucionais"],
-               ["Landing page","Dê uma página própria a uma oferta ou campanha.","landing-pages"],
-               ["Google Ads","Leve a campanha a um destino organizado para medir as oportunidades.","anuncios"],
-              ].map(([label,detail,slug],idx)=><li key={slug}><a href={"/servicos/"+slug}><span aria-hidden="true">0{idx+1}</span><span><strong>{label}</strong><small>{detail}</small></span><A /></a></li>)}
-            </ol></nav>
-          </section>}
+          {city && <RegionalCut city={city} />}
           {u==="/servicos/loja-virtual" && <CommerceStage />}
           {u==="/manutencao" ? <CareTimeline items={rows}/> : <div className="delivery">
             <h2 className="sr-only">Detalhes do serviço</h2>

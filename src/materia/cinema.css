@@ -4,8 +4,8 @@
 .kw .cine-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;color:#c8edd6}
 .kw .cine-atmosphere--metal{color:#bfe3dd}.kw .cine-atmosphere--warm{color:#eac483}.kw .cine-atmosphere--cool{color:#a4cfed}
 .kw .cine-atmosphere i{position:absolute;display:block;pointer-events:none}
-.kw .cine-atmosphere i:first-child{width:92%;height:180%;left:26%;top:-47%;opacity:.24;background:linear-gradient(114deg,transparent 33%,color-mix(in srgb,currentColor 72%,transparent) 48%,transparent 54%);transform:translate3d(-16%,0,0) rotate(-8deg)}
-.kw .cine-atmosphere i:last-child{width:74%;height:100%;left:44%;top:-15%;opacity:.22;background:radial-gradient(ellipse at 49% 41%,currentColor 0,transparent 56%);transform:translate3d(2%,0,0)}
+.kw .cine-atmosphere .cine-atmosphere__beam{width:92%;height:180%;left:26%;top:-47%;opacity:.24;background:linear-gradient(114deg,transparent 33%,color-mix(in srgb,currentColor 72%,transparent) 48%,transparent 54%);transform:translate3d(-16%,0,0) rotate(-8deg)}
+.kw .cine-atmosphere .cine-atmosphere__bloom{width:74%;height:100%;left:44%;top:-15%;opacity:.22;background:radial-gradient(ellipse at 49% 41%,currentColor 0,transparent 56%);transform:translate3d(2%,0,0)}
 .kw .edition-cover .cine-atmosphere{z-index:1;left:34%}
 .kw .edition-cover .edition-copy,.kw .director-contact>.contact-main,.kw .director-contact>.contact-index,.kw .quiz>.quiz-stage,.kw .quiz>small,.kw .quiz>.quiz-chapters,.kw .quiz>progress,.kw .portfolio-catalogue>div:not(.cine-atmosphere),.kw .portfolio-catalogue>nav{position:relative;z-index:2}
 .kw .spread>.spread-copy,.kw .spread>.spread-demo,.kw .capability-head>div:not(.cine-atmosphere),.kw .capability-head>p{position:relative;z-index:2}
@@ -30,8 +30,8 @@
 .kw .cine-pause svg{width:15px;height:15px}
 @media (prefers-reduced-motion:no-preference){
  .kw .cine-pause{display:inline-flex}
- .kw[data-cine-playing] .cine-atmosphere i:first-child{animation:cine-lit 9s cubic-bezier(.44,0,.32,1) infinite alternate}
- .kw[data-cine-playing] .cine-atmosphere i:last-child{animation:cine-volume 8s ease-in-out infinite alternate}
+ .kw[data-cine-playing] .cine-atmosphere .cine-atmosphere__beam{animation:cine-lit 9s cubic-bezier(.44,0,.32,1) infinite alternate}
+ .kw[data-cine-playing] .cine-atmosphere .cine-atmosphere__bloom{animation:cine-volume 8s ease-in-out infinite alternate}
  .kw[data-cine-playing] .cine-cover-photo img,.kw[data-cine-playing] .cine-photograph>img{animation:cine-dolly 13s ease-in-out infinite alternate}
  .kw[data-cine-playing] .opening-cut__matte{animation:cine-dolly 13s ease-in-out infinite alternate}
  .kw[data-cine-playing] .cine-photograph .kw-motion-trace{animation:cine-trace 7s ease-in-out infinite alternate}

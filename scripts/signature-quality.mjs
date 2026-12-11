@@ -78,6 +78,33 @@ try{
      await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-playing"));
     } finally {await p.evaluate(()=>localStorage.removeItem("kubo-motion"));}
   });
+  await stateCheck("/contato","contact-idle-light",async()=>{
+    const beam=p.locator(".director-contact .cine-atmosphere__beam").first();
+    await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-playing"));
+    if(await beam.evaluate(el=>getComputedStyle(el).animationName)!=="cine-lit")throw Error("Contact is missing the ambient beam");
+    const initial=await beam.evaluate(el=>getComputedStyle(el).transform);
+    await p.waitForFunction(value=>{const e=document.querySelector(".director-contact .cine-atmosphere__beam");return e&&getComputedStyle(e).transform!==value},initial);
+    try {
+      await p.getByRole("button",{name:"Pausar movimento",exact:true}).click();
+      await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-paused"));
+      if(await beam.evaluate(el=>getComputedStyle(el).animationName)!=="none")throw Error("Contact beam kept playing");
+    } finally {
+      if(await p.getByRole("button",{name:"Retomar movimento",exact:true}).count())await p.getByRole("button",{name:"Retomar movimento",exact:true}).click();
+      await p.evaluate(()=>localStorage.removeItem("kubo-motion"));
+    }
+  });
+  for (const [city,cut] of [["sao-jose-dos-campos","vertical"],["curitiba","wide"],["brasilia","diptych"],["recife","aperture"],["manaus","branch"]]) {
+    await stateCheck("/criacao-de-sites-"+city,"regional-"+cut,async()=>{
+      const chapter=p.locator(".regional-cut[data-cut='"+cut+"']");
+      await chapter.scrollIntoViewIfNeeded();
+      const shot=chapter.locator(".regional-cut__material img");
+      await shot.waitFor({state:"visible"});
+      await p.waitForFunction(()=>document.querySelector(".regional-cut__material img")?.naturalWidth > 0);
+      if(await chapter.getByRole("link").count()!==3)throw Error("Regional chapter needs three service links");
+      const initial=await shot.evaluate(el=>getComputedStyle(el).transform);
+      await p.waitForFunction(value=>getComputedStyle(document.querySelector(".regional-cut__material img")).transform!==value,initial);
+    });
+  }
   await stateCheck("/","process-art",async()=>{await p.getByRole("button",{name:"Direção criativa",exact:true}).click()});
   await stateCheck("/","process-quality",async()=>{await p.getByRole("button",{name:"Lançamento",exact:true}).click()});
   await stateCheck("/","principles",async()=>{await p.locator(".craft-nav button").nth(1).click()});

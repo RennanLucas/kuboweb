@@ -4,7 +4,7 @@ import {mkdir,writeFile,rename} from "node:fs/promises";
 import {spawnSync} from "node:child_process";
 const require=createRequire(import.meta.url);
 const base="http://127.0.0.1:4173";
-const routes=["/","/servicos","/portfolio","/sobre","/contato","/diagnostico","/faq","/atendimento","/manutencao","/servicos/sites-institucionais","/servicos/landing-pages","/servicos/aplicativos","/servicos/anuncios","/servicos/loja-virtual","/portfolio/mare","/portfolio/vereda","/portfolio/salvia","/guia/investimento-site-profissional","/criacao-de-sites-santos"];
+const routes=["/","/servicos","/portfolio","/sobre","/contato","/diagnostico","/faq","/atendimento","/manutencao","/servicos/sites-institucionais","/servicos/landing-pages","/servicos/aplicativos","/servicos/anuncios","/servicos/loja-virtual","/portfolio/nexo","/portfolio/forma","/portfolio/atlas","/guia/investimento-site-profissional","/criacao-de-sites-santos"];
 const out="audit-results/signature";
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true});

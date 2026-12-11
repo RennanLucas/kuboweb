@@ -17,9 +17,9 @@ interface SitemapEntry {
 const staticEntries: SitemapEntry[] = [
   { path: "/guia/investimento-site-profissional", changefreq: "monthly", priority: "0.6" },
   { path: "/servicos/aplicativos", changefreq: "monthly", priority: "0.8" },
-  { path: "/portfolio/mare", changefreq: "monthly", priority: "0.8" },
-  { path: "/portfolio/vereda", changefreq: "monthly", priority: "0.8" },
-  { path: "/portfolio/salvia", changefreq: "monthly", priority: "0.8" },
+  { path: "/portfolio/nexo", changefreq: "monthly", priority: "0.8" },
+  { path: "/portfolio/forma", changefreq: "monthly", priority: "0.8" },
+  { path: "/portfolio/atlas", changefreq: "monthly", priority: "0.8" },
 
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/sobre", changefreq: "monthly", priority: "0.8" },

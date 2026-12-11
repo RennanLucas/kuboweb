@@ -14,9 +14,9 @@ type SeoRoute = {
 
 const staticSeoRoutes: SeoRoute[] = [
   {"path": "/servicos/aplicativos", "title": "Aplicativos | Kubo Web", "description": "Aplicativos. Conheça o processo de design e desenvolvimento da Kubo Web."},
-  {"path": "/portfolio/mare", "title": "Maré — Conceito de turismo | Kubo Web", "description": "Maré — Conceito de turismo. Conheça o processo de design e desenvolvimento da Kubo Web."},
-  {"path": "/portfolio/vereda", "title": "Vereda — Arquitetura | Kubo Web", "description": "Vereda — Arquitetura. Conheça o processo de design e desenvolvimento da Kubo Web."},
-  {"path": "/portfolio/salvia", "title": "Sálvia — Cosméticos | Kubo Web", "description": "Sálvia — Cosméticos. Conheça o processo de design e desenvolvimento da Kubo Web."},
+  {"path": "/portfolio/nexo", "title": "Nexo — Produto financeiro conceitual | Kubo Web", "description": "Nexo — Produto financeiro conceitual. Conheça o processo de design e desenvolvimento da Kubo Web."},
+  {"path": "/portfolio/forma", "title": "Forma — Comércio editorial | Kubo Web", "description": "Forma — Comércio editorial. Conheça o processo de design e desenvolvimento da Kubo Web."},
+  {"path": "/portfolio/atlas", "title": "Atlas — Software operacional | Kubo Web", "description": "Atlas — Software operacional. Conheça o processo de design e desenvolvimento da Kubo Web."},
 
   {
     path: "/sobre",

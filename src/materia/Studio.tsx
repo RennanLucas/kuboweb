@@ -1,7 +1,7 @@
 import { Worktable } from "./Worktable";
 import { CaseGallery } from "./CaseGallery";
 import { Edition } from "./Edition";
-import { Study } from "./Studies";
+import { ConceptInterface } from "./ConceptInterface";
 import { ProjectScene, ServiceSpread, ServiceScene } from "./Campaigns";
 import { Aperture } from "./Aperture";
 import { Mark } from "./Mark";
@@ -22,6 +22,7 @@ import "./editorial.css";
 import "./final-refinement.css";
 import "./signature-system.css";
 import "./director-cut.css";
+import "./portfolio-edition.css";
 const wa = "https://wa.me/5511932197334";
 const contactTopics = [...S.map(s => s[0]), "Loja virtual", "Manutenção"];
 const email = "contato.kuboweb@gmail.com";
@@ -116,7 +117,7 @@ function Header() {
           <button onClick={closeMenu}>Fechar ×</button>
         </div>
         <aside aria-hidden="true" className="menu-aperture">
-          <img src="/apertura/wide.webp" alt="" style={{transform: `translateY(${active * -2}%) scale(${1 + active * .07})`}} />
+          <div className="menu-concept"><ConceptInterface project={active%3}/></div>
         </aside>
         <nav>
           {[
@@ -191,32 +192,22 @@ function Services({page=false}:{page?:boolean}) {
   </div>
  </section>;
 }
-function HomeProjects() {
- const shots=[["/materia/mare.webp","/materia/m1.webp"],["/materia/show0.webp","/materia/v1.webp"],["/materia/show1.webp","/materia/b1.webp"]];
- return <section id="projetos" className="home-work pad">
-  <div className="home-work-head"><div><small>03 / PROJETOS SELECIONADOS · ESTUDOS AUTORAIS</small><h2>Projetos <em>em movimento.</em></h2></div><div><p>Três estudos de direção de arte e experiência. Explore os conceitos, as interfaces e os protótipos.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div>
-  <div className="home-work-grid">{W.map((w,n)=><a key={w[1]} className={"work-editorial work-editorial-"+n} href={"/portfolio/"+w[1]}><div className="work-editorial-visual"><img src={shots[n][0]} alt={"Interface do conceito "+w[0]} loading="lazy" decoding="async"/><img className="work-editorial-mobile" src={shots[n][1]} alt="" loading="lazy" decoding="async"/><span className="work-editorial-open"><A/></span></div><div className="work-editorial-caption"><div><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3></div><p>{w[3]}</p></div></a>)}</div>
- </section>;
-}
-function Projects() {
-  return <section id="projetos" className="campaign-book">
-    <div className="book-heading"><h2>Projetos <em>selecionados</em></h2><p>Três estudos autorais do estúdio.</p></div>
-    {W.map((w,n)=><ProjectScene key={w[1]} n={n}/>)}
-  </section>;
+function HomeProjects(){
+ return <section id="projetos" className="home-work pad new-portfolio"><div className="home-work-head"><div><small>03 / ESTUDOS AUTORAIS</small><h2>Ideias que <em>ganham vida.</em></h2></div><div><p>Três conceitos independentes, com interfaces construídas para demonstrar design e engenharia.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div><div className="new-portfolio-list">{W.map((w,n)=><article key={w[1]} className={"new-portfolio-item new-work-"+n}><div className="new-work-info"><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3><p>{w[3]}</p><a href={"/portfolio/"+w[1]} className="under">Explorar case <A/></a></div><div className="new-work-preview"><ConceptInterface project={n}/></div></article>)}</div></section>
 }
 const criteriaDetails = [
-  { title:"Forma", label:"01 / Direção visual", description:"Partimos das imagens, da voz e das escolhas de cada marca.", image:"/materia/show0.webp", alt:"Estudo de interface para arquitetura" },
-  { title:"Uso", label:"02 / Experiência", description:"Testamos a leitura, o toque e o teclado desde o primeiro protótipo.", image:"/materia/m0.webp", alt:"Protótipo mobile de turismo" },
-  { title:"Percurso", label:"03 / Estratégia", description:"Do anúncio ao contato, testamos cada ação separadamente.", image:"/materia/show1.webp", alt:"Estudo de landing page de produto" },
+  { title:"Forma", label:"01 / Direção visual", description:"Partimos das imagens, da voz e das escolhas de cada marca.", image:"", alt:"" },
+  { title:"Uso", label:"02 / Experiência", description:"Testamos a leitura, o toque e o teclado desde o primeiro protótipo.", image:"", alt:"" },
+  { title:"Percurso", label:"03 / Estratégia", description:"Do anúncio ao contato, testamos cada ação separadamente.", image:"", alt:"" },
 ];
 function Criteria() {
   const [active,setActive]=useState(0);
   const item=criteriaDetails[active];
-  return <section id="criterios" className="pad criteria craft-criteria">
+  return <section id="criterios" className="pad craft-criteria new-craft">
     <div className="craft-intro"><small><i/> Estúdio Kubo Web</small><h2>O detalhe <em>é o todo.</em></h2><p>Três princípios que orientam cada decisão, da primeira impressão ao uso real.</p></div>
     <div className="craft-grid">
       <div className="craft-nav" role="group" aria-label="Princípios do estúdio">{criteriaDetails.map((entry,i)=><button key={entry.title} type="button" aria-pressed={active===i} onClick={()=>setActive(i)}><small>0{i+1}</small><span>{entry.title}</span><A/></button>)}</div>
-      <div className="craft-feature"><div className="craft-image" key={item.image}><img src={item.image} alt={item.alt} decoding="async"/></div><div className="craft-caption" role="status" aria-atomic="true"><span className="craft-label">{item.label}</span><p>{item.description}</p></div></div>
+      <div className="craft-feature"><div className="craft-interface" key={active}><ConceptInterface project={active}/></div><div className="craft-caption" role="status" aria-atomic="true"><span className="craft-label">{item.label}</span><p>{item.description}</p></div></div>
     </div>
   </section>;
 }
@@ -320,16 +311,6 @@ function ContactIntro() {
   <div className="contact-index"><div><small>01 / BRIEFING</small><h2>Uma ideia.</h2><p>Um objetivo, uma referência, uma dúvida. Não precisa ter tudo definido.</p></div><div><small>02 / DIREÇÃO</small><h2>Uma proposta.</h2><p>Conversamos sobre entregas, prazos e investimento antes de começar.</p></div><div><small>03 / DIAGNÓSTICO</small><h2>Qual solução?</h2><a className="under" href="/diagnostico">Encontrar o serviço ideal <A/></a></div></div>
  </section>;
 }
-function EditorialIndex({kind}: {kind: "services" | "projects"}) {
-  const projects = kind === "projects";
-  const items = projects ? W : S;
-  return <section className={"editorial-index " + (projects ? "index-projects" : "index-services")} aria-labelledby="editorial-heading">
-    <div className="index-kicker"><span>KW / {projects ? "02" : "01"}</span><span>{projects ? "Caderno de projetos" : "Caderno de serviços"}</span><span>Estúdio independente</span></div>
-    <div className="index-hero"><div><h1 id="editorial-heading">{projects ? "Ideias em" : "Design que"} <em>{projects ? "movimento." : "resolve."}</em></h1><p>{projects ? "Três estudos autorais. Diferentes universos, a mesma atenção ao detalhe." : "Da presença digital à aquisição. Escolhemos a solução a partir do que seu negócio precisa."}</p></div>
-    <div className="index-collage" aria-hidden="true">{(projects ? ["/materia/mare.webp","/materia/show0.webp","/materia/show1.webp"] : ["/atelier/contour.webp","/atelier/luma.webp","/materia/mare.webp"]).map((src,i)=><img key={src} src={src} alt="" decoding="async" className={"index-print print-"+i}/>)}</div></div>
-    <nav aria-label={projects?"Índice de projetos":"Índice de serviços"} className="index-links">{items.map((item,i)=><a key={item[1]} href={(projects?"/portfolio/":"/servicos/")+item[1]}><small>0{i+1}</small><span>{item[0]}</span><A/></a>)}</nav>
-  </section>;
-}
 function Service({ n }: { n: number }) {
   const s = S[n];
   return (
@@ -339,7 +320,7 @@ function Service({ n }: { n: number }) {
         <h2>{s[3]}</h2>
         <div>
           <p>{s[5]}</p>
-          {n !== 2 && <a className="under" href={"/portfolio/" + ["vereda", "salvia", "", "mare"][n]}>
+          {n !== 2 && <a className="under" href={"/portfolio/" + ["forma", "forma", "", "atlas"][n]}>
             Explorar o case <A />
           </a>}
         </div>
@@ -362,42 +343,6 @@ function Service({ n }: { n: number }) {
         <nav aria-label="Outros serviços"><small>Explore também</small>{S.filter((_,index)=>index!==n).map(item=><a key={item[1]} href={"/servicos/"+item[1]}>{item[0]} <A/></a>)}</nav>
       </section>
     </>
-  );
-}
-function Mare() {
-  const [n, set] = useState(0),
-    [saved, save] = useState<number[]>([]);
-  return (
-    <div className={"mare dest" + n}>
-      <div>
-        <em>Maré</em>
-        <small>Roteiros salvos · {saved.length}</small>
-      </div>
-      <section>
-        <small>UBATUBA  /  0{n + 1} DE 03</small>
-        <h2>{["Praia do Félix", "Itamambuca", "Praia da Almada"][n]}</h2>
-        <p>
-          {
-            [
-              "Uma manhã entre pedras e mata.",
-              "Um caminho pela areia até a barra do rio.",
-              "Um passeio pelo litoral norte de Ubatuba.",
-            ][n]
-          }
-        </p>
-        <button
-          aria-pressed={saved.includes(n)}
-          onClick={() =>
-            save(
-              saved.includes(n) ? saved.filter((v) => v !== n) : [...saved, n],
-            )
-          }
-        >
-          {saved.includes(n) ? "Salvo ✓" : "Salvar percurso ＋"}
-        </button>
-        <button onClick={() => set((n + 1) % 3)}>Próximo →</button>
-      </section>
-    </div>
   );
 }
 function Case({ n }: { n: number }) {
@@ -434,16 +379,7 @@ function Case({ n }: { n: number }) {
           </div>
         </div>
         <div className="prototype-heading"><small>EXPERIÊNCIA INTERATIVA / ESTUDO AUTORAL</small><h2>Experimente <em>o conceito.</em></h2><a className="under" href={"/portfolio/"+w[1]+"?demo=1"} target="_blank" rel="noopener noreferrer">Abrir demonstração em outra aba <A/></a></div>
-        {!n && (
-          <>
-            <p>
-              Experimente o protótipo. As escolhas duram até você sair desta
-              página.
-            </p>
-            <Mare />
-          </>
-        )}
-        {n > 0 && <Study n={n} />}
+        <div className="case-interactive"><ConceptInterface project={n} interactive/><p>Protótipo demonstrativo. Nenhum dado real é processado.</p></div>
         <a
           className="line next"
           href={"/portfolio/" + W[(n + 1) % W.length][1]}
@@ -716,7 +652,7 @@ export default function Studio({ path }: { path: string }) {
   }, [path]);
   if (j >= 0 && new URLSearchParams(location.search).has("demo"))
     return (
-      <div className="kw demo"><SEO title={W[j][0] + " — Demonstração"} description="Protótipo conceitual da Kubo Web." path={u} noindex/><a className="demo-return" href={u}>← Voltar ao case {W[j][0]}</a>{j === 0 ? <Mare /> : <Study n={j} />}</div>
+      <div className="kw demo"><SEO title={W[j][0] + " — Demonstração"} description="Protótipo conceitual da Kubo Web." path={u} noindex/><a className="demo-return" href={u}>← Voltar ao case {W[j][0]}</a><div className="case-interactive"><ConceptInterface project={j} interactive/></div></div>
     );
   return (
     <div className={"kw " + (home ? "front" : "inside")} id="topo">
@@ -753,7 +689,7 @@ export default function Studio({ path }: { path: string }) {
         ) : j >= 0 ? (
           <Case n={j} />
         ) : u === "/portfolio" ? (
-          <><EditorialIndex kind="projects"/><Projects /></>
+          <><section className="portfolio-title pad"><small>PORTFÓLIO / LABORATÓRIO CRIATIVO</small><h1>Projetos <em>com propósito.</em></h1><p>Estudos independentes de design, produto e engenharia. Não representam clientes reais.</p></section><HomeProjects /></>
         ) : u === "/servicos" ? (
           <>
             <Services page/>

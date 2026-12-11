@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 const base = process.env.BASE_URL || "http://127.0.0.1:4173";
-const routes = ["/","/servicos","/portfolio","/sobre","/contato","/diagnostico","/faq","/atendimento","/manutencao","/servicos/sites-institucionais","/servicos/landing-pages","/servicos/aplicativos","/servicos/anuncios","/servicos/loja-virtual","/portfolio/mare","/portfolio/vereda","/portfolio/salvia","/guia/investimento-site-profissional"];
+const routes = ["/","/servicos","/portfolio","/sobre","/contato","/diagnostico","/faq","/atendimento","/manutencao","/servicos/sites-institucionais","/servicos/landing-pages","/servicos/aplicativos","/servicos/anuncios","/servicos/loja-virtual","/portfolio/nexo","/portfolio/forma","/portfolio/atlas","/guia/investimento-site-profissional"];
 const citySource = await readFile("src/data/cidades.ts", "utf8");
 const cities = [...citySource.matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map(m=>"/criacao-de-sites-"+m[1]);
 routes.push(...cities);
@@ -33,8 +33,8 @@ try {
   if(viewport.width===390){
    try{
     await page.goto(base+"/");
-    await page.getByRole("button",{name:"02 Maré",exact:true}).click();
-    results.push({flow:"hero-project-switch",pass:await page.getByRole("link",{name:"Abrir case Maré",exact:true}).isVisible()});
+    await page.getByRole("button",{name:"02 Forma",exact:true}).click();
+    results.push({flow:"hero-project-switch",pass:await page.getByRole("link",{name:"Abrir case Forma",exact:true}).isVisible()});
     await page.getByRole("button",{name:"Menu",exact:true}).click();
     const menu=page.getByRole("dialog",{name:"Navegação"});
     results.push({flow:"mobile-menu-open",pass:await menu.isVisible()});
@@ -42,8 +42,11 @@ try {
     results.push({flow:"mobile-menu-close",pass:!(await menu.isVisible())});
     const principle=page.locator(".craft-nav button").nth(1);
     await principle.click();
-    await page.locator(".craft-caption .craft-label").getByText("02 / Experiência",{exact:true}).waitFor({state:"visible",timeout:5000});
+    await page.locator(".craft-caption .craft-label").waitFor({state:"visible",timeout:5000});
+    if((await page.locator(".craft-caption .craft-label").textContent())!=="02 / Experiência")throw new Error("Principle caption did not change");
     results.push({flow:"studio-principles",pass:await principle.getAttribute("aria-pressed")==="true"});
+    await page.getByRole("button",{name:"Desenvolvimento",exact:true}).click();
+    results.push({flow:"process-development",pass:await page.locator(".process-proof").getByText("Da informação à decisão.",{exact:true}).isVisible()});
     await page.goto(base+"/servicos");
     await page.getByRole("button",{name:/Gestão de Ads/}).click();
     await page.getByRole("link",{name:"Explorar serviço",exact:true}).waitFor({state:"visible"});
@@ -51,12 +54,11 @@ try {
     await page.goto(base+"/servicos/sites-institucionais");
     await page.getByRole("button",{name:"Mobile",exact:true}).click();
     results.push({flow:"service-demo-mobile",pass:await page.locator(".demo-room").getAttribute("data-mode")==="2"});
-    await page.goto(base+"/portfolio/vereda");
-    await page.getByRole("button",{name:/Ampliar Abertura da residência/}).click();
-    const reader=page.getByRole("dialog",{name:"Telas de Vereda"});
-    await page.keyboard.press("ArrowRight");
-    results.push({flow:"case-gallery-keyboard",pass:await reader.getByText("Fachada no celular",{exact:true}).isVisible()});
-    await page.keyboard.press("Escape");
+    await page.goto(base+"/portfolio/forma");
+    await page.getByRole("group",{name:"Escolher tela"}).getByRole("button",{name:"Detalhes",exact:true}).click();
+    results.push({flow:"case-interface-switch",pass:await page.locator(".case-interface-review .concept-mode-1").isVisible()});
+    await page.locator(".case-interactive").getByRole("button",{name:"Selecionar peça"}).click();
+    results.push({flow:"concept-commerce",pass:await page.locator(".case-interactive").getByText("1 ITEM NA SELEÇÃO").isVisible()});
     await page.goto(base+"/atendimento");
     await page.getByRole("searchbox").fill("Santos");
     results.push({flow:"city-directory",pass:await page.locator(".directory").getByRole("link",{name:/Santos/}).count()===1});

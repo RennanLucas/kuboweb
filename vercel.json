@@ -21,24 +21,39 @@
       "source": "/portfolio/cristiano-avila/:path*",
       "destination": "/portfolio",
       "permanent": true
+    },
+    {
+      "source": "/portfolio/mare",
+      "destination": "/portfolio/nexo",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio/vereda",
+      "destination": "/portfolio/forma",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio/salvia",
+      "destination": "/portfolio/atlas",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/portfolio/vereda",
-      "destination": "/portfolio/vereda/index.html"
+      "source": "/portfolio/forma",
+      "destination": "/portfolio/forma/index.html"
     },
     {
-      "source": "/portfolio/salvia",
-      "destination": "/portfolio/salvia/index.html"
+      "source": "/portfolio/atlas",
+      "destination": "/portfolio/atlas/index.html"
     },
     {
       "source": "/servicos/aplicativos",
       "destination": "/servicos/aplicativos/index.html"
     },
     {
-      "source": "/portfolio/mare",
-      "destination": "/portfolio/mare/index.html"
+      "source": "/portfolio/nexo",
+      "destination": "/portfolio/nexo/index.html"
     },
     {
       "source": "/sobre",

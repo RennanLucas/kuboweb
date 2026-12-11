@@ -168,9 +168,11 @@
         document.documentElement.classList.add('kubo-home');
         const plate = document.createElement('link');
         plate.rel = 'preload';
-        plate.as = 'image';
+        plate.as = 'font';
+        plate.type = 'font/woff2';
+        plate.crossOrigin = 'anonymous';
         plate.fetchPriority = 'high';
-        plate.href = '/signature/signal-field.svg';
+        plate.href = '/materia/dm.woff2';
         document.head.append(plate);
         let first = true;
         try { first = !sessionStorage.getItem('kubo-atelier'); sessionStorage.setItem('kubo-atelier','1'); } catch {}

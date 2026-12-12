@@ -31,7 +31,7 @@ const staticSeoRoutes: SeoRoute[] = [
   {
     path: "/portfolio",
     title: "Portfólio | Kubo Web",
-    description: "Conheça os estudos de turismo, arquitetura e cosméticos da Kubo Web.",
+    description: "Explore Nexo, Forma e Atlas: três estudos autorais de produto financeiro, comércio editorial e operação digital.",
   },
   {
     path: "/diagnostico",

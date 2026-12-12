@@ -1,0 +1,96 @@
+/* Opening Cut: artwork, title and interface are separate planes. Nothing is hidden before JS. */
+.kw .opening-cut {
+  --frame-x: clamp(22px, 5.3vw, 110px);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; min-height: min(850px, calc(100svh - 52px));
+  background: #0d1511; color: #f2f4ec;
+}
+.kw .opening-cut__matte, .kw .opening-cut__light { position: absolute; inset: 0; z-index: -2; pointer-events: none }
+.kw .opening-cut > img.opening-cut__matte {
+  display:block; width:100%; height:100%; max-width:none;
+  object-fit:cover; object-position:72% center;
+}
+.kw .opening-cut__light {
+  z-index: -1;
+  background: linear-gradient(90deg,#0d1511f7 0%,#0d1511d9 23%,#0d151177 49%,#0d151107 75%),
+    linear-gradient(0deg,#0d1511e3,transparent 35%,transparent 87%,#0d1511a1);
+}
+.kw .opening-cut__frame { display: grid; grid-template-rows: auto 1fr auto; gap: clamp(26px,6vh,64px); min-width: 0; padding: clamp(84px,11vh,116px) var(--frame-x) clamp(17px,3vh,35px) }
+.kw .opening-cut__slate, .kw .opening-cut__colophon, .kw .kubo-screening__notation {
+  display: flex; justify-content: space-between; gap: 14px; align-items: center;
+  font: 600 .68rem/1.5 Kubo, sans-serif; letter-spacing: .13em; text-transform: uppercase;
+}
+.kw .opening-cut__slate { border-bottom: 1px solid #d1e4cd59; padding-bottom: 13px; color: #e0eadf }
+.kw .opening-cut__colophon { border-top: 1px solid #d1e4cd59; padding-top: 13px; color: #d3e1d0 }
+.kw .opening-cut__copy { align-self: center; min-width: 0; position: relative }
+.kw .opening-cut__eyebrow { color: #c9ddc6; margin: 0; font: 650 .72rem/1.5 Kubo,sans-serif; letter-spacing: .14em; text-transform: uppercase }
+.kw .opening-cut h1 {
+  margin: .19em 0 .2em; color: #f2f4ec; max-width: none;
+  font: 650 clamp(54px,8.35vw,156px)/.91 Kubo,sans-serif; letter-spacing: -.084em;
+}
+.kw .opening-cut h1 em { display: inline-block; padding-inline-end: .08em; color: #ceebc6; font: italic 400 .81em/.98 Serifa,Georgia,serif; letter-spacing: -.060em }
+.kw .opening-cut__description { color: #e2eae0; font-size: clamp(16px,1.18vw,19px); line-height: 1.55; max-width: 38ch }
+.kw .opening-cut__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin-top: 23px }
+.kw .opening-cut__actions a, .kw .kubo-screening__caption a {
+  display: inline-flex; min-height: 44px; align-items: center; justify-content: center;
+  gap: .75rem; font-size: .9rem; font-weight: 700; text-decoration: none;
+}
+.kw .opening-cut__actions a:first-child { color: #112217; background: #d4e8cb; padding-inline: 16px; border: 1px solid #d4e8cb }
+.kw .opening-cut__actions a:first-child:hover { background: #e7f0df; border-color: #e7f0df }
+.kw .opening-cut__actions a:nth-child(2) { color: #f2f4ec; text-decoration: underline; text-underline-offset: .36em; text-decoration-color: #a9c3a4 }
+.kw .opening-cut a:focus-visible,.kw .kubo-screening :is(button,a):focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+.kw .opening-cut__actions a:first-child:focus-visible { outline-color: #f2f4ec }
+.kw .kubo-screening { display: grid; grid-template-columns: minmax(200px,.66fr) minmax(0,1.34fr); align-items: center; gap: clamp(24px, 5vw, 90px); background:#e8eee3; color:#182c1f; padding-block:clamp(52px,8vw,136px) }
+.kw .kubo-screening .opening-cut__eyebrow { color:#3b5c47 }
+.kw .kubo-screening__index h2 { margin: .2em 0; font-size: clamp(43px,6vw,106px); line-height:.96; letter-spacing:-.075em }
+.kw .kubo-screening__index h2 em { color:#395742; font-weight:400 }
+.kw .kubo-screening__index>p:not(.opening-cut__eyebrow) { max-width:34ch; color:#38513f; line-height:1.55 }
+.kw .kubo-screening__controls { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:1.2rem }
+.kw .kubo-screening__controls button { border:0; border-bottom:1px solid #78917b; background:none; color:#223e2d; padding:0 .2rem; min-height:44px; display:flex; align-items:center; gap:.32rem; font:650 .85rem Kubo,sans-serif }
+.kw .kubo-screening__controls button[aria-pressed=true] { border-bottom:3px solid #25442f; color:#14251a }
+.kw .kubo-screening__controls button span { color:#47644e; font-size:.67rem }
+.kw .kubo-screening__project { min-width:0 }
+.kw .kubo-screening__notation { color:#344d3a; border-top:1px solid #78917b; padding:12px 0 }
+.kw .kubo-screening__project .concept-ui { width:100%; box-shadow:0 24px 45px -32px #182c1f9c }
+.kw .kubo-screening__caption { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid #78917b }
+.kw .kubo-screening__caption p { margin:0; display:grid; gap:2px; line-height:1.36; color:#1c3425 }
+.kw .kubo-screening__caption p span { font-size:.84rem; color:#38513f }
+.kw .kubo-screening__caption a { color:#1c3425; text-decoration:underline; text-underline-offset:4px }
+@media(prefers-reduced-motion:no-preference) {
+  .kw .opening-cut > img.opening-cut__matte { animation: opening-dolly 1.35s cubic-bezier(.19,1,.22,1) both }
+  .kw .kubo-screening__take { animation: opening-cut-in .42s cubic-bezier(.19,1,.22,1) both }
+  @keyframes opening-dolly { from{transform:scale(1.075)} to{transform:scale(1)} }
+  @keyframes opening-cut-in { from{opacity:.65;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+}
+@media(max-width:780px) {
+  .kw .opening-cut { min-height:min(790px,calc(100svh - 48px)) }
+  .kw .opening-cut > img.opening-cut__matte { object-position:74% center }
+  .kw .opening-cut__light { background:linear-gradient(90deg,#0d1511d9,#0d151155 80%),linear-gradient(0deg,#0d1511f7 0%,#0d15118c 42%,#0d151128 76%,#0d151194) }
+  .kw .opening-cut__copy { align-self:end; padding-top:clamp(32px,11vh,108px) }
+  .kw .opening-cut h1 { font-size:clamp(52px,9.7vw,90px) }
+  .kw .kubo-screening { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:390px) {
+  .kw .opening-cut__slate,.kw .opening-cut__colophon { font-size:.61rem; letter-spacing:.085em }
+  .kw .opening-cut__actions { column-gap:15px }
+  .kw .opening-cut__actions a { font-size:.8rem }
+}
+
+.kw .opening-cut__slate > span:last-child { background:#0d1511b8; padding-inline:.38rem; }
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .kw .opening-cut__light::after {
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(126deg,transparent 35%,#bbdec3 56%,transparent 70%);
+      mix-blend-mode:screen; opacity:0;
+      animation:opening-light-pass linear both;
+      animation-timeline:scroll(root);
+      animation-range:0px 42svh;
+    }
+    @keyframes opening-light-pass {
+      0% { opacity:0; transform:translateX(-14%); }
+      42% { opacity:.09; }
+      100% { opacity:0; transform:translateX(18%); }
+    }
+  }
+}

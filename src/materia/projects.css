@@ -1,0 +1,188 @@
+.kw .case-interactive:has(.kw-prototype) {
+  container-type: inline-size;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+.kw.demo:has(.kw-prototype) {
+  min-height: 100svh;
+  background: #101915;
+  color: #eff4eb;
+  padding: clamp(14px, 4vw, 70px);
+}
+.kw.demo:has(.kw-prototype) .case-interactive {
+  max-width: 1320px;
+  margin: 4vh auto;
+}
+.kw .kw-prototype {
+  --space: clamp(18px, 4cqw, 62px);
+  font:
+    400 clamp(15px, 1.65cqw, 20px)/1.5 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+}
+.kw .kw-prototype .brandline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px var(--space);
+  border-bottom: 1px solid currentColor;
+  font-size: 14px;
+}
+.kw .kw-prototype .brandline strong {
+  font-size: clamp(30px, 5cqw, 74px);
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+.kw .kw-prototype h2 {
+  font: inherit;
+  font-size: clamp(34px, 5.2cqw, 76px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  margin: 20px 0;
+  text-wrap: balance;
+}
+.kw .kw-prototype p,
+.kw .kw-prototype label {
+  font: inherit;
+  color: inherit;
+  margin: 1em 0;
+  display: block;
+  letter-spacing: normal;
+}
+.kw .kw-prototype button {
+  color: inherit;
+  font: inherit;
+  border: 1px solid currentColor;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 7px 12px;
+}
+.kw .kw-prototype button:hover {
+  text-decoration: underline;
+}
+.kw .kw-prototype .switch {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.kw .kw-prototype :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+.kw .nx {
+  background: #13291e;
+  color: #deffcd;
+}
+.kw .nx button {
+  border-radius: 100px;
+}
+.kw .nx button[aria-pressed="true"] {
+  background: #ccf9b2;
+  color: #14271b;
+}
+.kw .nx-ledger,
+.kw .fm-stage,
+.kw .at-chart {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.kw .nx-ledger {
+  padding: 7cqw var(--space);
+  gap: var(--space);
+  background:
+    linear-gradient(105deg, #112218 33%, #11221866),
+    url(/materia/cinema/nexo.webp) center/cover;
+}
+.kw .nx input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  accent-color: #ade190;
+}
+.kw .nx output {
+  padding: var(--space);
+  background: #e0f8ce;
+  color: #0e291a;
+  border-radius: 2cqw;
+}
+.kw .nx output strong {
+  display: block;
+  font-size: clamp(27px, 5.1cqw, 70px);
+  letter-spacing: -0.075em;
+}
+.kw .nx-scale {
+  margin: 2em 0 1em;
+  background: #b5caac;
+  height: 52px;
+  mask: repeating-linear-gradient(90deg, black 0 4%, transparent 4% 5%);
+}
+.kw .nx-scale i {
+  display: block;
+  height: 100%;
+  background: #195035;
+}
+.kw .fm {
+  color: #422d1e;
+  background: #f5efdf;
+}
+.kw .fm .brandline strong,
+.kw .fm h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.kw .fm-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 300px;
+}
+.kw .fm-stage > div,
+.kw .at-chart > div {
+  padding: var(--space);
+}
+.kw .fm button[aria-pressed="true"],
+.kw .fm .select-piece {
+  background: #432c1e;
+  color: #fff6df;
+}
+.kw .fm .select-piece {
+  width: 100%;
+  margin-top: 2em;
+}
+.kw .at {
+  background: #0c2123;
+  color: #def8f5;
+  font-family: ui-monospace, monospace;
+}
+.kw .at-chart {
+  grid-template-columns: 1.5fr 1fr;
+}
+.kw .at-chart svg {
+  width: 100%;
+  background:
+    linear-gradient(#10222661, #10222661),
+    url(/materia/cinema/atlas.webp) center/cover;
+}
+.kw .at button[aria-pressed="true"] {
+  color: #102321;
+  background: #ffce76;
+}
+@container (max-width:760px) {
+  .kw .nx-ledger,
+  .kw .fm-stage,
+  .kw .at-chart {
+    grid-template-columns: 100%;
+  }
+  .kw .fm-stage img {
+    min-height: 0;
+    height: auto;
+  }
+  .kw .kw-prototype .switch button {
+    padding-inline: 8px;
+  }
+}

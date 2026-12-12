@@ -1,0 +1,31 @@
+.kw-film-rail{display:none;position:fixed;z-index:25;inset:0 0 auto;height:2px;pointer-events:none}
+.kw-film-rail span{display:block;block-size:100%;background:linear-gradient(90deg,#447d5e,#b3dbab 84%,#f0e3b6);transform-origin:left center;transform:scaleX(var(--kw-progress,0))}
+@media(prefers-reduced-motion:no-preference){
+ .kw[data-frame-motion] .kw-film-rail{display:block}
+ .kw[data-frame-motion] .opening-cut__matte{translate:0 calc(var(--kw-depth,0px) * .72);scale:1.075}
+ .kw[data-frame-motion] .edition-cover .cinema-plate{translate:calc(var(--kw-depth,0px) * .45) calc(var(--kw-depth,0px) * -.43);scale:1.035}
+ .kw[data-frame-motion] .case-plate-view,.kw[data-frame-motion] .service-chapter__image{overflow:hidden}
+ .kw[data-frame-motion] .case-campaign-plate .case-plate-media{translate:0 calc(var(--kw-depth,0px) * .62);scale:1.12}
+ .kw[data-frame-motion] .service-chapter__plate{translate:0 calc(var(--kw-depth,0px) * .54);scale:1.07}
+ .kw[data-frame-motion] .closing-cut__matte{translate:0 calc(var(--kw-depth,0px) * .48);scale:1.1}
+ .kw[data-frame-motion] .case-plate-view,.kw[data-frame-motion] .edition-art{isolation:isolate}
+ .kw[data-frame-motion] .case-plate-view::after,.kw[data-frame-motion] .edition-art::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(108deg,transparent 28%,#e6fed91a 46%,#e6fed933 50%,transparent 67%);
+  transform:translateX(var(--kw-beam,-105%));
+ }
+ .kw[data-frame-motion] .case-plate-view{position:relative}
+ .kw[data-frame-motion] [data-frame-exposed] .kw-motion-trace{
+  stroke-dasharray:1;stroke-dashoffset:calc(.72 - var(--kw-exposure,1) * .72)
+ }
+ .kw[data-frame-motion] .kubo-screening__take,.kw[data-frame-motion] .capability-stage,.kw[data-frame-motion] .menu-concept,
+ .kw[data-frame-motion] .commerce-frame__scene[data-scene="1"] .commerce-frame__reading,
+ .kw[data-frame-motion] .commerce-frame__scene[data-scene="2"] .commerce-frame__reading{
+  animation:kw-editorial-cut 620ms cubic-bezier(.16,1,.3,1) both;
+ }
+ .kw[data-frame-motion] [data-frame-exposed].care-timeline ol,.kw[data-frame-motion] [data-frame-exposed].quiz .quiz-chapters{
+  animation:kw-editorial-cut 760ms cubic-bezier(.16,1,.3,1) both;
+ }
+ @keyframes kw-editorial-cut{from{opacity:.76}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){.kw-film-rail{display:none!important}}

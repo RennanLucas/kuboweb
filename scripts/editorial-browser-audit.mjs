@@ -10,8 +10,9 @@ const browser = await chromium.launch({headless:true});
 const results=[];
 try {
  for (const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:740},{width:375,height:812},{width:430,height:932},{width:768,height:1024},{width:1024,height:768},{width:1280,height:800},{width:1920,height:1080},{width:2560,height:1440},{width:3840,height:2160}]) {
-  const context = await browser.newContext({viewport,reducedMotion:"reduce",deviceScaleFactor:1});
+  const context = await browser.newContext({viewport,reducedMotion:"reduce",deviceScaleFactor:1,hasTouch:viewport.width <= 430});
   const page = await context.newPage();
+  const cityIdentities={shape:new Set(),trace:new Set(),story:new Set(),brief:new Set()};
   // No real leads, tracking requests, or external messages are sent.
   await context.route("**/*",route=>route.request().url().startsWith(base+"/")?route.continue():route.abort());
   for(const path of routes){
@@ -24,61 +25,175 @@ try {
     await page.evaluate(async()=>{await document.fonts.ready;for(const img of document.images) img.loading="eager";});
     await page.waitForFunction(()=>Array.from(document.images).every(img=>img.complete),null,{timeout:12000}).catch(()=>{});
     const layout=await page.evaluate(()=>({headings:[...document.querySelectorAll("main h1")].length,overflow:document.documentElement.scrollWidth-innerWidth,brokenImages:[...document.images].filter(img=>(!img.complete||!img.naturalWidth)&&img.getAttribute("src")).map(img=>img.getAttribute("src"))}));
+    if(cities.includes(path)){
+     const expected=path.replace("/criacao-de-sites-","");
+     const edition=page.locator(".city-film");
+     const art=edition.locator("svg[data-art]");
+     const [slug,rendered,shape,trace,story,brief,reduced]=await Promise.all([
+      edition.getAttribute("data-city"),art.getAttribute("data-art"),
+      art.locator(".city-film__silhouette").getAttribute("d"),art.locator(".city-film__trace").getAttribute("d"),
+      edition.getByRole("heading",{level:2}).textContent(),edition.locator(".city-film__logline").textContent(),
+      art.locator(".city-film__optics").evaluate(node=>getComputedStyle(node).animationName==="none"),
+     ]);
+     if(slug!==expected||rendered!==expected||!shape||!trace||!story||!brief||!reduced)throw Error("City has no independent static/reduced composition: "+expected);
+     for(const [key,value] of Object.entries({shape,trace,story,brief})){
+      if(cityIdentities[key].has(value))throw Error("Reused city "+key+": "+expected);
+      cityIdentities[key].add(value);
+     }
+    }
     const name=(path==="/"?"home":path.slice(1).replaceAll("/","-"))+"-"+viewport.width;
-    if(([390,1440].includes(viewport.width) && (!path.startsWith("/criacao-de-sites-") || path.endsWith("-santos"))) || (path==="/" && viewport.width!==320)) await page.screenshot({path:"audit-results/"+name+".png",fullPage:true,animations:"disabled",timeout:20000});
+    if([390,768,1440].includes(viewport.width) || (path==="/" && viewport.width!==320)) await page.screenshot({path:"audit-results/"+name+".png",fullPage:true,animations:"disabled",timeout:20000});
     results.push({path,width:viewport.width,status:response?.status(),...layout,errors,pass:response?.ok()&&layout.headings===1&&layout.overflow<=2&&layout.brokenImages.length===0&&errors.length===0});
    }catch(e){results.push({path,width:viewport.width,pass:false,errors:[...errors,String(e)]})}
    finally{page.off("pageerror",onError)}
   }
-  if(viewport.width===390){
-   try{
-    await page.goto(base+"/");
-    await page.getByRole("button",{name:"02 Forma",exact:true}).click();
-    results.push({flow:"hero-project-switch",pass:await page.getByRole("link",{name:"Abrir case Forma",exact:true}).isVisible()});
-    await page.getByRole("button",{name:"Menu",exact:true}).click();
-    const menu=page.getByRole("dialog",{name:"Navegação"});
-    results.push({flow:"mobile-menu-open",pass:await menu.isVisible()});
-    await page.keyboard.press("Escape");
-    results.push({flow:"mobile-menu-close",pass:!(await menu.isVisible())});
-    const principle=page.locator(".craft-nav button").nth(1);
-    await principle.click();
-    await page.locator(".craft-caption .craft-label").waitFor({state:"visible",timeout:5000});
-    if((await page.locator(".craft-caption .craft-label").textContent())!=="02 / Experiência")throw new Error("Principle caption did not change");
-    results.push({flow:"studio-principles",pass:await principle.getAttribute("aria-pressed")==="true"});
-    await page.getByRole("button",{name:"Desenvolvimento",exact:true}).click();
-    results.push({flow:"process-development",pass:await page.locator(".process-proof").getByText("Da informação à decisão.",{exact:true}).isVisible()});
-    await page.goto(base+"/servicos");
-    await page.getByRole("button",{name:/Gestão de Ads/}).click();
-    await page.getByRole("link",{name:"Explorar serviço",exact:true}).waitFor({state:"visible"});
-    results.push({flow:"capability-switch",pass:await page.getByRole("link",{name:"Explorar serviço",exact:true}).getAttribute("href")==="/servicos/anuncios"});
-    await page.goto(base+"/servicos/sites-institucionais");
-    await page.getByRole("button",{name:"Mobile",exact:true}).click();
-    results.push({flow:"service-demo-mobile",pass:await page.locator(".demo-room").getAttribute("data-mode")==="2"});
-    await page.goto(base+"/portfolio/forma");
-    await page.getByRole("group",{name:"Escolher tela"}).getByRole("button",{name:"Detalhes",exact:true}).click();
-    results.push({flow:"case-interface-switch",pass:await page.locator(".case-interface-review .concept-mode-1").isVisible()});
-    await page.locator(".case-interactive").getByRole("button",{name:"Selecionar peça"}).click();
-    results.push({flow:"concept-commerce",pass:await page.locator(".case-interactive").getByText("1 ITEM NA SELEÇÃO").isVisible()});
-    await page.goto(base+"/atendimento");
-    await page.getByRole("searchbox").fill("Santos");
-    results.push({flow:"city-directory",pass:await page.locator(".directory").getByRole("link",{name:/Santos/}).count()===1});
-    await page.goto(base+"/faq");
-    await page.locator("main details summary").first().click();
-    results.push({flow:"faq-expansion",pass:await page.locator("main details").first().getAttribute("open")!==null});
-    await page.goto(base+"/diagnostico");
-    await page.getByRole("button",{name:/Ainda não tenho site/}).click();
-    await page.getByRole("button",{name:/Criar um aplicativo ou sistema/}).click();
-    await page.getByRole("button",{name:/^Não.*apresentar/i}).click();
-    await page.getByRole("button",{name:/^Não.*contato/i}).click();
-    await page.getByRole("button",{name:/Posicionamento e imagem/}).click();
-    const found=await page.getByRole("heading",{name:"Aplicativos",exact:true}).isVisible();
-    results.push({flow:"diagnostico-app",pass:found});
-    await page.goto(base+"/contato");
-    await page.locator("select[name=topic]").selectOption({label:"Loja virtual"});
-    await page.locator("textarea[name=brief]").fill("   ");
-    await page.getByRole("button",{name:/Abrir no WhatsApp/}).click();
-    results.push({flow:"briefing-whitespace-validation",pass:await page.getByRole("alert").isVisible()});
-   }catch(e){results.push({flow:"mobile-interactions",pass:false,errors:[String(e)]})}
+  if([320,390,768,1440].includes(viewport.width)){
+   const check=async(name,path,fn)=>{
+    try{await page.goto(base+path,{waitUntil:"domcontentloaded"});if(!await fn())throw new Error("Assertion failed");results.push({flow:name,width:viewport.width,pass:true});}
+    catch(e){results.push({flow:name,width:viewport.width,pass:false,errors:[String(e)]});await page.screenshot({path:"audit-results/failed-"+name+"-"+viewport.width+".png",fullPage:true,timeout:15000}).catch(()=>{});}
+   };
+   await check("illustrated-commerce","/servicos/loja-virtual",async()=>{
+    const plate=page.locator(".edition-cover .cinema-plate");
+    return await plate.isVisible() && await plate.locator("text > g").count()===0 && (await plate.textContent()).includes("CATÁLOGO / COMPRA");
+   });
+   await check("recife-director-path","/criacao-de-sites-recife",async()=>{
+    const route=page.locator(".city-recife-route");
+    await route.getByRole("button",{name:"Lançar uma oferta",exact:true}).click();
+    if(!await route.getByText("Vi um anúncio",{exact:true}).isVisible())return false;
+    await route.getByRole("button",{name:"Ajustar uma campanha",exact:true}).click();
+    return await route.getByText("Cliquei numa promessa",{exact:true}).isVisible() &&
+      await route.getByRole("button",{name:"Ajustar uma campanha",exact:true}).getAttribute("aria-pressed")==="true";
+   });
+   await check("santos-work-sequence","/criacao-de-sites-santos",async()=>{
+    const deck=page.locator(".city-santos-deck");
+    await deck.getByRole("button",{name:"Processo",exact:true}).click();
+    if(!await deck.getByText("Mostre o que havia para resolver.",{exact:true}).isVisible())return false;
+    await deck.getByRole("button",{name:"Contato",exact:true}).click();
+    return await deck.getByText("Deixe a próxima ação já no cais.",{exact:true}).isVisible();
+   });
+   await check("manaus-two-doors","/criacao-de-sites-manaus",async()=>{
+    const contrast=page.locator(".city-manaus-fork");
+    await contrast.getByText("Entrei por um anúncio",{exact:true}).click();
+    return await contrast.getByText("Comece na oferta que levou a pessoa até lá.",{exact:false}).isVisible();
+   });
+   await check("commerce-vitrine-sacola-entrega","/servicos/loja-virtual",async()=>{
+    const demo=page.locator(".commercial-spread");
+    await demo.getByRole("button",{name:"Entrega",exact:true}).click();
+    if(!await demo.getByText("Adicione um item para ver o resumo da entrega.").isVisible())return false;
+    await demo.getByRole("button",{name:"Ver vitrine",exact:true}).click();
+    await demo.getByLabel("Acabamento para a demonstração").selectOption("Carvalho");
+    await demo.getByRole("button",{name:"Adicionar à sacola",exact:true}).click();
+    await demo.getByRole("button",{name:"Aumentar quantidade",exact:true}).click();
+    await demo.getByRole("button",{name:"Revisar entrega",exact:true}).click();
+    if(!await demo.getByText("2 × Poltrona F–01 · Carvalho",{exact:true}).isVisible() || !await demo.getByRole("heading",{name:"Antes de finalizar"}).evaluate(node=>node===document.activeElement))return false;
+    await demo.getByRole("button",{name:"Voltar à sacola",exact:true}).click();
+    await demo.getByRole("button",{name:"Diminuir quantidade",exact:true}).click();
+    await demo.getByRole("button",{name:"Diminuir quantidade",exact:true}).click();
+    return await demo.getByText("Sua sacola está vazia.",{exact:true}).isVisible();
+   });
+   await check("care-read-and-brief","/manutencao",async()=>{
+    const timeline=page.locator(".care-timeline");
+    if(await timeline.getByRole("listitem").count()!==3)return false;
+    await page.getByRole("link",{name:/Solicitar proposta/}).click();
+    return await page.locator("footer select[name=topic]").inputValue()==="Manutenção" && await page.getByRole("heading",{name:/Vamos cuidar do seu site/}).isVisible();
+   });
+   await check("motion-reduction-stays-off","/",async()=>{
+    return !await page.locator(".kw-film-rail").isVisible() && await page.locator(".kw").getAttribute("data-frame-motion")===null;
+   });
+   await check("cinema-access-reduced-motion","/criacao-de-sites-santos",async()=>{
+    const cover=page.locator(".city-film__opening");
+    const artwork=cover.locator("svg[data-art='santos']");
+    return await artwork.isVisible() &&
+      !await page.getByRole("button",{name:"Pausar movimento"}).isVisible() &&
+      await artwork.locator(".city-film__optics").evaluate(el=>getComputedStyle(el).animationName==="none");
+   });
+   await check("orbit-access-reduced-motion","/",async()=>{
+    const orbit=page.locator(".kubo-orbit");
+    await orbit.getByRole("button",{name:/Aplicativos/}).click();
+    return await orbit.locator(".kubo-orbit__spin").evaluate(el=>getComputedStyle(el).animationName==="none") &&
+      await orbit.getByRole("link",{name:"Explorar Aplicativos"}).getAttribute("href")==="/servicos/aplicativos";
+   });
+   await check("opening-artwork-and-links","/",async()=>{
+    const artwork=page.locator("img.opening-cut__matte");
+    await artwork.evaluate(img=>img.decode());
+    return await artwork.evaluate(img=> {
+     const matte=getComputedStyle(img);
+     const frame=img.closest(".opening-cut").getBoundingClientRect();
+     return img.naturalWidth>0 && img.currentSrc.includes("/signature/materia-") &&
+       matte.maskImage==="none" && Math.abs(img.getBoundingClientRect().width-frame.width) <= 2;
+    }) &&
+     await page.locator(".opening-cut h1").isVisible() &&
+     await page.getByRole("link",{name:"Explorar trabalhos"}).getAttribute("href")==="#estudo-em-cartaz";
+   });
+   await check("hero-project-switch","/",async()=>{for(const [n,label] of [[2,"Forma"],[3,"Atlas"],[1,"Nexo"]]){await page.getByRole("button",{name:"0"+n+" "+label,exact:true}).click();if(!await page.getByRole("link",{name:"Abrir case "+label,exact:true}).isVisible())return false;}return true;});
+   await check("menu-keyboard","/",async()=>{await page.getByRole("button",{name:"Menu",exact:true}).click();const menu=page.getByRole("dialog",{name:"Navegação"});if(!await menu.isVisible()||!await menu.getByRole("button",{name:/Fechar/}).evaluate(node=>document.activeElement===node))return false;await page.keyboard.press("Tab");if(!await menu.evaluate(node=>node.contains(document.activeElement)))return false;await page.keyboard.press("Escape");await menu.waitFor({state:"hidden"});return await page.getByRole("button",{name:"Menu",exact:true}).evaluate(node=>document.activeElement===node);});
+   await check("studio-principles","/",async()=>{for(const i of [1,2,0]){const button=page.locator(".craft-nav button").nth(i);await button.click();const caption=page.locator(".craft-caption .craft-label");await caption.waitFor({state:"visible"});if(await caption.textContent()!==["01 / Direção visual","02 / Experiência","03 / Estratégia"][i]||await button.getAttribute("aria-pressed")!=="true")return false;}return true;});
+   await check("process-development","/",async()=>{await page.getByRole("button",{name:"Desenvolvimento",exact:true}).click();return await page.locator(".process-proof").getByText("Da informação à decisão.",{exact:true}).isVisible();});
+   await check("capability-switch","/servicos",async()=>{await page.getByRole("button",{name:/Gestão de Ads/}).click();const link=page.getByRole("link",{name:"Explorar serviço",exact:true});await link.waitFor({state:"visible"});return await link.getAttribute("href")==="/servicos/anuncios";});
+   for (const [slug,key] of [["sites-institucionais","architecture"],["landing-pages","sequence"],["anuncios","signal"],["aplicativos","system"]]) {
+    await check("service-editorial-"+key,"/servicos/"+slug,async()=>{
+      const chapter=page.locator('[data-service-chapter="'+key+'"]');
+      const items=chapter.getByRole("button");
+      if(await items.count()!==3) return false;
+      const details=chapter.getByRole("status");
+      const initial=await details.textContent();
+      await items.nth(1).click();
+      if(await details.textContent()===initial || await items.nth(1).getAttribute("aria-pressed")!=="true") return false;
+      await chapter.getByText("Ver todas as etapas",{exact:true}).click();
+      return await chapter.locator("details").getAttribute("open")!==null;
+    });
+   }
+   await check("city-service-path","/criacao-de-sites-sao-jose-dos-campos",async()=>{
+    const local=page.getByRole("navigation",{name:"Soluções para sua região"});
+    return await local.getByRole("link",{name:/Landing page/}).getAttribute("href")==="/servicos/landing-pages";
+   });
+   await check("credits-navigation","/",async()=>{
+    const footer=page.getByRole("navigation",{name:"Navegação do rodapé"});
+    const link=footer.getByRole("link",{name:"Dúvidas",exact:true});
+    return await link.getAttribute("href")==="/faq"&&await page.getByRole("link",{name:/Voltar ao topo/}).getAttribute("href")==="#topo";
+   });
+   await check("service-demo-mobile","/servicos/sites-institucionais",async()=>{await page.getByRole("button",{name:"Mobile",exact:true}).click();return await page.locator(".demo-room").getAttribute("data-mode")==="2";});
+   await check("landing-demo-action","/servicos/landing-pages",async()=>{await page.getByRole("button",{name:"Ação",exact:true}).click();return await page.locator(".landing-act-2").isVisible();});
+   await check("portfolio-index-link","/portfolio",async()=>{
+    const index=page.getByRole("navigation",{name:"Índice dos projetos"});
+    await index.getByRole("link",{name:/Forma/}).click();
+    return new URL(page.url()).hash==="#case-forma" &&
+      await page.locator("#case-forma").getByRole("heading",{name:"Forma",exact:true}).isVisible();
+   });
+   await check("case-interface-switch","/portfolio/forma",async()=>{await page.getByRole("group",{name:"Escolher tela"}).getByRole("button",{name:"Detalhes",exact:true}).click();return await page.locator(".case-interface-review .concept-mode-1").isVisible();});
+   await check("case-device-switch","/portfolio/forma",async()=>{const group=page.getByRole("group",{name:"Formato da demonstração"});await group.getByRole("button",{name:"Mobile",exact:true}).click();const stage=page.locator(".case-device-mobile");if(!await stage.isVisible())return false;await group.getByRole("button",{name:"Desktop",exact:true}).click();return await page.locator(".case-device-desktop").isVisible();});
+   await check("process-scenes","/",async()=>{for(const [label,scene] of [["Imersão","discovery"],["Direção criativa","art"],["Experiência","flow"],["Desenvolvimento","engineering"],["Lançamento","quality"]]){await page.getByRole("button",{name:label,exact:true}).click();if(!await page.locator(".method-"+scene).isVisible())return false;}return true;});
+   await check("nexo-reserve","/portfolio/nexo?demo=1",async()=>{
+    await page.getByRole("button",{name:"Junho"}).click();
+    await page.getByRole("slider").press("ArrowRight");
+    return (await page.locator("output").innerText()).includes("5.838");
+   });
+   await check("atlas-dispatch","/portfolio/atlas?demo=1",async()=>{
+    await page.getByRole("button",{name:"Sul"}).click();
+    await page.getByRole("button",{name:"Confirmar chegada"}).click();
+    await page.getByRole("button",{name:"Norte"}).click();
+    await page.getByRole("button",{name:"Sul"}).click();
+    await page.getByRole("button",{name:"Reabrir rota"}).click();
+    return await page.getByText("Em trânsito",{exact:true}).isVisible();
+   });
+   await check("forma-bag","/portfolio/forma?demo=1",async()=>{
+    await page.getByRole("button",{name:"Carvalho"}).click();
+    await page.getByRole("button",{name:"Selecionar peça"}).click();
+    await page.getByRole("button",{name:"Incluir outra unidade"}).click();
+    return await page.getByText("2 ITENS NA SELEÇÃO").isVisible();
+   });
+   await check("concept-commerce","/portfolio/forma",async()=>{await page.locator(".case-interactive").getByRole("button",{name:/Selecionar peça/}).click();return await page.locator(".case-interactive").getByText("1 ITEM NA SELEÇÃO").isVisible();});
+   await check("city-directory","/atendimento",async()=>{await page.getByRole("searchbox").fill("Santos");return await page.locator(".directory").getByRole("link",{name:/Santos/}).count()===1;});
+   await check("city-directory-empty-recovery","/atendimento",async()=>{
+    await page.getByRole("searchbox").fill("cidade-inexistente-qa");
+    await page.getByRole("heading",{name:"Não encontrou sua cidade?"}).waitFor({state:"visible"});
+    await page.getByRole("button",{name:"Limpar busca"}).click();
+    return await page.locator(".directory a").count()===cities.length;
+   });
+   await check("faq-expansion","/faq",async()=>{await page.locator("main details summary").first().click();return await page.locator("main details").first().getAttribute("open")!==null;});
+   await check("diagnostico-app","/diagnostico",async()=>{await page.getByRole("button",{name:/Ainda não tenho site/}).click();await page.getByRole("button",{name:/Criar um aplicativo ou sistema/}).click();await page.getByRole("button",{name:/^Não.*apresentar/i}).click();await page.getByRole("button",{name:/^Não.*contato/i}).click();await page.getByRole("button",{name:/Posicionamento e imagem/}).click();return await page.getByRole("heading",{name:"Aplicativos",exact:true}).isVisible();});
+   await check("briefing-whitespace-validation","/contato",async()=>{await page.locator("select[name=topic]").selectOption({label:"Loja virtual"});await page.locator("textarea[name=brief]").fill("   ");await page.getByRole("button",{name:/Abrir no WhatsApp/}).click();return await page.getByRole("alert").isVisible();});
+   await check("briefing-safe-fallback","/contato",async()=>{await page.evaluate(()=>{window.open=()=>null;});await page.locator("textarea[name=brief]").fill("Teste local sem envio");await page.getByRole("button",{name:/Abrir no WhatsApp/}).click();const link=page.getByRole("link",{name:"continue por este link"});return await link.isVisible()&&(await link.getAttribute("href")).includes("Teste%20local%20sem%20envio");});
   }
   await context.close();
  }

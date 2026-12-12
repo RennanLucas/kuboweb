@@ -64,10 +64,11 @@ try{
    await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-frame-motion"));
   });
   await stateCheck("/criacao-de-sites-manaus","living-cover-pause",async()=>{
-    const beam=p.locator(".city-film__optics").first();
+    const beam=p.locator(".city-film__shot img").first();
+    await beam.scrollIntoViewIfNeeded();
     await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-playing"));
     const initial=await beam.evaluate(el=>getComputedStyle(el).transform);
-    await p.waitForFunction(value=>{const e=document.querySelector(".city-film__optics");return e&&getComputedStyle(e).transform!==value},initial);
+    await p.waitForFunction(value=>{const e=document.querySelector(".city-film__shot img");return e&&getComputedStyle(e).transform!==value},initial);
     try {
      await p.getByRole("button",{name:"Pausar movimento",exact:true}).click();
      await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-paused"));
@@ -98,6 +99,8 @@ try{
       const shot=p.locator(".city-film[data-city='"+city+"'][data-layout='"+layout+"'] svg[data-art='"+city+"']").first();
       await shot.scrollIntoViewIfNeeded();
       await shot.waitFor({state:"visible"});
+      await p.getByRole("button",{name:"Ver desenho",exact:true}).click();
+      await p.waitForFunction(()=>getComputedStyle(document.querySelector(".city-film__shot svg")).opacity==="1");
       const optics=shot.locator(".city-film__optics");
       const initial=await optics.evaluate(el=>getComputedStyle(el).transform);
       await p.waitForFunction(value=>getComputedStyle(document.querySelector(".city-film__optics")).transform!==value,initial);

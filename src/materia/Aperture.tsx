@@ -23,7 +23,7 @@ export function Aperture() {
           <div className="opening-cut__copy">
             <p className="opening-cut__eyebrow">Direção de arte & engenharia digital</p>
             <h1 id="aperture-title">O digital<br/><em>em outra escala.</em></h1>
-            <p className="opening-cut__description">Sites, landing pages, aplicativos e gestão de anúncios. Criamos a presença digital da sua marca, da primeira impressão ao primeiro contato.</p>
+            <p className="opening-cut__description">Criamos sites, landing pages e aplicativos. Da primeira ideia à campanha de anúncios, você trabalha direto com o estúdio.</p>
             <div className="opening-cut__actions">
               <a href="#contato">Iniciar um projeto <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
               <a href="#estudo-em-cartaz">Explorar trabalhos <span aria-hidden="true">↓</span></a>
@@ -40,9 +40,9 @@ export function Aperture() {
           <p>Estudos autorais do estúdio. Escolha um projeto e veja a interface em contexto.</p>
           <div className="kubo-screening__controls" role="group" aria-label="Selecionar projeto em destaque">
             {conceptMeta.map((item, index) => (
-              <button key={item.slug} type="button" aria-label={`0${index + 1} ${item.name}`}
+              <button key={item.slug} type="button"
                 aria-controls="kubo-screening-project" aria-pressed={index === active} onClick={() => setActive(index)}>
-                <span aria-hidden="true">0{index + 1}</span>{item.name}
+                <span>0{index + 1}</span> {item.name}
               </button>
             ))}
           </div>
@@ -53,7 +53,7 @@ export function Aperture() {
             <ConceptInterface project={active}/>
             <div className="kubo-screening__caption">
               <p aria-live="polite"><strong>{scene.name}</strong><span>{scene.caption}</span></p>
-              <a href={"/portfolio/" + scene.slug} aria-label={"Abrir case " + scene.name}>Explorar <span aria-hidden="true">↗</span></a>
+              <a href={"/portfolio/" + scene.slug}>Abrir case {scene.name}</a>
             </div>
           </div>
         </div>

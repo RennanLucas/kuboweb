@@ -163,6 +163,25 @@ try {
    await check("case-interface-switch","/portfolio/forma",async()=>{await page.getByRole("group",{name:"Escolher tela"}).getByRole("button",{name:"Detalhes",exact:true}).click();return await page.locator(".case-interface-review .concept-mode-1").isVisible();});
    await check("case-device-switch","/portfolio/forma",async()=>{const group=page.getByRole("group",{name:"Formato da demonstração"});await group.getByRole("button",{name:"Mobile",exact:true}).click();const stage=page.locator(".case-device-mobile");if(!await stage.isVisible())return false;await group.getByRole("button",{name:"Desktop",exact:true}).click();return await page.locator(".case-device-desktop").isVisible();});
    await check("process-scenes","/",async()=>{for(const [label,scene] of [["Imersão","discovery"],["Direção criativa","art"],["Experiência","flow"],["Desenvolvimento","engineering"],["Lançamento","quality"]]){await page.getByRole("button",{name:label,exact:true}).click();if(!await page.locator(".method-"+scene).isVisible())return false;}return true;});
+   await check("nexo-reserve","/portfolio/nexo?demo=1",async()=>{
+    await page.getByRole("button",{name:"Junho"}).click();
+    await page.getByRole("slider").press("ArrowRight");
+    return (await page.locator("output").innerText()).includes("5.838");
+   });
+   await check("atlas-dispatch","/portfolio/atlas?demo=1",async()=>{
+    await page.getByRole("button",{name:"Sul"}).click();
+    await page.getByRole("button",{name:"Confirmar chegada"}).click();
+    await page.getByRole("button",{name:"Norte"}).click();
+    await page.getByRole("button",{name:"Sul"}).click();
+    await page.getByRole("button",{name:"Reabrir rota"}).click();
+    return await page.getByText("Em trânsito",{exact:true}).isVisible();
+   });
+   await check("forma-bag","/portfolio/forma?demo=1",async()=>{
+    await page.getByRole("button",{name:"Carvalho"}).click();
+    await page.getByRole("button",{name:"Selecionar peça"}).click();
+    await page.getByRole("button",{name:"Incluir outra unidade"}).click();
+    return await page.getByText("2 ITENS NA SELEÇÃO").isVisible();
+   });
    await check("concept-commerce","/portfolio/forma",async()=>{await page.locator(".case-interactive").getByRole("button",{name:/Selecionar peça/}).click();return await page.locator(".case-interactive").getByText("1 ITEM NA SELEÇÃO").isVisible();});
    await check("city-directory","/atendimento",async()=>{await page.getByRole("searchbox").fill("Santos");return await page.locator(".directory").getByRole("link",{name:/Santos/}).count()===1;});
    await check("city-directory-empty-recovery","/atendimento",async()=>{

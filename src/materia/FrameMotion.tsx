@@ -4,7 +4,7 @@ import "./frame-motion.css";
 const frames = [
   ".opening-cut", ".kubo-screening", ".capability-console", ".new-portfolio-item",
   ".case-campaign-plate", ".service-chapter", ".edition-cover", ".commercial-spread",
-  ".care-timeline", ".quiz", ".closing-cut", ".spread", ".capability-head", ".portfolio-catalogue", ".director-contact", ".city-film__opening", ".kubo-orbit",
+  ".care-timeline", ".quiz", ".closing-cut", ".spread", ".capability-head", ".portfolio-catalogue", ".director-contact", ".city-film__opening", ".city-film__shot", ".kubo-orbit",
 ].join(",");
 
 export function FrameMotion({route}:{route:string}) {
@@ -58,7 +58,7 @@ export function FrameMotion({route}:{route:string}) {
           else active.delete(scene);
         }
         queue();
-      },{rootMargin:"15% 0px"});
+      },{rootMargin:"0px"});
       root.dataset.frameMotion="on";
       for(const scene of scenes){scene.dataset.frame="true";visible.observe(scene);}
       window.addEventListener("scroll",queue,{passive:true});

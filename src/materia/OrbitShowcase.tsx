@@ -42,17 +42,17 @@ export function OrbitShowcase() {
       <p>Da forma como sua marca aparece ao jeito como as pessoas usam seu produto. Escolha uma frente para ver o que a Kubo constrói.</p>
     </div>
     <div className="kubo-orbit__plate" aria-hidden="true" style={{"--kubo-orbit-tint":current.tint} as CSSProperties}>
-      <div className="kubo-orbit__diagnostic"><span>SISTEMA / 04</span><span>PROJEÇÃO 03—A</span></div>
+      <div className="kubo-orbit__diagnostic"><span>SISTEMA / 04</span><span>0{active+1} / {current.name}</span></div>
       <div className="kubo-orbit__field">
         <div className="kubo-orbit__rail"/>
-        <div className="kubo-orbit__object"><Sculpture/></div>
+        <div className="kubo-orbit__object" style={{rotate:(active*90)+"deg"}}><Sculpture/></div>
         <div className="kubo-orbit__axis">
           <div className="kubo-orbit__spin">
-            {fields.map((field,index)=><div key={field.name} className="kubo-orbit__satellite" data-lit={active===index} style={{"--kubo-orbit-angle":`${70+index*90}deg`,"--kubo-orbit-tint":field.tint} as CSSProperties}><Glyph path={field.icon}/><span><small>ÓRBITA / 0{index+1}</small><strong>{field.name}</strong></span></div>)}
+            {fields.map((field,index)=><div key={field.name} className="kubo-orbit__satellite" data-lit={active===index} style={{"--kubo-orbit-angle":`${70+index*90}deg`,"--kubo-orbit-tint":field.tint} as CSSProperties}><Glyph path={field.icon}/></div>)}
           </div>
         </div>
       </div>
-      <div className="kubo-orbit__coordinate"><span>41° / PLANO DE LUZ</span><span>ARTE VETORIAL · KUBO WEB</span></div>
+      <div className="kubo-orbit__coordinate"><span>ÓRBITA KUBO</span><span>{["ARQUITETURA","CONVERSÃO","AQUISIÇÃO","INTERFACE"][active]}</span></div>
     </div>
     <div className="kubo-orbit__console">
       <div className="kubo-orbit__selectors" role="group" aria-label="Frentes da Órbita">

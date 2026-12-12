@@ -191,7 +191,6 @@
  @keyframes method-cut{from{opacity:.3;clip-path:inset(5% 0 0 0);transform:translateY(8px)}to{opacity:1;clip-path:inset(0);transform:none}}
 }
 @media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
  ::view-transition-old(root){animation-duration:160ms}
  ::view-transition-new(root){animation-duration:260ms}
 }

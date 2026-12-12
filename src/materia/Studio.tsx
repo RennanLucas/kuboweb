@@ -8,7 +8,8 @@ import { CommerceStage, CareTimeline } from "./CommerceStage";
 import "./chapters.css";
 import { CaseGallery } from "./CaseGallery";
 import { CaseCampaignArt } from "./CaseCampaignArt";
-import { EditorialPlate } from "./EditorialPlate";
+import { ProjectDemo } from "./Projects";
+import "./projects.css";
 import { Edition } from "./Edition";
 import { ConceptInterface } from "./ConceptInterface";
 import { ProjectScene, ServiceSpread, ServiceScene } from "./Campaigns";
@@ -34,6 +35,7 @@ import "./director-cut.css";
 import "./portfolio-edition.css";
 import "./cinematic-overhaul.css";
 import "./cinema.css";
+import "./exhibition.css";
 const wa = "https://wa.me/5511932197334";
 const contactTopics = [...S.map(s => s[0]), "Loja virtual", "Manutenção"];
 const email = "contato.kuboweb@gmail.com";
@@ -137,7 +139,7 @@ function Header() {
           <button type="button" ref={closeButton} onClick={closeMenu}>Fechar ×</button>
         </div>
         <aside aria-hidden="true" className="menu-aperture">
-          <div className="menu-concept" key={active}><div className="menu-scene-label">KUBO WEB / 0{active+1}</div><EditorialPlate kind={active === 1 ? "local" : active === 4 ? "guide" : "studio"}/><p>{menuNotes[active]}</p></div>
+          <div className="menu-concept" key={active}><div className="menu-scene-label">KUBO WEB / 0{active+1}</div><img alt="" src={"/materia/cinema/"+["estudio","forma","instrumento","serra","atlas","rios"][active]+".webp"}/><p>{menuNotes[active]}</p></div>
         </aside>
         <nav>
           {[
@@ -201,7 +203,7 @@ function Services({page=false}:{page?:boolean}) {
  const service=S[active], Title=page?"h1":"h2";
  const tags=[["Direção de arte","Sites responsivos","SEO técnico"],["Oferta e copy","Conversão","Integrações"],["Pesquisa e mídia","Mensuração","Otimização"],["Produto digital","Sistemas sob medida","Interfaces"]];
  return <section id="servicos" className={"capability-theatre "+(page?"capability-page":"")} aria-labelledby="capability-heading">
-  <div className="capability-head"><SceneAtmosphere tone="metal"/><div><small>02 / CAPACIDADES DO ESTÚDIO</small><Title id="capability-heading">Estratégia.<br/> Design. <em>Tecnologia.</em></Title></div><p>Da primeira impressão ao produto que as pessoas usam. Explore as possibilidades e veja como cada solução funciona.</p></div>
+  <div className="capability-head"><SceneAtmosphere tone="metal"/><div><small>02 / CAPACIDADES DO ESTÚDIO</small><Title id="capability-heading">Do primeiro clique<br/> <em>ao produto.</em></Title></div><p>Da primeira impressão ao produto que as pessoas usam. Explore as possibilidades e veja como cada solução funciona.</p></div>
   <div className="capability-console">
    <div className="capability-index" role="group" aria-label="Escolher especialidade">{S.map((s,n)=><button type="button" key={s[1]} aria-pressed={active===n} onClick={()=>select(n)}><span className="cap-number">0{n+1}</span><span className="cap-label">{s[0]}<small>{s[2]}</small></span><A/></button>)}</div>
    <div className={"capability-stage cap-scene-"+active} key={service[1]}>
@@ -303,7 +305,7 @@ function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) 
       <div className="closing-cut">
         <SceneAtmosphere tone="green"/>
         <img className="closing-cut__matte" src="/signature/materia-720.webp" width={720} height={406} loading="lazy" decoding="async" alt="" />
-        <div className="closing-cut__line"><span>ENCERRAMENTO</span><span>ESTÚDIO DIGITAL / PRAIA GRANDE</span></div>
+        <div className="closing-cut__line"><span>KUBO WEB / BRASIL</span><span>ESTÚDIO DIGITAL / PRAIA GRANDE</span></div>
         <div className="closing-cut__mark" aria-hidden="true"><Mark /><img src="/signature/word.svg" alt="" /></div>
         <div className="closing-cut__tail"><span>Direção de arte · Engenharia digital</span><a href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a></div>
       </div>
@@ -319,7 +321,7 @@ function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) 
 function ContactIntro() {
  return <section id="contato" className="director-contact pad" aria-labelledby="contact-heading">
   <SceneAtmosphere tone="metal" still="estudio"/>
-  <div className="contact-main"><div className="contact-intro"><small>05 / INICIE UM PROJETO</small><h1 id="contact-heading">O próximo <em>grande passo.</em></h1><p>Conte o que você quer construir. Vamos organizar o objetivo, o escopo e a proposta.</p><div className="contact-direct"><a href={wa}>Conversar no WhatsApp <A/></a><a href={"mailto:"+email}>{email} <A/></a></div></div><div className="contact-form-panel"><div className="form-panel-head"><span>BRIEFING / 01</span><span>VAMOS CONVERSAR</span></div><BriefForm/></div></div>
+  <div className="contact-main"><div className="contact-intro"><small>05 / INICIE UM PROJETO</small><h1 id="contact-heading">O que vamos <em>construir?</em></h1><p>Conte a ideia em poucas linhas. Você pode revisar a mensagem antes de enviar pelo WhatsApp.</p><div className="contact-direct"><a href={wa}>Conversar no WhatsApp <A/></a><a href={"mailto:"+email}>{email} <A/></a></div></div><div className="contact-form-panel"><div className="form-panel-head"><span>BRIEFING / 01</span><span>VAMOS CONVERSAR</span></div><BriefForm/></div></div>
   <div className="contact-index"><div><small>01 / BRIEFING</small><h2>Uma ideia.</h2><p>Um objetivo, uma referência, uma dúvida. Não precisa ter tudo definido.</p></div><div><small>02 / DIREÇÃO</small><h2>Uma proposta.</h2><p>Conversamos sobre entregas, prazos e investimento antes de começar.</p></div><div><small>03 / DIAGNÓSTICO</small><h2>Qual solução?</h2><a className="under" href="/diagnostico">Encontrar o serviço ideal <A/></a></div></div>
  </section>;
 }
@@ -379,7 +381,7 @@ function Case({ n }: { n: number }) {
           </div>
         </div>
         <div className="prototype-heading"><small>EXPERIÊNCIA INTERATIVA / ESTUDO AUTORAL</small><h2>Experimente <em>o conceito.</em></h2><a className="under" href={"/portfolio/"+w[1]+"?demo=1"} target="_blank" rel="noopener noreferrer">Abrir demonstração em outra aba <A/></a></div>
-        <div className="case-interactive"><ConceptInterface project={n} interactive/><p>Protótipo demonstrativo. Nenhum dado real é processado.</p></div>
+        <div className="case-interactive"><ProjectDemo project={n}/></div>
         <a
           className="line next"
           href={"/portfolio/" + W[(n + 1) % W.length][1]}
@@ -604,29 +606,6 @@ export default function Studio({ path }: { path: string }) {
     );
     if (fine.matches) {
       document
-        .querySelectorAll<HTMLElement>(
-          ".start,.spread-link,.atelier-title a,footer form button",
-        )
-        .forEach((el) => {
-          el.addEventListener(
-            "pointermove",
-            (e) => {
-              const b = el.getBoundingClientRect();
-              el.style.translate =
-                (e.clientX - b.left - b.width / 2) * 0.11 +
-                "px " +
-                (e.clientY - b.top - b.height / 2) * 0.17 +
-                "px";
-            },
-            opts,
-          );
-          el.addEventListener(
-            "pointerleave",
-            () => (el.style.translate = ""),
-            opts,
-          );
-        });
-      document
         .querySelectorAll<HTMLElement>(".campaign-title a")
         .forEach((el) => {
           el.addEventListener(
@@ -644,7 +623,7 @@ export default function Studio({ path }: { path: string }) {
   }, [path]);
   if (j >= 0 && new URLSearchParams(location.search).has("demo"))
     return (
-      <div className="kw demo"><SEO title={W[j][0] + " — Demonstração"} description="Protótipo conceitual da Kubo Web." path={u} noindex/><a className="demo-return" href={u}>← Voltar ao case {W[j][0]}</a><div className="case-interactive"><ConceptInterface project={j} interactive/></div></div>
+      <div className="kw demo"><SEO title={W[j][0] + " — Demonstração"} description="Protótipo conceitual da Kubo Web." path={u} noindex/><a className="demo-return" href={u}>← Voltar ao case {W[j][0]}</a><main className="case-interactive"><h1 className="sr-only">{W[j][0]} — Estudo conceitual</h1><ProjectDemo project={j}/></main></div>
     );
   return (
     <div className={"kw " + (home ? "front" : "inside")} id="topo">

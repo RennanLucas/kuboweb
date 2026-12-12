@@ -3,7 +3,6 @@
 @media(prefers-reduced-motion:no-preference){
  .kw[data-frame-motion] .kw-film-rail{display:block}
  .kw[data-frame-motion] .opening-cut__matte{translate:0 calc(var(--kw-depth,0px) * .72);scale:1.075}
- .kw[data-frame-motion] .opening-cut__copy{translate:0 calc(var(--kw-depth,0px) * -.24)}
  .kw[data-frame-motion] .edition-cover .cinema-plate{translate:calc(var(--kw-depth,0px) * .45) calc(var(--kw-depth,0px) * -.43);scale:1.035}
  .kw[data-frame-motion] .case-plate-view,.kw[data-frame-motion] .service-chapter__image{overflow:hidden}
  .kw[data-frame-motion] .case-campaign-plate .case-plate-media{translate:0 calc(var(--kw-depth,0px) * .62);scale:1.12}
@@ -27,11 +26,6 @@
  .kw[data-frame-motion] [data-frame-exposed].care-timeline ol,.kw[data-frame-motion] [data-frame-exposed].quiz .quiz-chapters{
   animation:kw-editorial-cut 760ms cubic-bezier(.16,1,.3,1) both;
  }
- .kw[data-frame-motion] .new-portfolio-item[data-frame-exposed] .new-work-info h3,
- .kw[data-frame-motion] .service-chapter[data-frame-exposed] .service-chapter__copy h2{
-  animation:kw-title-arrival 820ms cubic-bezier(.12,1,.3,1) both;
- }
- @keyframes kw-title-arrival{from{translate:-16px 0;opacity:.82}to{translate:0 0;opacity:1}}
- @keyframes kw-editorial-cut{from{translate:0 16px;opacity:.76}to{translate:0 0;opacity:1}}
+ @keyframes kw-editorial-cut{from{opacity:.76}to{opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){.kw-film-rail{display:none!important}}

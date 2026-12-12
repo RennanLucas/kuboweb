@@ -48,7 +48,7 @@ export function ProjectScene({ n, detail = false }: { n: number; detail?: boolea
       <Title>{work[0]}</Title>
       <p>{work[3]}</p>
       <a href={detail ? "/portfolio" : "/portfolio/"+work[1]}>{detail ? "← Projetos" : "Abrir o case ↗"}</a>
-      {detail && <div><a className="case-interface-link" href="#telas-do-conceito">Ver a interface <span aria-hidden="true">↓</span></a></div>}
+      {detail && <div><a className="case-interface-link" href="#telas-do-conceito">Ver a interface <span aria-hidden="true">↓</span></a><a className="try-demo" href={"/portfolio/"+work[1]+"?demo=1"}>Testar {work[0]} ↗</a></div>}
     </div>
     <div className="project-exhibit-stage case-campaign-stage">
       <CaseCampaignArt project={n} priority={detail}/>

@@ -113,22 +113,35 @@ try {
     return await orbit.locator(".kubo-orbit__spin").evaluate(el=>getComputedStyle(el).animationName==="none") &&
       await orbit.getByRole("link",{name:"Explorar Aplicativos"}).getAttribute("href")==="/servicos/aplicativos";
    });
-   await check("opening-artwork-and-links","/",async()=>{
-    const artwork=page.locator("img.opening-cut__matte");
-    await artwork.evaluate(img=>img.decode());
-    return await artwork.evaluate(img=> {
-     const matte=getComputedStyle(img);
-     const frame=img.closest(".opening-cut").getBoundingClientRect();
-     return img.naturalWidth>0 && img.currentSrc.includes("/signature/editorial-") &&
-       matte.maskImage==="none" && Math.abs(img.getBoundingClientRect().width-frame.width) <= 2;
-    }) &&
-     await page.locator(".opening-cut h1").isVisible() &&
-     await page.getByRole("link",{name:"Explorar trabalhos"}).getAttribute("href")==="#estudo-em-cartaz";
+   await check("homepage-editorial-composition","/",async()=>{
+    const intro=page.locator(".taste-intro");
+    const cta=intro.getByRole("link",{name:"Ver projetos em ação",exact:true});
+    await cta.click();
+    const frame=intro.locator("figure[data-project='nexo']");
+    return new URL(page.url()).hash==="#estudo-em-cartaz" && await intro.locator("h1").isVisible() &&
+      await frame.isVisible() && await frame.getByRole("button",{name:"Planejamento",exact:true}).isVisible();
    });
-   await check("hero-project-switch","/",async()=>{for(const [n,label] of [[2,"Forma"],[3,"Atlas"],[1,"Nexo"]]){await page.getByRole("button",{name:"0"+n+" "+label,exact:true}).click();if(!await page.getByRole("link",{name:"Abrir case "+label,exact:true}).isVisible())return false;}return true;});
+   await check("hero-project-switch","/",async()=>{
+    const selector=page.getByRole("group",{name:"Selecionar projeto em destaque"});
+    for(const label of ["Forma","Atlas","Nexo"]){
+     const b=selector.getByRole("button",{name:label,exact:true});
+     await b.click();
+     if(await b.getAttribute("aria-pressed")!=="true"||!await page.getByRole("link",{name:"Abrir case "+label,exact:true}).isVisible())return false;
+    }
+    const frame=page.locator("#taste-demo");
+    await frame.getByRole("button",{name:"Planejamento",exact:true}).click();
+    return await frame.locator(".concept-mode-2").isVisible();
+   });
+   await check("homepage-service-links-and-faq","/",async()=>{
+    const overview=page.locator(".taste-capabilities");
+    if(await overview.getByRole("link",{name:"Explorar serviço"}).count()!==4)return false;
+    const first=page.locator(".taste-questions details").first();
+    await first.locator("summary").click();
+    return await first.getAttribute("open")!==null;
+   });
    await check("menu-keyboard","/",async()=>{await page.getByRole("button",{name:"Menu",exact:true}).click();const menu=page.getByRole("dialog",{name:"Navegação"});if(!await menu.isVisible()||!await menu.getByRole("button",{name:/Fechar/}).evaluate(node=>document.activeElement===node))return false;await page.keyboard.press("Tab");if(!await menu.evaluate(node=>node.contains(document.activeElement)))return false;await page.keyboard.press("Escape");await menu.waitFor({state:"hidden"});return await page.getByRole("button",{name:"Menu",exact:true}).evaluate(node=>document.activeElement===node);});
-   await check("studio-principles","/",async()=>{for(const i of [1,2,0]){const button=page.locator(".craft-nav button").nth(i);await button.click();const caption=page.locator(".craft-caption .craft-label");await caption.waitFor({state:"visible"});if(await caption.textContent()!==["01 / Direção visual","02 / Experiência","03 / Estratégia"][i]||await button.getAttribute("aria-pressed")!=="true")return false;}return true;});
-   await check("process-development","/",async()=>{await page.getByRole("button",{name:"Desenvolvimento",exact:true}).click();return await page.locator(".process-proof").getByText("Da informação à decisão.",{exact:true}).isVisible();});
+   await check("studio-principles","/sobre",async()=>{for(const i of [1,2,0]){const button=page.locator(".craft-nav button").nth(i);await button.click();const caption=page.locator(".craft-caption .craft-label");await caption.waitFor({state:"visible"});if(await caption.textContent()!==["01 / Direção visual","02 / Experiência","03 / Estratégia"][i]||await button.getAttribute("aria-pressed")!=="true")return false;}return true;});
+   await check("process-development","/sobre",async()=>{await page.getByRole("button",{name:"Desenvolvimento",exact:true}).click();return await page.locator(".process-proof").getByText("Da informação à decisão.",{exact:true}).isVisible();});
    await check("capability-switch","/servicos",async()=>{await page.getByRole("button",{name:/Gestão de Ads/}).click();const link=page.getByRole("link",{name:"Explorar serviço",exact:true});await link.waitFor({state:"visible"});return await link.getAttribute("href")==="/servicos/anuncios";});
    for (const [slug,key] of [["sites-institucionais","architecture"],["landing-pages","sequence"],["anuncios","signal"],["aplicativos","system"]]) {
     await check("service-editorial-"+key,"/servicos/"+slug,async()=>{

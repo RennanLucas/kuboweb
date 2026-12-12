@@ -49,7 +49,7 @@ try{
     results.interactiveStates.push({route,viewport:label,state,screenshot:filename});
    }catch(e){results.errors.push({route,viewport:label,state,message:String(e)})}
   };
-  await stateCheck("/portfolio/atlas","scroll-art-depth",async()=>{
+  await stateCheck("/portfolio/forma","scroll-art-depth",async()=>{
    const art=p.locator(".case-campaign-plate").first();
    await art.scrollIntoViewIfNeeded();
    await p.waitForFunction(()=>document.querySelector(".case-campaign-plate")?.style.getPropertyValue("--kw-depth"));
@@ -63,20 +63,11 @@ try{
    }finally{await p.emulateMedia({reducedMotion:"no-preference"});}
    await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-frame-motion"));
   });
-  await stateCheck("/contato","contact-idle-light",async()=>{
-    const beam=p.locator(".director-contact .cine-atmosphere__beam").first();
-    await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-playing"));
-    if(await beam.evaluate(el=>getComputedStyle(el).animationName)!=="cine-lit")throw Error("Contact is missing the ambient beam");
-    const initial=await beam.evaluate(el=>getComputedStyle(el).transform);
-    await p.waitForFunction(value=>{const e=document.querySelector(".director-contact .cine-atmosphere__beam");return e&&getComputedStyle(e).transform!==value},initial);
-    try {
-      await p.getByRole("button",{name:"Pausar movimento",exact:true}).click();
-      await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-paused"));
-      if(await beam.evaluate(el=>getComputedStyle(el).animationName)!=="none")throw Error("Contact beam kept playing");
-    } finally {
-      if(await p.getByRole("button",{name:"Retomar movimento",exact:true}).count())await p.getByRole("button",{name:"Retomar movimento",exact:true}).click();
-      await p.evaluate(()=>localStorage.removeItem("kubo-motion"));
-    }
+  await stateCheck("/contato","contact-briefing-entry",async()=>{
+    await p.getByRole("heading",{level:1}).waitFor({state:"visible"});
+    const draft=p.locator("textarea[name=brief]");
+    await draft.fill("Exemplo para inspeção visual.");
+    if(await draft.inputValue()!=="Exemplo para inspeção visual.")throw Error("Briefing input is not reachable");
   });
   for (const [city, layout] of [["sao-jose-dos-campos","tower"],["curitiba","folio"],["brasilia","stage"],["recife","spread"],["santos","ribbon"],["manaus","index"]]) {
     await stateCheck("/criacao-de-sites-"+city,"city-"+city+"-"+layout,async()=>{
@@ -111,13 +102,13 @@ try{
       await p.evaluate(()=>localStorage.removeItem("kubo-motion"));
     }
   });
-  await stateCheck("/","process-art",async()=>{await p.getByRole("button",{name:"Direção criativa",exact:true}).click()});
-  await stateCheck("/","process-quality",async()=>{await p.getByRole("button",{name:"Lançamento",exact:true}).click()});
-  await stateCheck("/","principles",async()=>{await p.locator(".craft-nav button").nth(1).click()});
+  await stateCheck("/sobre","process-art",async()=>{await p.getByRole("button",{name:"Direção criativa",exact:true}).click()});
+  await stateCheck("/sobre","process-quality",async()=>{await p.getByRole("button",{name:"Lançamento",exact:true}).click()});
+  await stateCheck("/sobre","principles",async()=>{await p.locator(".craft-nav button").nth(1).click()});
   await stateCheck("/portfolio/forma","case-mobile",async()=>{await p.getByRole("group",{name:"Formato da demonstração"}).getByRole("button",{name:"Mobile",exact:true}).click()});
   await stateCheck("/servicos","ads",async()=>{await p.getByRole("button",{name:/Gestão de Ads/}).click()});
   if(label==="mobile")await stateCheck("/","menu-open",async()=>{await p.getByRole("button",{name:"Menu",exact:true}).click()});
-  await stateCheck("/","opening-forma",async()=>{await p.getByRole("button",{name:"02 Forma",exact:true}).click();await p.getByRole("link",{name:"Abrir case Forma",exact:true}).waitFor({state:"visible"});await p.locator("img.opening-cut__matte").evaluate(img=>img.decode());});
+  await stateCheck("/","opening-forma",async()=>{await p.getByRole("button",{name:"Forma",exact:true}).click();await p.getByRole("link",{name:"Abrir case Forma",exact:true}).waitFor({state:"visible"});await p.locator("#taste-demo").getByRole("button",{name:"Selecionar peça",exact:false}).click();});
   await stateCheck("/servicos/sites-institucionais","editorial-architecture",async()=>{await p.locator("[data-service-chapter] button").nth(1).click();});
   await stateCheck("/servicos/landing-pages","editorial-sequence",async()=>{await p.locator("[data-service-chapter] button").nth(2).click();});
   await stateCheck("/servicos/anuncios","editorial-signal",async()=>{await p.locator("[data-service-chapter] button").nth(1).click();});
@@ -127,7 +118,7 @@ try{
   await stateCheck("/atendimento","directory-empty",async()=>{await p.getByRole("searchbox").fill("cidade-inexistente-qa");await p.getByRole("heading",{name:"Não encontrou sua cidade?"}).waitFor({state:"visible"});});
   await stateCheck("/faq","faq-expanded",async()=>{await p.locator("main summary").first().click();});
   await stateCheck("/contato","briefing-validation",async()=>{await p.locator("textarea[name=brief]").fill("   ");await p.getByRole("button",{name:/Abrir no WhatsApp/}).click();await p.getByRole("alert").waitFor({state:"visible"});});
-  await stateCheck("/","opening-atlas",async()=>{await p.getByRole("button",{name:"03 Atlas",exact:true}).click();await p.getByRole("link",{name:"Abrir case Atlas",exact:true}).waitFor({state:"visible"});});
+  await stateCheck("/","opening-atlas",async()=>{await p.getByRole("button",{name:"Atlas",exact:true}).click();await p.getByRole("link",{name:"Abrir case Atlas",exact:true}).waitFor({state:"visible"});});
 
   await ctx.close();
   if(video){const from=await video.path();const file=out+"/navigation-"+label+".webm";await rename(from,file);results.recordings.push(file)}

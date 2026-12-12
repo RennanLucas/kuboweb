@@ -1,6 +1,4 @@
-import { OrbitShowcase } from "./OrbitShowcase";
 import { CityEdition } from "./CityEdition";
-import { SceneAtmosphere } from "./SceneAtmosphere";
 import { FrameMotion } from "./FrameMotion";
 import { Worktable } from "./Worktable";
 import { ServiceChapters } from "./ServiceChapters";
@@ -10,10 +8,10 @@ import { CaseGallery } from "./CaseGallery";
 import { CaseCampaignArt } from "./CaseCampaignArt";
 import { ProjectDemo } from "./Projects";
 import "./projects.css";
-import { Edition } from "./Edition";
+import { TasteMast } from "./TasteMast";
 import { ConceptInterface } from "./ConceptInterface";
-import { ProjectScene, ServiceSpread, ServiceScene } from "./Campaigns";
-import { Aperture } from "./Aperture";
+import { ServiceScene } from "./Campaigns";
+import { TasteHome } from "./TasteHome";
 import { Mark } from "./Mark";
 import { useRef, useState, useEffect, useId } from "react";
 import { services as S, cases as W } from "./content";
@@ -37,6 +35,8 @@ import "./cinematic-overhaul.css";
 import "./cinema.css";
 import "./exhibition.css";
 import "./taste-editorial.css";
+import "./taste-home.css";
+import "./taste-interior.css";
 const wa = "https://wa.me/5511932197334";
 const contactTopics = [...S.map(s => s[0]), "Loja virtual", "Manutenção"];
 const email = "contato.kuboweb@gmail.com";
@@ -173,50 +173,24 @@ function Header() {
     </>
   );
 }
-function Manifest() {
-  return (
-    <section className="pad manifest" id="estudio">
-      <aside className="manifest-relief" aria-hidden="true">
-        <div className="relief-print"><span>Design</span><em>com intenção.</em></div>
-        <i/><i/><i/>
-      </aside>
-      <small>
-        <i />
-        Praia Grande · SP
-      </small>
-      <div>
-        <h2>
-          Da primeira impressão <em>ao primeiro contato.</em>
-        </h2>
-        <p>
-          Criamos a página que apresenta sua oferta, o aplicativo que resolve
-          uma tarefa e a campanha que leva as pessoas até você.
-        </p>
-        <a href="/sobre" className="under">
-          Conheça o estúdio <A />
-        </a>
-      </div>
-    </section>
-  );
-}
-function Services({page=false}:{page?:boolean}) {
+function Services() {
  const [active,select]=useState(0);
- const service=S[active], Title=page?"h1":"h2", Detail=page?"h2":"h3";
- const tags=[["Direção de arte","Sites responsivos","SEO técnico"],["Oferta e copy","Conversão","Integrações"],["Pesquisa e mídia","Mensuração","Otimização"],["Produto digital","Sistemas sob medida","Interfaces"]];
- return <section id="servicos" className={"capability-theatre "+(page?"capability-page":"")} aria-labelledby="capability-heading">
-  <div className="capability-head"><SceneAtmosphere tone="metal"/><div><small>02 / CAPACIDADES DO ESTÚDIO</small><Title id="capability-heading">Qual é o seu <em>próximo projeto?</em></Title></div><p>Compare o que entra em cada serviço: um site para sua empresa, uma página de campanha, gestão de anúncios ou um aplicativo.</p></div>
-  <div className="capability-console">
-   <div className="capability-index" role="group" aria-label="Escolher especialidade">{S.map((s,n)=><button type="button" key={s[1]} aria-pressed={active===n} onClick={()=>select(n)}><span className="cap-number">0{n+1}</span><span className="cap-label">{s[0]}<small>{s[2]}</small></span><A/></button>)}</div>
-   <div className={"capability-stage cap-scene-"+active} key={service[1]}>
-    <div className="capability-stage-head"><span>EXPERIÊNCIA / 0{active+1}</span><span>DEMONSTRAÇÃO CONCEITUAL</span></div>
-    <ServiceScene n={active}/>
-    <div className="capability-detail"><div><Detail>{service[3]}</Detail><p>{service[4]}</p><ul>{tags[active].map(tag=><li key={tag}>{tag}</li>)}</ul></div><a className="director-button" href={"/servicos/"+service[1]}>Explorar serviço <A/></a></div>
+ const s=S[active];
+ return <TasteMast label="Serviços do estúdio" title="O que você quer colocar no ar?" copy="Compare quatro caminhos, teste as demonstrações e veja qual solução faz mais sentido agora.">
+   <div className="services-preview">
+    <div className="services-preview__tabs" role="group" aria-label="Escolher especialidade">{S.map((item,n)=><button type="button" key={item[1]} aria-pressed={active===n} onClick={()=>select(n)}>{item[0]}</button>)}</div>
+    <div key={s[1]} className="services-preview__body">
+      <div className="services-preview__copy"><p>{s[2]}</p><h2>{s[3]}</h2><p>{s[4]}</p><a className="taste-link" href={"/servicos/"+s[1]}>Explorar serviço <A/></a></div>
+      <ServiceScene n={active}/>
+    </div>
    </div>
-  </div>
- </section>;
+ </TasteMast>;
 }
 function HomeProjects(){
- return <section id="projetos" className="home-work pad new-portfolio"><div className="home-work-head"><div><small>03 / ESTUDOS AUTORAIS</small><h2>Três formas de <em>resolver um problema.</em></h2></div><div><p>Veja como trabalhamos em um painel financeiro, uma loja de objetos e um sistema de operações. São estudos conceituais, não trabalhos de clientes.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div><div className="new-portfolio-list">{W.map((w,n)=><article key={w[1]} id={"case-" + w[1]} className={"new-portfolio-item new-work-"+n}><div className="new-work-info"><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3><p>{w[3]}</p><a href={"/portfolio/"+w[1]} className="under">Explorar case <A/></a></div><div className={"new-work-preview work-plate-" + n}><CaseCampaignArt project={n}/></div></article>)}</div></section>
+ return <section id="projetos" className="taste-project-list" aria-label="Estudos de portfólio">{W.map((w,n)=><article key={w[1]} id={"case-"+w[1]} className={"taste-project-row taste-project-row-"+n}>
+  <div className="taste-project-row__copy"><p>{w[2]}</p><h2>{w[0]}</h2><p>{w[4]}</p><a className="taste-link" href={"/portfolio/"+w[1]}>Explorar case <A/></a></div>
+  <div className="taste-project-row__proof">{n===1?<CaseCampaignArt project={n}/>:<ConceptInterface project={n}/>}</div>
+ </article>)}</section>;
 }
 const criteriaDetails = [
   { title:"Forma", label:"01 / Direção visual", description:"Partimos da identidade, da voz e das escolhas de cada marca." },
@@ -319,19 +293,23 @@ function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) 
   );
 }
 function ContactIntro() {
- return <section id="contato" className="director-contact pad" aria-labelledby="contact-heading">
-  <SceneAtmosphere tone="metal"/>
-  <div className="contact-main"><div className="contact-intro"><small>05 / INICIE UM PROJETO</small><h1 id="contact-heading">Conte o que você <em>quer resolver.</em></h1><p>Diga o que você quer lançar ou melhorar. O formulário prepara uma mensagem que você revisa antes de enviar pelo WhatsApp.</p><div className="contact-direct"><a href={wa}>Conversar no WhatsApp <A/></a><a href={"mailto:"+email}>{email} <A/></a></div></div><div className="contact-form-panel"><div className="form-panel-head"><span>BRIEFING / 01</span><span>VAMOS CONVERSAR</span></div><BriefForm/></div></div>
-  <div className="contact-index"><div><small>01 / BRIEFING</small><h2>Uma ideia.</h2><p>Um objetivo, uma referência, uma dúvida. Não precisa ter tudo definido.</p></div><div><small>02 / DIREÇÃO</small><h2>Uma proposta.</h2><p>Conversamos sobre entregas, prazos e investimento antes de começar.</p></div><div><small>03 / DIAGNÓSTICO</small><h2>Qual solução?</h2><a className="under" href="/diagnostico">Encontrar o serviço ideal <A/></a></div></div>
- </section>;
+ return <>
+  <TasteMast id="contact-heading" label="Contato" title="Conte o que você quer resolver." copy="O formulário prepara uma mensagem. Você revisa o texto antes de enviar pelo WhatsApp." tone="ink"/>
+  <section id="contato" className="taste-contact-layout" aria-label="Canais e formulário de contato">
+   <div><h2>Fale direto com o estúdio.</h2><p>Não precisa chegar com tudo definido. Uma ideia, uma dúvida ou um site pra melhorar já é um começo.</p><div className="contact-direct"><a href={wa}>Conversar no WhatsApp <A/></a><a href={"mailto:"+email}>{email} <A/></a></div><a className="taste-link" href="/diagnostico">Ainda em dúvida? Faça o diagnóstico <A/></a></div>
+   <div className="contact-form-panel"><div className="form-panel-head"><span>BRIEFING</span><span>Rascunho antes do envio</span></div><BriefForm/></div>
+  </section>
+ </>;
 }
 function Service({ n }: { n: number }) {
   const s = S[n];
   return (
     <>
-      <ServiceSpread n={n} detail/>
+      <TasteMast label={"Serviços / "+s[0]} title={s[3]} copy={s[4]} tone={n===1?"warm":n===3?"blue":"green"} actions={<><a href="/servicos">Todos os serviços</a><a href="#contato">{s[9]} <A/></a></>}>
+        <div className="taste-service-demo"><ServiceScene n={n}/></div>
+      </TasteMast>
       <section className="pad cols service-context">
-        <h2>{s[3]}</h2>
+        <h2>{["Veja a navegação em prática.","Veja como a oferta ganha uma página.","Da busca à página de destino.","Da tarefa à interface."][n]}</h2>
         <div>
           <p>{s[5]}</p>
           {n !== 2 && <a className="under" href={"/portfolio/" + ["forma", "forma", "", "atlas"][n]}>
@@ -351,7 +329,9 @@ function Case({ n }: { n: number }) {
   const w = W[n];
   return (
     <>
-      <ProjectScene n={n} detail/>
+      <TasteMast label={w[2]+" / Estudo conceitual"} title={w[0]} copy={w[3]} tone={n===1?"warm":n===2?"blue":"green"} actions={<><a href="/portfolio">Todos os projetos</a><a href={"#case-live-"+w[1]}>Testar a demonstração <A/></a></>}>
+       {n===1?<CaseCampaignArt project={n} priority/>:<ConceptInterface project={n}/>}
+      </TasteMast>
       <article className="pad story">
         <h2>{w[3]}</h2>
         <div className="cols">
@@ -380,7 +360,7 @@ function Case({ n }: { n: number }) {
             )}
           </div>
         </div>
-        <div className="prototype-heading"><small>EXPERIÊNCIA INTERATIVA / ESTUDO AUTORAL</small><h2>Experimente <em>o conceito.</em></h2><a className="under" href={"/portfolio/"+w[1]+"?demo=1"} target="_blank" rel="noopener noreferrer">Abrir demonstração em outra aba <A/></a></div>
+        <div id={"case-live-"+w[1]} className="prototype-heading"><small>EXPERIÊNCIA INTERATIVA / ESTUDO AUTORAL</small><h2>Experimente <em>o conceito.</em></h2><a className="under" href={"/portfolio/"+w[1]+"?demo=1"} target="_blank" rel="noopener noreferrer">Abrir demonstração em outra aba <A/></a></div>
         <div className="case-interactive"><ProjectDemo project={n}/></div>
         <a
           className="line next"
@@ -408,8 +388,7 @@ function Quiz() {
   const q = questions[i],
     r = getRecommendation(answers);
   return (
-    <section className="pad quiz">
-      <SceneAtmosphere tone="cool" still="instrumento"/>
+    <section className="pad quiz taste-quiz">
       <small>
         Diagnóstico /{" "}
         {q ? i + 1 + " de " + questions.length : "Recomendação inicial"}
@@ -535,12 +514,13 @@ function Extra({ u }: { u: string }) {
               "A partir de R$ 70 por mês, conforme o escopo das alterações.",
             ],
           ];
+  const cover = u === "/atendimento" ? ["Atendimento online","Onde a Kubo atende.","Encontre sua cidade e veja um exemplo de projeto para aquela edição."]
+    : u === "/manutencao" ? ["Continuidade","Seu site depois de publicado.","Atualizações, conteúdo e suporte para o site continuar funcionando."]
+    : u === "/servicos/loja-virtual" ? ["Comércio digital","Do catálogo ao primeiro pedido.","Teste a vitrine demonstrativa e veja como pagamento, estoque e frete entram no projeto."]
+    : ["Guia de investimento","Quanto custa colocar um site no ar?","Compare valores iniciais e veja o que muda de um formato para outro."];
   return (
-    <section className={"pad extra intro "+(u==="/atendimento"?"directory-edition":u==="/manutencao"?"care-edition":u==="/servicos/loja-virtual"?"shop-edition":"guide-edition")}>
-      {u === "/atendimento" ? <Edition kind="directory" leading="Onde" focus="atendemos"><p>Encontre o atendimento da Kubo Web na sua cidade.</p></Edition>
-        : u === "/manutencao" ? <Edition kind="care" leading="Manutenção" focus="de sites"><p>Conteúdo, atualizações e operação depois da publicação.</p></Edition>
-        : u === "/servicos/loja-virtual" ? <Edition kind="shop" leading="Sua loja," focus="online."><p>Do catálogo ao primeiro pedido.</p></Edition>
-        : <Edition kind="guide" leading="Guia de" focus="investimento"><p>Valores iniciais e escopo para planejar seu próximo site.</p></Edition>}
+    <><TasteMast label={cover[0]} title={cover[1]} copy={cover[2]} tone={u==="/servicos/loja-virtual"?"warm":"green"}/>
+    <section className={"pad extra intro taste-extra "+(u==="/atendimento"?"directory-edition":u==="/manutencao"?"care-edition":u==="/servicos/loja-virtual"?"shop-edition":"guide-edition")}>
       {u === "/atendimento" ? (
         <>
           <label>
@@ -585,7 +565,7 @@ function Extra({ u }: { u: string }) {
           </a>
         </>
       )}
-    </section>
+    </section></>
   );
 }
 export default function Studio({ path }: { path: string }) {
@@ -626,7 +606,7 @@ export default function Studio({ path }: { path: string }) {
       <div className="kw demo"><SEO title={W[j][0] + " — Demonstração"} description="Protótipo conceitual da Kubo Web." path={u} noindex/><a className="demo-return" href={u}>← Voltar ao case {W[j][0]}</a><main className="case-interactive"><h1 className="sr-only">{W[j][0]} — Estudo conceitual</h1><ProjectDemo project={j}/></main></div>
     );
   return (
-    <div className={"kw " + (home ? "front" : "inside")} id="topo">
+    <div className={"kw " + (home ? "front taste-front" : "inside taste-inner")} id="topo">
       <FrameMotion route={u}/>
       <SEO
         title={names[u]}
@@ -648,38 +628,28 @@ export default function Studio({ path }: { path: string }) {
       <main id="principal" tabIndex={-1}>
         
         {home ? (
-          <>
-            <Aperture />
-            <Services />
-            <HomeProjects />
-            <OrbitShowcase />
-            <Manifest />
-            <Worktable />
-            <Criteria />
-          </>
+          <TasteHome />
         ) : i >= 0 ? (
           <Service n={i} />
         ) : j >= 0 ? (
           <Case n={j} />
         ) : u === "/portfolio" ? (
-          <><section className="portfolio-title pad portfolio-catalogue" aria-labelledby="catalogue-title">
-            <SceneAtmosphere tone="green" still="nexo"/>
-            <div><small>PORTFÓLIO / LABORATÓRIO CRIATIVO</small><h1 id="catalogue-title">Projetos <em>com propósito.</em></h1><p>Estudos independentes de design, produto e engenharia. Não representam clientes reais.</p></div>
-            <nav aria-label="Índice dos projetos" className="portfolio-catalogue__index">
-              <p>ÍNDICE DA EDIÇÃO <span>03 ESTUDOS</span></p>
-              {W.map(([name,slug,discipline],n)=><a key={slug} href={"#case-" + slug}><span className={"catalogue-mark catalogue-mark-" + n} aria-hidden="true"/><span><strong>{name}</strong><small>{discipline}</small></span><A/></a>)}
+          <><TasteMast label="Portfólio / Estudos autorais" title="Três projetos. Três problemas reais de design." copy="Finanças, comércio e operações vistos por interfaces testáveis. São estudos conceituais, não trabalhos de clientes." tone="ink">
+            <nav aria-label="Índice dos projetos" className="taste-project-index">
+             {W.map(([name,slug,discipline],n)=><a key={slug} href={"#case-"+slug}><span>0{n+1}</span><div><strong>{name}</strong><small>{discipline}</small></div><A/></a>)}
             </nav>
-          </section><HomeProjects /></>
+          </TasteMast><HomeProjects/></>
         ) : u === "/servicos" ? (
           <>
-            <Services page/>
+            <Services/>
             <div className="other pad extended-services">
               <div><small>OUTRAS SOLUÇÕES</small><h2>Além da <em>primeira entrega.</em></h2></div><nav aria-label="Outras soluções"><a href="/servicos/loja-virtual"><span>01</span><strong>Comércio digital</strong><A/></a><a href="/manutencao"><span>02</span><strong>Manutenção e evolução</strong><A/></a><a href="/guia/investimento-site-profissional"><span>03</span><strong>Planejamento do investimento</strong><A/></a></nav>
             </div>
           </>
         ) : u === "/sobre" ? (
           <>
-            <div className="intro pad"><Edition kind="studio" leading="Estúdio" focus="Kubo Web"><p>Praia Grande · São Paulo</p></Edition>
+            <TasteMast label="Praia Grande / São Paulo" title="Um estúdio, da primeira ideia ao site no ar." copy="Direção de arte, desenvolvimento e mídia no mesmo time. Você conversa com quem vai fazer o projeto." tone="ink" actions={<a href="#contato">Conversar com o estúdio <A/></a>}/>
+            <div className="intro pad taste-about-intro">
               <div className="cols">
                 <h2>Estúdio digital independente.</h2>
                 <p>
@@ -693,15 +663,14 @@ export default function Studio({ path }: { path: string }) {
             <Worktable />
           </>
         ) : u === "/faq" ? (
-          <div className="intro pad">
-            <Edition kind="faq" leading="Antes de" focus="começar"><p>Dúvidas sobre prazos, investimento e publicação.</p></Edition>
+          <><TasteMast label="Perguntas frequentes" title="O que saber antes de começar." copy="Respostas sobre escopo, prazos, custos e como a publicação funciona."/><div className="intro pad taste-faq-interior">
             {faqs.map((f) => (
               <details key={f.question}>
                 <summary><span>{f.question}</span><span aria-hidden="true" className="faq-mark">+</span></summary>
                 <p>{f.answer}</p>
               </details>
             ))}
-          </div>
+          </div></>
         ) : u === "/diagnostico" ? (
           <Quiz />
         ) : u === "/contato" ? <ContactIntro /> : (

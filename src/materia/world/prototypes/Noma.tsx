@@ -1,131 +1,71 @@
-import {useId,useRef,useState} from "react";
+import {useEffect,useMemo,useRef,useState} from "react";
 import "./Noma.css";
 
-const editions = [
- {id:"01", name:"Íris de pedra", family:"Floral seco", origin:"Íris · semente de ambreta · cedro", description:"A delicadeza da íris contra uma base amadeirada. O acorde imaginado para uma manhã fria e luminosa.", moment:"Manhã fria", glass:"#55516b", mid:"#807c96", ink:"#dfcbb8", label:"#e8d6c5", petals:"#ad91ae"},
- {id:"02", name:"Folha de chuva", family:"Verde aromático", origin:"Folha de figo · alecrim · vetiver", description:"O cheiro imaginado de folhas partidas depois da chuva. Do verde cortante a um fundo terroso.", moment:"Depois da chuva", glass:"#475348", mid:"#89937a", ink:"#eddbbd", label:"#daddc1", petals:"#a8b987"},
- {id:"03", name:"Resina lenta", family:"Amadeirado âmbar", origin:"Bálsamo · casca de laranja · sândalo", description:"Casca cítrica e madeira macia, com um acorde resinoso que lembra o último sol numa parede de cal.", moment:"Fim de tarde", glass:"#65432e", mid:"#ad7651", ink:"#ecd9ba", label:"#e8c5a6", petals:"#cc936b"}
+type Props={page:string;base:string};
+type Sample={id:string;size:string};
+const notes=[
+ {id:"iris",no:"01",name:"Íris de Pedra",accord:"Floral mineral",top:"Semente de ambreta",heart:"Absoluto de íris",base:"Cedro e pedra úmida",copy:"Íris fria, macia e contida. Um perfume sobre a distância entre uma flor e o chão onde ela nasce.",shade:"#3f2c46"},
+ {id:"figo",no:"02",name:"Folha de Chuva",accord:"Verde aromático",top:"Folha de figueira",heart:"Alecrim fresco",base:"Vetiver e terra",copy:"O verde de uma folha inteira, cortado pela chuva. Depois, resta o cheiro escuro da terra.",shade:"#42503c"},
+ {id:"resina",no:"03",name:"Resina Lenta",accord:"Âmbar amadeirado",top:"Laranja amarga",heart:"Resina de benjoim",base:"Sândalo",copy:"A última luz do dia transformada em casca cítrica, bálsamo e madeira aquecida.",shade:"#65412f"},
 ] as const;
-type Edition = (typeof editions)[number];
-const leaves = [[-18,393,248,1.03],[18,454,205,.91],[-12,478,169,1.12],[24,502,116,.8],[-21,154,353,.82],[12,109,304,.76],[-32,552,165,.77]] as const;
+const sizes=["2 ml","30 ml"] as const;
+const baseImage="/concepts/";
+const photos={hero:"noma-iris.webp",collection:"noma-collection.webp",atelier:"noma-atelier.webp"};
+const nav=[["colecao","Coleção"],["perfume","Perfume"],["atelier","Ateliê"]] as const;
 
-function Arrow({down=false}:{down?:boolean}){
- return <svg className={down?"nomaArrow nomaArrowDown":"nomaArrow"} width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14 14 4m-7 0h7v7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/></svg>;
-}
+function Arrow({back=false}:{back?:boolean}){return <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" style={back?{transform:"rotate(180deg)"}:undefined}><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+function Mark(){return <span className="nmb-logo"><svg viewBox="0 0 30 34" width="24" height="28" aria-hidden="true" fill="none"><path d="M15 32C13 24 3 20 3 11c6 0 10 6 12 11 3-5 6-11 12-12-1 9-6 15-12 22Zm0-12c-4-6-4-12 0-17 4 6 4 11 0 17Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/></svg><span>NOMA<small>PARFUMERIE BOTANIQUE</small></span></span>}
+function Photo({which,alt,hero=false}:{which:keyof typeof photos;alt:string;hero?:boolean}){return <img src={baseImage+photos[which]} alt={alt} width={1440} height={which==="atelier"?1080:960} loading={hero?"eager":"lazy"} fetchPriority={hero?"high":"auto"} decoding="async"/>}
+function initialSamples():Sample[]{try{const val=JSON.parse(sessionStorage.getItem("noma-retail-v2")||"[]");return Array.isArray(val)?val.filter(x=>x&&notes.some(n=>n.id===x.id)&&sizes.some(s=>s===x.size)):[]}catch{return []}}
+function initialNote(){const id=new URLSearchParams(location.search).get("acorde");return Math.max(0,notes.findIndex(n=>n.id===id))}
 
-function Emblem(){
- return <svg width="21" height="25" viewBox="0 0 28 32" fill="none" aria-hidden="true"><path d="M14 30C11 22 5 17 3 11 8 11 12 14 14 19 16 13 21 10 25 9 22 18 17 21 14 30ZM14 17C11 12 11 7 14 2 18 7 18 12 14 17Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/></svg>;
-}
-
-function StillLife({edition,light}:{edition:Edition;light:"morning"|"evening"}){
- const uid=useId().replace(/[^a-zA-Z0-9_-]/g,"");
- const id=(value:string)=>uid+"-"+value;
- const url=(value:string)=>"url(#"+id(value)+")";
- const isDay=light==="morning";
- return <svg className="nomaStill" viewBox="0 0 650 580" role="img" aria-label={"Ilustração original de frasco Noma, "+edition.name+", entre folhas sob luz de "+(isDay?"manhã":"fim de tarde")} xmlns="http://www.w3.org/2000/svg">
-  <defs>
-   <radialGradient id={id("room")} cx={isDay?".69":".36"} cy=".31" r=".78"><stop stopColor={isDay?"#a69075":"#5b4355"}/><stop offset=".53" stopColor={isDay?"#544c48":"#352637"}/><stop offset="1" stopColor="#201b22"/></radialGradient>
-   <linearGradient id={id("plinth")} x2=".88" y2="1"><stop stopColor="#a78469"/><stop offset=".55" stopColor="#5b4541"/><stop offset="1" stopColor="#2b2228"/></linearGradient>
-   <linearGradient id={id("plinth-front")} x2="0" y2="1"><stop stopColor="#5b4a43"/><stop offset="1" stopColor="#211a23"/></linearGradient>
-   <linearGradient id={id("ray")} x1="1" y1="0" x2="0" y2="1"><stop stopColor={isDay?"#fff0cb":"#efb39b"} stopOpacity=".56"/><stop offset="1" stopColor="#faf1e7" stopOpacity="0"/></linearGradient>
-   <linearGradient id={id("glass")} x2="1" y2=".85"><stop stopColor="#1e1721"/><stop offset=".08" stopColor={edition.mid}/><stop offset=".19" stopColor={edition.glass}/><stop offset=".7" stopColor={edition.mid}/><stop offset=".92" stopColor={edition.glass}/><stop offset="1" stopColor="#281e26"/></linearGradient>
-   <linearGradient id={id("cap")}><stop stopColor="#130f16"/><stop offset=".18" stopColor="#4e3b43"/><stop offset=".35" stopColor="#201822"/><stop offset=".77" stopColor="#42343b"/><stop offset="1" stopColor="#131016"/></linearGradient>
-   <linearGradient id={id("leaf")} y2="1"><stop stopColor={edition.petals}/><stop offset="1" stopColor="#474638"/></linearGradient>
-   <filter id={id("shadow")}><feGaussianBlur stdDeviation="10"/></filter>
-   <pattern id={id("cap-lines")} width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke="#eee2da" strokeOpacity=".18" strokeWidth=".55"/></pattern>
-   <pattern id={id("grain")} width="7" height="11" patternUnits="userSpaceOnUse"><path d="M0 1h2m3 6h1m-4 3h1" stroke="#f2e2d3" strokeOpacity=".14" strokeWidth=".42"/></pattern>
-   <g id={id("sprig")}><path d="M0 106C15 76 23 47 24 0" fill="none" stroke="#b8a989" strokeWidth="1.5"/>{[8,21,34,47,60].map((y,i)=><g key={y} transform={"translate("+ (20-i*3) +" "+ y +") rotate("+(-5+i*2)+")"}><path d="M0 12C-1-6-13-14-24-18c-2 15 11 30 24 30ZM0 10C8-6 18-16 28-18c-1 16-15 27-28 28Z" fill={url("leaf")} stroke="#d9bea1" strokeOpacity=".19" strokeWidth=".7"/><path d="M-19-12 0 11l21-22" fill="none" stroke="#ded0aa" strokeOpacity=".46" strokeWidth=".65"/></g>)}</g>
-  </defs>
-  <rect width="650" height="580" fill={url("room")}/>
-  <path d={isDay?"M398 0h97L269 580H78ZM526 0h58L452 580H305Z":"M74 0h61l427 580H409ZM161 0h39l450 555v25h-46Z"} fill={url("ray")} opacity={isDay?".83":".43"}/>
-  <path d="M0 501 650 365v215H0Z" fill={url("plinth-front")}/>
-  <path d="M0 484 650 350v92L110 572 0 549Z" fill={url("plinth")}/>
-  <path d="M0 484 650 350M111 572 650 442" stroke="#d7ae89" strokeOpacity=".35"/>
-  <ellipse cx="339" cy="462" rx="175" ry="25" transform="rotate(-12 339 462)" fill="#161016" opacity=".72" filter={url("shadow")}/>
-  <g opacity=".62">{leaves.map(([r,x,y,scale])=><use key={x} href={"#"+id("sprig")} transform={"translate("+x+" "+y+") rotate("+r+") scale("+scale+")"}/>)}</g>
-  <path d="M178 480C333 381 416 340 577 304M425 375C483 323 507 281 520 226M255 434C192 418 148 388 108 332" stroke="#ad9571" strokeWidth="1.65" fill="none" strokeOpacity=".5"/>
-  <g transform="translate(215 122)">
-   <path d="M101 70h82l16 86c27 17 48 33 48 66l-2 113c-.5 15-8 23-22 26l-159 14c-18 1-31-5-34-26L15 229c-4-35 11-55 49-74z" fill="#17141c" opacity=".53" transform="translate(17 9)" filter={url("shadow")}/>
-   <path d="M92 68h74l6 56c0 11 17 18 29 24 17 10 23 21 23 42v131c0 16-9 29-27 31H63c-19-1-29-11-29-31V190c0-21 6-32 24-42 13-7 30-13 30-24z" fill={url("glass")} stroke="#dcc2a7" strokeOpacity=".43" strokeWidth="1.35"/>
-   <path d="M41 189c4-23 19-31 43-43m128 34c-5-16-17-23-30-28M45 201v110c0 18 5 27 15 29m150-137v119q-1 14-11 20" fill="none" stroke={edition.ink} strokeOpacity=".48" strokeWidth="2.2"/>
-   <path d="M81 48q0-7 7-7h82q7 0 7 7v59H81Z" fill={url("cap")} stroke="#94816e" strokeOpacity=".57"/>
-   <path d="M84 48h90v54H84Z" fill={url("cap-lines")} opacity=".76"/>
-   <ellipse cx="129" cy="47" rx="47" ry="6" fill="#68525b" stroke="#d0b49b" strokeOpacity=".27"/>
-   <path d="M87 106h85v13H87z" fill="#9f7760" opacity=".64"/>
-   <rect x="66" y="192" width="126" height="110" rx="1.5" fill={edition.label} stroke="#b49985"/>
-   <rect x="71" y="197" width="116" height="100" fill="none" stroke="#432f37" strokeOpacity=".42" strokeWidth=".75"/>
-   <text x="129" y="222" textAnchor="middle" fontFamily="Georgia,serif" letterSpacing="5" fontSize="21" fill="#34262c">NOMA</text>
-   <path d="M94 230h70" stroke="#6a514f" strokeWidth=".65"/>
-   <text x="129" y="252" textAnchor="middle" fontFamily="Georgia,serif" fontSize="12" fill="#34262c">{edition.name}</text>
-   <text x="129" y="272" textAnchor="middle" fontFamily="sans-serif" letterSpacing="2" fontSize="6.5" fill="#4f3d42">ESTUDO {edition.id} · 30 ML</text>
-   <path d="M60 318c44 10 92 8 134-1l6 20c-47 8-100 7-148-2z" fill={edition.ink} opacity=".16"/>
-  </g>
-  <use href={"#"+id("sprig")} transform="translate(510 361) rotate(34) scale(1.12)" opacity=".86"/>
-  <use href={"#"+id("sprig")} transform="translate(130 403) rotate(-60) scale(.96)" opacity=".84"/>
-  <rect width="650" height="580" fill={url("grain")} opacity=".6"/>
- </svg>;
-}
-
-export default function Noma(){
- const [current,setCurrent]=useState(0);
- const [light,setLight]=useState<"morning"|"evening">("morning");
- const [samples,setSamples]=useState<number[]>([]);
- const dialog=useRef<HTMLDialogElement>(null);
- const openButton=useRef<HTMLButtonElement>(null);
- const edition=editions[current];
- const selected=samples.includes(current);
- function toggleSample(index:number){
-  setSamples(old=>old.includes(index)?old.filter(item=>item!==index):[...old,index]);
- }
- return <div className="nomaDemo">
-  <a href="#noma-main" className="nomaSkip">Pular para o conteúdo do protótipo</a>
-  <header className="nomaHeader">
-   <a href="#noma-main" aria-label="Noma Botanicals — início"><Emblem/><span>NOMA<i>BOTANICALS</i></span></a>
-   <nav aria-label="Navegação Noma"><a href="#noma-acordes">Acordes</a><a href="#noma-luz">Luz &amp; matéria</a></nav>
-   <button type="button" ref={openButton} onClick={()=>dialog.current?.showModal()}>Amostras <span>{samples.length}</span></button>
-  </header>
-  <div className="nomaMain" id="noma-main" tabIndex={-1}>
-   <section className="nomaHero" aria-labelledby="noma-title">
-    <div className="nomaLead"><div className="nomaKicker"><span/> ATELIÊ DE FRAGRÂNCIAS · EDIÇÃO CONCEITUAL</div>
-     <h1 id="noma-title">A natureza<br/>em <em>outra luz.</em></h1>
-     <p>Três acordes imaginados a partir de folhas, raízes e resinas. Um pequeno arquivo de cheiros que a memória quase reconhece.</p>
-     <a className="nomaCTA" href="#noma-acordes">Explorar os acordes <Arrow down/></a>
-     <div className="nomaEdition"><span>ESTUDO {edition.id} / 03</span><span>{edition.moment}</span></div>
-    </div>
-    <figure className="nomaPlate" key={edition.id}>
-     <StillLife edition={edition} light={light}/>
-     <figcaption><span>Prancha olfativa  /  {edition.id}</span><em>{edition.name}</em></figcaption>
-    </figure>
+export default function Noma({page,base}:Props){
+ const route=page==="colecao"||page==="perfume"||page==="atelier"?page:"inicio";
+ const [idx,setIdx]=useState(initialNote),[size,setSize]=useState<(typeof sizes)[number]>("2 ml"),[samples,setSamples]=useState(initialSamples);
+ const dialog=useRef<HTMLDialogElement>(null),open=useRef<HTMLButtonElement>(null);
+ const item=notes[idx],current=samples.some(s=>s.id===item.id&&s.size===size);
+ const link=(id:string)=>id==="inicio"?base:base+"/"+id;
+ const cases=useMemo(()=>samples.map(s=>({item:notes.find(n=>n.id===s.id)!,size:s.size})),[samples]);
+ useEffect(()=>{try{sessionStorage.setItem("noma-retail-v2",JSON.stringify(samples))}catch{/* Session may be unavailable. */}},[samples]);
+ function toggleSample(id:string,amount:string){setSamples(old=>old.some(s=>s.id===id&&s.size===amount)?old.filter(s=>s.id!==id||s.size!==amount):[...old,{id,size:amount}])}
+ return <div className={"nmb nmb-"+route}>
+  <a className="nmb-skip" href="#nmb-main">Ir para o conteúdo</a>
+  <header className="nmb-header"><a href={link("inicio")} aria-label="Noma Botanicals — início"><Mark/></a><nav aria-label="Navegação Noma Botanicals">{nav.map(([id,label])=><a href={link(id)} key={id} aria-current={route===id?"page":undefined}>{label}</a>)}</nav><button type="button" ref={open} onClick={()=>dialog.current?.showModal()}>Seleção <span>{samples.length}</span></button></header>
+  <main id="nmb-main" tabIndex={-1}>
+  {route==="inicio"?<>
+   <section className="nmb-hero">
+    <Photo which="hero" alt="Frasco de perfume Noma em vidro violeta sobre pedra escura, recortado por luz natural." hero/>
+    <div className="nmb-opening"><p className="nmb-kicker">PERFUMARIA DE NICHO · COLEÇÃO 01</p><h1>O que a terra<br/>guarda.</h1><p>Íris, figo e resina. Três fragrâncias que olham para a natureza de perto.</p><a className="nmb-btn" href={link("colecao")}>Descobrir a coleção <Arrow/></a></div>
+    <p className="nmb-scene">01 / ÍRIS DE PEDRA — ESTUDO BOTÂNICO</p>
    </section>
-   <section className="nomaAccords" id="noma-acordes" aria-labelledby="noma-accord-title">
-    <div className="nomaSectionTop"><p className="nomaKicker"><span/> CATÁLOGO · 01 A 03</p><h2 id="noma-accord-title">Uma pequena coleção<br/>de <em>impressões.</em></h2></div>
-    <div className="nomaCatalog">
-     <div className="nomaAccordList" role="group" aria-label="Escolher acorde botânico">
-      {editions.map((item,i)=><button key={item.id} type="button" aria-pressed={i===current} onClick={()=>setCurrent(i)}><span>{item.id}</span><strong>{item.name}</strong><Arrow/></button>)}
-     </div>
-     <div className="nomaAccordDetail">
-      <div aria-live="polite"><span className="nomaFamily">{edition.family}</span><h3>{edition.name}</h3><p>{edition.description}</p><p className="nomaNotes">{edition.origin}</p></div>
-      <button className="nomaSample" type="button" aria-pressed={selected} onClick={()=>toggleSample(current)}>{selected?"Remover da seleção":"Adicionar à seleção"}<span aria-hidden="true">{selected?"−":"+"}</span></button>
-      <p className="nomaNoCommerce">Seleção demonstrativa. Não há compras nem envios.</p>
-     </div>
+   <section className="nmb-home-story"><div><p className="nmb-kicker">TRÊS MATÉRIAS · TRÊS ATMOSFERAS</p><h2>À primeira<br/>impressão.</h2></div><p>Conheça as notas antes de escolher. Do floral mineral ao âmbar amadeirado, cada acorde tem um começo, um coração e algo que fica.</p></section>
+   <section className="nmb-home-feature"><Photo which="collection" alt="Três frascos Noma em violeta, verde e âmbar sobre travertino."/><div><p className="nmb-kicker">NOMA · COLEÇÃO 01</p><h2>Três formas de voltar para a terra.</h2><a className="nmb-inline" href={link("colecao")}>Conhecer os acordes <Arrow/></a></div></section>
+  </>:route==="colecao"?<>
+   <section className="nmb-collection-intro"><p className="nmb-kicker">CATÁLOGO DE PERFUMARIA · EDIÇÃO 01</p><h1>A coleção<br/>Terra Interior.</h1><div><p>Três eaux de parfum, três pontos de partida. Explore as famílias olfativas e escolha um formato para sua seleção demonstrativa.</p><span>PALETA 01 / 03</span></div></section>
+   <figure className="nmb-catalog-photo"><Photo which="collection" alt="Linha de frascos Noma sobre travertino em luz de estúdio." hero/><figcaption>NECESSAIRE OLFATIVA — COLEÇÃO TERRA INTERIOR</figcaption></figure>
+   <section className="nmb-catalog" aria-label="Fragrâncias da coleção">{notes.map(n=><article key={n.id} style={{"--nmb-swatch":n.shade} as React.CSSProperties}><span>{n.no}</span><i aria-hidden="true"/><div><p>{n.accord}</p><h2>{n.name}</h2></div><p>{n.copy}</p><a className="nmb-inline" href={link("perfume")+"?acorde="+n.id}>Conhecer <span className="nmb-sr">{n.name}</span> <Arrow/></a></article>)}</section>
+  </>:route==="perfume"?<>
+   <section className="nmb-product">
+    <div className="nmb-product-photo" data-perfume={item.id}><Photo which={item.id==="iris"?"hero":"collection"} alt={item.id==="iris"?"Frasco conceitual Íris de Pedra em vidro violeta.":"Fotografia editorial da coleção Noma em vidro violeta, verde e âmbar."} hero/><span>ESTUDO {item.no} · TERRA INTERIOR</span></div>
+    <div className="nmb-product-copy"><a className="nmb-inline" href={link("colecao")}><Arrow back/> Voltar à coleção</a><p className="nmb-kicker">EAU DE PARFUM · {item.accord}</p><h1>{item.name}.</h1><p>{item.copy}</p>
+     <div className="nmb-choices" role="group" aria-label="Escolher fragrância">{notes.map((n,i)=><button type="button" key={n.id} aria-pressed={idx===i} onClick={()=>setIdx(i)}>{n.name}</button>)}</div>
+     <h2>Formato</h2><div className="nmb-choices" role="group" aria-label="Escolher tamanho">{sizes.map(s=><button type="button" key={s} aria-pressed={s===size} onClick={()=>setSize(s)}>{s}</button>)}</div>
+     <button className="nmb-btn" type="button" aria-pressed={current} onClick={()=>toggleSample(item.id,size)}>{current?"Retirar da seleção":"Guardar na seleção"} <span aria-hidden="true">{current?"−":"+"}</span></button><p className="nmb-disclaimer">Demonstração visual. Não há pagamento, venda ou envio.</p><p className="nmb-sr" role="status">{samples.length} itens na seleção.</p>
     </div>
    </section>
-   <section className="nomaLight" id="noma-luz" aria-labelledby="noma-light-title">
-    <div><p className="nomaKicker"><span/> ESTUDO DE MATÉRIA</p><h2 id="noma-light-title">O mesmo frasco,<br/><em>outra hora.</em></h2><p>A cor do vidro não é fixa: a sombra, o rótulo e os reflexos mudam conforme a luz. Compare as duas cenas da edição selecionada.</p>
-     <div className="nomaLightModes" role="group" aria-label="Iluminação da cena">
-      <button type="button" aria-pressed={light==="morning"} onClick={()=>setLight("morning")}>Manhã</button>
-      <button type="button" aria-pressed={light==="evening"} onClick={()=>setLight("evening")}>Fim de tarde</button>
-     </div>
-    </div>
-    <figure key={light}><StillLife edition={edition} light={light}/><figcaption>{edition.name} · {light==="morning"?"Manhã":"Fim de tarde"}</figcaption></figure>
-   </section>
-  </div>
-  <footer className="nomaFooter"><div><Emblem/> NOMA BOTANICALS</div><p>Protótipo autoral da Kubo Web. Marca, fragrâncias e embalagens fictícias.</p><a href="#noma-main">Voltar ao início ↑</a></footer>
-  <dialog ref={dialog} className="nomaDrawer" aria-labelledby="noma-samples-title" onClose={()=>openButton.current?.focus()} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>
-   <div className="nomaDrawerContent"><header><h2 id="noma-samples-title">Seleção de amostras</h2><button type="button" onClick={()=>dialog.current?.close()} aria-label="Fechar seleção">×</button></header>
-    {samples.length?<ul>{samples.map(i=><li key={i}><span>{editions[i].name}</span><button type="button" aria-label={"Remover "+editions[i].name} onClick={()=>toggleSample(i)}>Remover</button></li>)}</ul>:<p>Nenhum acorde selecionado.</p>}
-    <p>Esta lista só existe nesta sessão de demonstração. Nenhuma amostra será enviada.</p>
+   <section className="nmb-notes" aria-labelledby="nmb-note-title"><div><p className="nmb-kicker">ANATOMIA DO ACORDE</p><h2 id="nmb-note-title">O que fica na pele.</h2></div><dl><div><dt>Saída · 01</dt><dd>{item.top}</dd></div><div><dt>Coração · 02</dt><dd>{item.heart}</dd></div><div><dt>Fundo · 03</dt><dd>{item.base}</dd></div></dl></section>
+  </>:<>
+   <section className="nmb-atelier-intro"><p className="nmb-kicker">PARFUMERIE BOTANIQUE · NOMA</p><h1>Um ateliê<br/>de matérias.</h1><p>O nosso estudo nasce da observação: as mãos, o tempo e o que uma matéria faz quando encontra outra.</p></section>
+   <figure className="nmb-atelier-image"><Photo which="atelier" alt="Mãos observam matéria botânica em um ateliê de perfumaria iluminado pela janela." hero/><figcaption>MATÉRIAS EM ESTUDO / 01</figcaption></figure>
+   <section className="nmb-atelier-text"><h2>Da planta<br/>à memória.</h2><div><p>Começamos com a textura, não com uma lista de ingredientes. A secura da raiz de íris, a aspereza da casca e a umidade de uma folha são referências de composição.</p><p>Noma Botanicals é um projeto conceitual de marca e comércio digital da Kubo Web. A coleção apresentada é fictícia.</p><a className="nmb-inline" href={link("colecao")}>Voltar aos perfumes <Arrow/></a></div></section>
+  </>}
+  </main>
+  <footer className="nmb-footer"><a href={link("inicio")} aria-label="Noma Botanicals — início"><Mark/></a><p>Projeto conceitual autoral da Kubo Web. Marca e produtos fictícios.</p><a href={link("colecao")}>Terra Interior <Arrow/></a></footer>
+  <dialog ref={dialog} aria-labelledby="nmb-selection-title" className="nmb-drawer" onClose={()=>open.current?.focus()} onClick={e=>{if(e.currentTarget===e.target)dialog.current?.close()}}>
+   <div className="nmb-drawer-body"><div><h2 id="nmb-selection-title">Sua seleção.</h2><button type="button" aria-label="Fechar seleção" onClick={()=>dialog.current?.close()}>×</button></div>
+    {cases.length?<ul>{cases.map(({item:n,size:s})=><li key={n.id+s}><span>{n.name} <small>{s}</small></span><button type="button" onClick={()=>toggleSample(n.id,s)} aria-label={"Remover "+n.name+" "+s}>Remover</button></li>)}</ul>:<p>Nenhum perfume escolhido.</p>}
+    <p>Lista local de demonstração: não há envio, pagamento ou compra.</p><a className="nmb-inline" href={link("colecao")}>Explorar coleção <Arrow/></a>
    </div>
   </dialog>
- </div>;
+ </div>
 }

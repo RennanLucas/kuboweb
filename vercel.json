@@ -40,6 +40,146 @@
   ],
   "rewrites": [
     {
+      "source": "/portfolio/casa-vereda/site",
+      "destination": "/portfolio/casa-vereda/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/aurea-horlogerie/site",
+      "destination": "/portfolio/aurea-horlogerie/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/pulsar-ai/site",
+      "destination": "/portfolio/pulsar-ai/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/velox-performance/site",
+      "destination": "/portfolio/velox-performance/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/orbita-fintech/site",
+      "destination": "/portfolio/orbita-fintech/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/noma-botanicals/site",
+      "destination": "/portfolio/noma-botanicals/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/dra-clara-monteiro/site",
+      "destination": "/portfolio/dra-clara-monteiro/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/casa-vereda/site/inicio",
+      "destination": "/portfolio/casa-vereda/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/casa-vereda/site/projetos",
+      "destination": "/portfolio/casa-vereda/site/projetos/index.html"
+    },
+    {
+      "source": "/portfolio/casa-vereda/site/residencia",
+      "destination": "/portfolio/casa-vereda/site/residencia/index.html"
+    },
+    {
+      "source": "/portfolio/casa-vereda/site/estudio",
+      "destination": "/portfolio/casa-vereda/site/estudio/index.html"
+    },
+    {
+      "source": "/portfolio/aurea-horlogerie/site/inicio",
+      "destination": "/portfolio/aurea-horlogerie/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/aurea-horlogerie/site/colecao",
+      "destination": "/portfolio/aurea-horlogerie/site/colecao/index.html"
+    },
+    {
+      "source": "/portfolio/aurea-horlogerie/site/meridian",
+      "destination": "/portfolio/aurea-horlogerie/site/meridian/index.html"
+    },
+    {
+      "source": "/portfolio/aurea-horlogerie/site/manufatura",
+      "destination": "/portfolio/aurea-horlogerie/site/manufatura/index.html"
+    },
+    {
+      "source": "/portfolio/pulsar-ai/site/inicio",
+      "destination": "/portfolio/pulsar-ai/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/pulsar-ai/site/plataforma",
+      "destination": "/portfolio/pulsar-ai/site/plataforma/index.html"
+    },
+    {
+      "source": "/portfolio/pulsar-ai/site/fluxos",
+      "destination": "/portfolio/pulsar-ai/site/fluxos/index.html"
+    },
+    {
+      "source": "/portfolio/pulsar-ai/site/console",
+      "destination": "/portfolio/pulsar-ai/site/console/index.html"
+    },
+    {
+      "source": "/portfolio/velox-performance/site/inicio",
+      "destination": "/portfolio/velox-performance/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/velox-performance/site/programas",
+      "destination": "/portfolio/velox-performance/site/programas/index.html"
+    },
+    {
+      "source": "/portfolio/velox-performance/site/corrida",
+      "destination": "/portfolio/velox-performance/site/corrida/index.html"
+    },
+    {
+      "source": "/portfolio/velox-performance/site/laboratorio",
+      "destination": "/portfolio/velox-performance/site/laboratorio/index.html"
+    },
+    {
+      "source": "/portfolio/orbita-fintech/site/inicio",
+      "destination": "/portfolio/orbita-fintech/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/orbita-fintech/site/produto",
+      "destination": "/portfolio/orbita-fintech/site/produto/index.html"
+    },
+    {
+      "source": "/portfolio/orbita-fintech/site/cenarios",
+      "destination": "/portfolio/orbita-fintech/site/cenarios/index.html"
+    },
+    {
+      "source": "/portfolio/orbita-fintech/site/simulador",
+      "destination": "/portfolio/orbita-fintech/site/simulador/index.html"
+    },
+    {
+      "source": "/portfolio/noma-botanicals/site/inicio",
+      "destination": "/portfolio/noma-botanicals/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/noma-botanicals/site/colecao",
+      "destination": "/portfolio/noma-botanicals/site/colecao/index.html"
+    },
+    {
+      "source": "/portfolio/noma-botanicals/site/perfume",
+      "destination": "/portfolio/noma-botanicals/site/perfume/index.html"
+    },
+    {
+      "source": "/portfolio/noma-botanicals/site/atelier",
+      "destination": "/portfolio/noma-botanicals/site/atelier/index.html"
+    },
+    {
+      "source": "/portfolio/dra-clara-monteiro/site/inicio",
+      "destination": "/portfolio/dra-clara-monteiro/site/inicio/index.html"
+    },
+    {
+      "source": "/portfolio/dra-clara-monteiro/site/atendimento",
+      "destination": "/portfolio/dra-clara-monteiro/site/atendimento/index.html"
+    },
+    {
+      "source": "/portfolio/dra-clara-monteiro/site/consultorio",
+      "destination": "/portfolio/dra-clara-monteiro/site/consultorio/index.html"
+    },
+    {
+      "source": "/portfolio/dra-clara-monteiro/site/agendar",
+      "destination": "/portfolio/dra-clara-monteiro/site/agendar/index.html"
+    },
+    {
       "source": "/portfolio/casa-vereda",
       "destination": "/portfolio/casa-vereda/index.html"
     },

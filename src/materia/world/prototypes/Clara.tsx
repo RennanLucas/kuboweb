@@ -1,32 +1,77 @@
-import {useId,useState} from "react";
+import {useState} from "react";
 import "./Clara.css";
 
-const formats=[{label:"Por vídeo",description:"Uma chamada no horário escolhido. Nenhum link será enviado nesta demonstração.",hours:["09:30","11:00","16:30"]},{label:"Presencial",description:"Uma visita ao consultório. O endereço e os horários deste estudo são fictícios.",hours:["10:00","14:30","17:00"]}];
-
-function StudioIllustration(){
- const id=useId().replace(/:/g,"");
- return <svg viewBox="0 0 540 575" aria-labelledby={id+"t"} role="img"><title id={id+"t"}>Ilustração original de uma sala de espera banhada por luz natural</title>
-  <defs><linearGradient id={id+"room"} x2="1" y2=".7"><stop stopColor="#c9b8a2"/><stop offset="1" stopColor="#6e7968"/></linearGradient><linearGradient id={id+"glass"} x2=".45" y2="1"><stop stopColor="#f0ddaa"/><stop offset="1" stopColor="#c4a88b"/></linearGradient><clipPath id={id+"arch"}><path d="M86 432V174a143 143 0 0 1 286 0v258z"/></clipPath></defs>
-  <rect width="540" height="575" fill={"url(#"+id+"room)"}/>
-  <path d="M385 6v421l155 66V0z" fill="#748575"/><path d="m0 451 385-24 155 66v82H0z" fill="#4c6458"/>
-  <g clipPath={"url(#"+id+"arch)"}><rect x="86" y="25" width="286" height="407" fill={"url(#"+id+"glass)"}/><circle cx="173" cy="126" r="48" fill="#f5e7bb"/>
-  <path d="M71 322 153 258l63 17 67-37 95 57 28 148H58z" fill="#b4b69b"/><path d="m61 367 110-63 113 53 100-44 40 100-14 38H38z" fill="#7c987e"/><path d="M229 33v399M86 269h286" stroke="#8d816a" strokeWidth="5"/></g>
-  <path d="M86 432V174a143 143 0 0 1 286 0v258z" fill="none" stroke="#566d60" strokeWidth="6"/>
-  <path d="m0 506 408-54 132 69v54H0z" fill="#8a7a61" opacity=".41"/>
-  <path d="M224 431q13-28 46-28h110q27 0 30 35l4 74H206z" fill="#c1a886"/><path d="M198 456q-9-29 14-44 18-9 30 19l9 45h133l14-49q11-25 29-13 16 10 12 27l-14 71H210z" fill="#e2cdae"/><path d="m221 509-6 42m200-42 7 42" stroke="#303b31" strokeWidth="8"/>
-  <path d="M438 298q42 13 39 148M471 450q-35-140-56-117M476 441q14-112 40-108M473 450q-8-150 29-179" fill="none" stroke="#303f30" strokeWidth="5"/>
-  <path d="m439 444 65 1-10 73h-46z" fill="#9c735e"/><path d="M54 493h117m-59 0v43m-41 3h81" fill="none" stroke="#e0c49c" strokeWidth="10" strokeLinecap="round"/>
- </svg>;
+type Props={page:string;base:string};
+const nav=[["inicio","Início"],["atendimento","Atendimento"],["consultorio","Consultório"],["agendar","Agendar"]] as const;
+const image="/concepts/clara-sala.webp", detail="/concepts/clara-detalhe.webp";
+const modes:ReadonlyArray<{id:string;name:string;copy:string;days:ReadonlyArray<readonly [string,...string[]]>}>=[
+ {id:"presencial",name:"Presencial",copy:"Um horário reservado para você chegar, se acomodar e conversar. O endereço deste consultório é fictício.",days:[["Terça","10:30","15:00"],["Quinta","09:00","17:30"]]},
+ {id:"online",name:"Por vídeo",copy:"Uma conversa reservada por vídeo. Este site conceitual não abre chamadas nem envia links.",days:[["Segunda","09:30","16:30"],["Quarta","11:00","18:00"]]},
+] as const;
+const arrow=<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 15 15 3M6 3h9v9" stroke="currentColor" strokeWidth="1.45"/></svg>;
+const mark=<svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M27 13a9 9 0 1 0 0 14M29 8l-7 22m6-7h3v8M11 7h18M11 33h18" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>;
+function Photo({src,alt,priority=false}:{src:string;alt:string;priority?:boolean}){
+ return <img src={src} alt={alt} width="1160" height="870" loading={priority?"eager":"lazy"} fetchPriority={priority?"high":"auto"} decoding="async"/>;
 }
-
-export default function Clara(){
- const [format,setFormat]=useState(0),[time,setTime]=useState(""),[preview,setPreview]=useState(false);
- const current=formats[format];
- return <main className="clara" id="clara-home">
-  <header className="clara-nav"><a className="clara-wordmark" href="#clara-home"><span aria-hidden="true">CM</span><strong>Clara Monteiro<small>CONSULTÓRIO CONCEITUAL</small></strong></a><nav aria-label="Navegação Clara"><a href="#clara-atendimento">Atendimento</a><a href="#clara-visita">Simular visita</a></nav></header>
-  <section className="clara-cover" aria-labelledby="clara-title"><div><p className="clara-kicker">01 / ANTES DA PRIMEIRA VISITA</p><h1 id="clara-title">Clareza começa<br/>na chegada.</h1><p>Uma experiência que explica o formato do atendimento e aproxima a primeira conversa, sem pedir dados logo de saída.</p><a href="#clara-visita" className="clara-button">Ver como funciona <span aria-hidden="true">↘</span></a></div><figure><StudioIllustration/><figcaption>Ilustração original · um espaço fictício</figcaption></figure></section>
-  <section className="clara-attend" id="clara-atendimento"><p className="clara-kicker">02 / PARA ENTENDER A VISITA</p><h2>O que você pode esperar.</h2><dl><div><dt>Antes</dt><dd>Veja como a visita é organizada e escolha a opção mais prática para você.</dd></div><div><dt>Durante</dt><dd>Conheça o processo de atendimento. O protótipo não oferece avaliação, diagnóstico ou orientação clínica.</dd></div><div><dt>Depois</dt><dd>Revise a escolha. Nenhuma mensagem é enviada e nenhum horário é reservado.</dd></div></dl></section>
-  <section className="clara-book" id="clara-visita" aria-labelledby="clara-book-title"><div><p className="clara-kicker">03 / SIMULAÇÃO</p><h2 id="clara-book-title">Marque só no exemplo.</h2><p>Escolha o formato e um horário fictício. Não precisamos do seu nome nem do seu telefone.</p></div><div className="clara-flow"><fieldset><legend>1. Formato</legend><div className="clara-options">{formats.map(({label},i)=><button type="button" key={label} aria-pressed={i===format} onClick={()=>{setFormat(i);setTime("");setPreview(false);}}>{label}</button>)}</div></fieldset><p>{current.description}</p><fieldset><legend>2. Horário fictício</legend><div className="clara-options">{current.hours.map(hour=><button key={hour} type="button" aria-pressed={hour===time} onClick={()=>{setTime(hour);setPreview(false);}}>{hour}</button>)}</div></fieldset><button type="button" className="clara-button" disabled={!time} onClick={()=>setPreview(true)}>Revisar escolha</button><div className="clara-result" role="status">{preview&&<><strong>{current.label} · {time}</strong><p>Nenhum agendamento foi realizado.</p></>}</div></div></section>
-  <footer className="clara-footer"><span>Clara Monteiro · Nome e consultório fictícios</span><a href="#clara-home">Voltar ao início ↑</a></footer>
- </main>;
+function Availability(){
+ const [mode,setMode]=useState(0),[choice,setChoice]=useState<{day:string;hour:string}|null>(null),[review,setReview]=useState(false);
+ const current=modes[mode];
+ return <div className="cln-booking" data-step={review?"review":choice?"selected":"choice"}>
+  <div className="cln-booking__main">
+   <p className="cln-label">01 <span/> Formato</p>
+   <div className="cln-format" role="group" aria-label="Formato da visita">
+    {modes.map((m,i)=><button key={m.id} type="button" aria-pressed={mode===i} onClick={()=>{setMode(i);setChoice(null);setReview(false)}}>{m.name}</button>)}
+   </div>
+   <p className="cln-format-copy">{current.copy}</p>
+   <p className="cln-label">02 <span/> Disponibilidade fictícia</p>
+   <div className="cln-slots">
+   {current.days.map(([day,...hours])=><fieldset key={day}>
+    <legend>{day}</legend>
+    {hours.map(hour=><button key={hour} type="button" aria-pressed={choice?.hour===hour} onClick={()=>{setChoice({day,hour});setReview(false)}}>{hour}</button>)}
+   </fieldset>)}
+   </div>
+  </div>
+  <div className="cln-booking__summary">
+   <p className="cln-label">03 <span/> Revisão</p>
+   <h2>Antes de confirmar.</h2>
+   <dl><div><dt>Formato</dt><dd>{current.name}</dd></div><div><dt>Horário</dt><dd>{choice?choice.day+" · "+choice.hour:"Ainda não escolhido"}</dd></div></dl>
+   <button type="button" className="cln-action" disabled={!choice} onClick={()=>setReview(true)}>Revisar escolha {arrow}</button>
+   <div className="cln-result" role="status">{review&&<>Escolha revisada. Nenhum agendamento foi realizado.</>}</div>
+  </div>
+ </div>;
+}
+export default function Clara({page,base}:Props){
+ const to=(slug:string)=>base+"/"+slug;
+ return <div className="cln-site">
+  <a className="cln-skip" href="#cln-main">Pular para conteúdo</a>
+  <header className="cln-header">
+   <a href={to("inicio")} className="cln-brand" aria-label="Dra. Clara Monteiro, início">{mark}<span>Clara Monteiro<small>ATENDIMENTO EM PSICOLOGIA</small></span></a>
+   <nav aria-label="Navegação do consultório">{nav.slice(1,3).map(([id,label])=><a key={id} href={to(id)} aria-current={page===id?"page":undefined}>{label}</a>)}</nav>
+   <a className="cln-header-cta" href={to("agendar")}>Agendar visita {arrow}</a>
+  </header>
+  <main id="cln-main" tabIndex={-1}>
+  {page==="inicio"?<>
+   <section className="cln-hero">
+    <div className="cln-hero__copy"><p className="cln-label">Consultório conceitual <span/> São Paulo</p><h1>Um tempo<br/>pra <em>escutar.</em></h1><p>Um espaço reservado para conversar com calma. Descubra como funciona o primeiro encontro, presencial ou por vídeo.</p><div className="cln-actions"><a className="cln-action" href={to("atendimento")}>Conhecer o atendimento {arrow}</a><a className="cln-link" href={to("consultorio")}>Ver o espaço</a></div></div>
+    <figure className="cln-hero__photo"><Photo src={image} alt="Sala reservada com poltronas em vinho e bege, iluminada pela janela." priority/><figcaption>01 / Sala de atendimento <span>Imagem conceitual</span></figcaption></figure>
+   </section>
+   <section className="cln-manifest"><p className="cln-label">Primeiro encontro</p><h2>Você não precisa chegar com tudo decidido.</h2><p>A primeira conversa é para conhecer o formato, esclarecer dúvidas e combinar como o atendimento seria organizado.</p><a href={to("atendimento")} className="cln-link">Entender como funciona {arrow}</a></section>
+   <section className="cln-end"><div><p className="cln-label">Por vídeo ou presencial</p><h2>Escolha o formato.</h2><p>O percurso é curto: formato, horário fictício e revisão. Nenhum dado pessoal é solicitado.</p></div><a className="cln-action" href={to("agendar")}>Ver horários de exemplo {arrow}</a></section>
+  </>:page==="atendimento"?<>
+   <section className="cln-thought"><p className="cln-label">01 / Atendimento</p><h1>Antes da primeira conversa.</h1><p>O que esperar de uma visita, quais formatos são possíveis e como encontrar a próxima etapa.</p></section>
+   <div className="cln-service"><aside><p className="cln-label">Uma conversa. Dois formatos.</p><p>As informações abaixo descrevem a experiência fictícia do site, não orientação clínica.</p><a className="cln-link" href={to("agendar")}>Explorar horários {arrow}</a></aside><div>
+    <article><strong>01</strong><h2>Presencial</h2><p>Um encontro no consultório, em uma sala reservada e sem circulação de outras pessoas. Horários e local são ilustrativos neste projeto.</p><a href={to("consultorio")} className="cln-link">Conhecer o espaço {arrow}</a></article>
+    <article><strong>02</strong><h2>Por vídeo</h2><p>Uma conversa individual por chamada. Na simulação não há sala virtual, confirmação ou link enviado.</p><a href={to("agendar")} className="cln-link">Ver formatos e horários {arrow}</a></article>
+   </div></div>
+   <section className="cln-questions"><h2>Informações práticas.</h2>{[["Preciso escrever o motivo da visita?","Não. O fluxo que você vai ver não pede informações clínicas ou contato."],["Isso é uma consulta real?","Não. É um site conceitual, criado para demonstrar a experiência digital de um consultório fictício."],["Onde vejo o espaço?","Na página Consultório, com fotografias conceituais e detalhes da proposta visual."]].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+  </>:page==="consultorio"?<>
+   <section className="cln-room"><div><p className="cln-label">02 / Consultório</p><h1>O espaço também acolhe.</h1><p>Luz natural, materiais táteis e uma sala reservada: a direção de arte dá forma ao tempo de uma conversa.</p></div><Photo src={image} alt="Poltrona vinho diante de uma parede clara com uma faixa de luz natural." priority/></section>
+   <section className="cln-room-detail"><Photo src={detail} alt="Detalhe da passagem em cal branca, madeira escura e linho."/><div><p className="cln-label">Luz / Matéria / Privacidade</p><h2>Menos ruído entre a rua e a sala.</h2><p>A sequência passa de uma entrada suavemente iluminada para um interior mais silencioso. As imagens são originais e conceituais; não representam um consultório disponível para visita.</p><a className="cln-link" href={to("atendimento")}>Conhecer os formatos {arrow}</a></div></section>
+  </>:<>
+   <section className="cln-thought cln-thought--visit"><p className="cln-label">03 / Agendamento simulado</p><h1>Um horário para conversar.</h1><p>Escolha o formato e revise um horário de exemplo. Nenhum agendamento ou envio é realizado.</p></section>
+   <Availability/>
+  </>}
+  </main>
+  <footer className="cln-footer"><a href={to("inicio")} className="cln-brand">{mark}<span>Clara Monteiro<small>CONSULTÓRIO CONCEITUAL</small></span></a><nav aria-label="Índice do consultório">{nav.map(([p,l])=><a key={p} href={to(p)}>{l}</a>)}</nav><p>Nome, espaço e horários fictícios.<br/>Sem atendimento real por este site.</p></footer>
+ </div>;
 }

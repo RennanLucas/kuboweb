@@ -1,96 +1,68 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import "./Velox.css";
 
-const distances = [5, 10, 21.1] as const;
-const defaultMinutes: Record<(typeof distances)[number], number> = {5: 25, 10: 50, 21.1: 110};
-const clock = (seconds:number) => {
-  const s=Math.round(seconds), h=Math.floor(s/3600), m=Math.floor(s%3600/60);
-  return (h ? h+":"+String(m).padStart(2,"0") : String(m)) + ":" + String(s%60).padStart(2,"0");
-};
-function Mark(){
- return <svg aria-hidden="true" viewBox="0 0 36 26" width="36" height="26"><path fill="currentColor" d="M0 1h9l7 13L27 1h9L15 26ZM19 1h5l-7 8-2-4Z"/></svg>;
+type Page="inicio"|"programas"|"corrida"|"laboratorio";
+const routes: [Page,string][]=[["inicio","Início"],["programas","Programas"],["corrida","Corrida"],["laboratorio","Laboratório"]];
+const labels=["Adaptação","Consistência","Especificidade","Consolidação"];
+const plans=[
+ {name:"Primeiros 5K",length:"06 semanas",focus:"Encontre constância.",text:"Uma sequência conceitual para transformar a primeira volta em um hábito. A estrutura alterna corrida leve e tempo de recuperação.",weeks:["Blocos curtos de corrida e caminhada em terreno conhecido.","Mais continuidade, sem mudar intensidade e frequência ao mesmo tempo.","Uma semana de ensaio com atenção ao percurso e às sensações.","Um fim de ciclo leve, com saída no ritmo que permite conversar."],tags:"Corrida e caminhada / base"},
+ {name:"10K em ritmo",length:"08 semanas",focus:"Controle a passada.",text:"Um ciclo de prova fictício para quem já corre continuamente. A segunda metade recebe tanta atenção quanto a primeira.",weeks:["Volume confortável e atenção à regularidade da primeira passada.","Estabilização do volume com um bloco curto de progressão.","Ensaio de ritmo por blocos, com recuperação planejada.","Menos volume e uma revisão simples do plano de prova."],tags:"Estrada / regularidade"},
+ {name:"Meia maratona",length:"12 semanas",focus:"Guarde margem.",text:"Uma estrutura demonstrativa para entender como os treinos longos, a recuperação e o plano de prova se encaixam.",weeks:["Base aeróbica e repetição de percursos reconhecíveis.","Treinos longos progressivos, com dias leves entre os estímulos.","Teste de equipamento e do ritmo pretendido no trajeto longo.","Redução do volume e organização da rotina do dia da prova."],tags:"Endurance / construção"},
+];
+const secs=(n:number)=>{const t=Math.round(n), h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=String(t%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+s:m+":"+s};
+function Chevron(){return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h11m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.5"/></svg>;}
+function Wordmark(){return <span className="vr-word" aria-label="Velox Performance"><svg aria-hidden="true" width="34" height="26" viewBox="0 0 34 26"><path d="M0 1h7l7 15L27 1h7L14 26Zm12 0h8l-5 6Z" fill="currentColor"/></svg><b>VELOX</b><small>PERFORMANCE</small></span>}
+function Link({base,to,children}: {base:string;to:Page;children:string}){return <a className="vr-link" href={base+"/"+to}>{children}<Chevron/></a>}
+function Home({base}:{base:string}){return <>
+ <section className="vr-home-hero">
+  <img className="vr-hero-image" src="/concepts/velox-sprint.webp" alt="Corredora acelera na pista escura, sob luz vermelha." width="1500" height="1000" fetchPriority="high"/>
+  <div className="vr-home-copy"><p className="vr-tech"><i/> CORRIDA DE RUA / PROJETO CONCEITUAL</p><h1>Corra com<br/><em>intenção.</em></h1><p>Do primeiro quilômetro à linha de chegada. Uma marca de corrida em que ritmo, consistência e leitura de prova vêm antes da pressa.</p><Link base={base} to="programas">Escolher meu percurso</Link></div>
+  <div className="vr-hero-index"><span>01 / THE RUN SERIES</span><span>PLANO · CAMPO · RITMO</span></div>
+ </section>
+ <section className="vr-home-lead"><p className="vr-tech">01 / O PONTO DE PARTIDA</p><h2>A próxima corrida começa antes da largada.</h2><p>Escolha um programa-modelo, revise os três trechos da prova e traduza o seu tempo-alvo em passagens no laboratório.</p></section>
+ <section className="vr-route-list" aria-label="Explore a Velox">{[["programas","01","A estrutura","Selecione entre três percursos e veja as fases de cada ciclo."],["corrida","02","O dia da prova","Explore o que muda na largada, no corpo da prova e na chegada."],["laboratorio","03","A matemática","Converta distância e tempo em ritmo e passagens."]].map(([to,n,title,desc])=><a key={to} href={base+"/"+to}><span>{n}</span><strong>{title}</strong><p>{desc}</p><Chevron/></a>)}</section>
+ </>}
+function Programs({base}:{base:string}){
+ const [plan,setPlan]=useState(0);const [phase,setPhase]=useState(0);const p=plans[plan];
+ return <section className="vr-program">
+ <header className="vr-program-head"><p className="vr-tech">01 / PLANEJAMENTO</p><h1>Treine por fases.<br/><em>Não por pressa.</em></h1><p>Explore três estruturas fictícias. Cada uma tem uma progressão própria; nenhuma prescreve carga de treino.</p></header>
+ <div className="vr-plan-tabs" role="group" aria-label="Escolher programa">{plans.map((p,i)=><button key={p.name} type="button" aria-pressed={plan===i} onClick={()=>{setPlan(i);setPhase(0);}}><span>0{i+1}</span><strong>{p.name}</strong><small>{p.length}</small></button>)}</div>
+ <div className="vr-plan-body"><div className="vr-plan-summary"><p className="vr-tech">{p.tags}</p><h2>{p.focus}</h2><p>{p.text}</p><Link base={base} to="laboratorio">Testar um ritmo</Link></div>
+ <article className="vr-diagram"><div className="vr-diagram-label"><span>CICLO / {p.length.toUpperCase()}</span><span>FASE {String(phase+1).padStart(2,"0")}/04</span></div>
+ <svg viewBox="0 0 420 104" role="img" aria-label="Diagrama das quatro fases do ciclo" preserveAspectRatio="none"><path d="M0 93h420M0 62h420M0 31h420" stroke="#625a51"/><path d="M0 90 53 73 158 54 263 20 368 63 420 83" fill="none" stroke="#f6a795" strokeWidth="2"/><circle cx={(phase+.5)*105} cy={[73,54,20,63][phase]} r="7" fill="#ff573b" stroke="#ffe7d8" strokeWidth="2"/></svg>
+ <div className="vr-phase" role="group" aria-label="Escolher fase">{labels.map((l,i)=><button type="button" key={l} aria-pressed={i===phase} onClick={()=>setPhase(i)}>{String(i+1).padStart(2,"0")} <span>{l}</span></button>)}</div>
+ <p className="vr-plan-comment" role="status">{p.weeks[phase]}</p></article></div>
+ </section>;
 }
-function RunningPlate(){
- const uid=useId();
- const tex=uid+"tex",paint=uid+"paint",skin=uid+"skin",face=uid+"face",light=uid+"light";
- return <svg className="vx-plate" viewBox="0 0 800 650" role="img" aria-labelledby={uid+"runner"} preserveAspectRatio="xMidYMid meet">
-  <title id={uid+"runner"}>Ilustração original de uma corredora em aceleração, sobre linhas de pista</title>
-  <defs>
-   <linearGradient id={paint} x1="0" x2="1" y2="1"><stop stopColor="#fdf5dc"/><stop offset=".43" stopColor="#bab19e"/><stop offset="1" stopColor="#484335"/></linearGradient>
-   <linearGradient id={skin} x1="0" x2=".8" y2="1"><stop stopColor="#fff0d2"/><stop offset=".47" stopColor="#c3a492"/><stop offset="1" stopColor="#725144"/></linearGradient>
-   <linearGradient id={face} x1="0" x2="1" y2=".45"><stop stopColor="#805e53"/><stop offset=".6" stopColor="#c7a48c"/><stop offset="1" stopColor="#f3cfac"/></linearGradient>
-   <radialGradient id={light} cx=".55" cy=".47" r=".55"><stop stopColor="#ff7643" stopOpacity=".8"/><stop offset="1" stopColor="#cb301d" stopOpacity="0"/></radialGradient>
-   <pattern id={tex} width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 5h6M2 2h1" stroke="#fff0d4" strokeOpacity=".22" fill="none"/></pattern>
-  </defs>
-  <g className="vx-track">
-   <path fill="#f34a29" d="M144 209 801 34v453L55 579Z"/>
-   <path fill={`url(#${light})`} d="M0 0h800v650H0z"/>
-   <path fill={`url(#${tex})`} opacity=".7" d="M144 209 801 34v453L55 579Z"/>
-   <g fill="none" stroke="#17150f" strokeOpacity=".56"><path d="m7 537 791-97M64 494 736 384M178 434 800 310M124 388 762 240M212 319 800 156M256 255 800 88"/><circle cx="561" cy="306" r="177"/><circle cx="561" cy="306" r="218" strokeDasharray="2 8"/></g>
-   <path d="M104 572 707 444M85 333l184-46M598 115l168-46" stroke="#f9d9ad" strokeWidth="2" fill="none"/>
-  </g>
-  <g className="vx-athlete" stroke="#231e14" strokeLinejoin="round" strokeWidth="2.6">
-   <path fill="#3b3127" d="M394 335c-40 60-63 86-89 102l-135 59-17 22-46 13-25-5-5-9 31-19 22-34 20-10 37-1 101-57c22-32 48-72 77-91z"/>
-   <path fill="#d8cbaa" d="m149 459 17 25-17 26-37 15-27-1-5-9 29-20 22-34z"/>
-   <path fill="#a9806e" d="M455 331c23 8 59 26 86 48 12 10 15 24 5 40l-102 109-13 31-32 14-43-2-8-11 40-19 23-32 81-105-111-34z"/>
-   <path fill="#ede0c0" d="m388 540 18 3 14 10 15-4-5 18-28 14-48-2-9-10 3-9 29-12z"/>
-   <path fill={`url(#${skin})`} d="m476 216 63 39 75-63 13-31 30-17 21 7 4 8-11 7-15 1-25 46-70 86-26 9-93-46z"/>
-   <path fill="#151610" d="M494 175c-28-35-8-62 20-75 25-12 58-3 68 16l-5 24-64 36z"/>
-   <path fill="#171610" d="M514 107c-34-37-74-13-109 7 13-1 47-4 74 14-33 16-76 35-121 32 37 21 108 18 150-19z"/>
-   <path fill={`url(#${face})`} d="M529 118c19-12 43-11 55 5l1 20 12 13-13 5-3 17-14 12-20-8-25 34-37-32 22-22-2-24z"/>
-   <path fill="none" stroke="#714d40" d="m568 149 12-3m-2 19 9 1m-60-19-6-4-7 7 7 10 6-1m17 23 9-2"/>
-   <path fill={`url(#${paint})`} d="M490 181c33-6 50 13 58 40-6 24-32 54-55 66l-47 35-53 27-53-43c24-12 48-35 61-56 22-40 52-63 89-69z"/>
-   <path fill="#1e221b" d="M446 311c13 6 30 17 33 30l-30 36-49 9-13-21-44 17-23-27 22-50 44 17 23-8 11 8z"/>
-   <path fill="#ed5b38" d="m354 316 15 6-24 52-13-10zm61 39 14 25-20 4-19-21z"/>
-   <path fill={`url(#${skin})`} d="M480 199c23 3 35 28 21 46l-35 46-38 17-79-37-34-6-29-17-1-7 13-6 27 3 32 9 76 14 24-51z"/>
-   <path fill="none" stroke="#78584a" d="M499 241c-27 20-56 39-72 47l-73-27m-7-12-19-10m-22 3 17 7m332-89 13-6"/>
-   <path fill="none" stroke="#ebddbf" strokeWidth="1.5" d="M475 184c18 12 36 34 33 55m-4 28-44 33m-108 6 25 9m-199 166 118-45m160 91 84-99m-181 245 54-8"/>
-   <path stroke="#25231a" d="m450 229 18-10-7 18 18-6-28 23 7-15-17 6z"/>
-  </g>
-  <g fill="#f6dabb" fontFamily="monospace" fontSize="11" letterSpacing="2"><text x="585" y="605">VELOCIDADE / 01</text><text x="104" y="379">FASE / IMPULSO</text></g>
- </svg>;
+const stages=[["Largada","Crie espaço.","Antes de tentar ganhar posições, encontre uma faixa livre. O marcador do primeiro trecho ajuda a perceber se a saída está adiantada."],["Prova","Cheque a margem.","No trecho central, compare a passagem com o plano. O relógio complementa a leitura do percurso; não substitui a atenção ao entorno."],["Chegada","Feche o plano.","Observe o último ponto de passagem e o trajeto restante. Guarde a leitura da prova para comparar com a próxima experiência."]];
+function Race({base}:{base:string}){
+ const [stage,setStage]=useState(0);
+ return <section className="vr-race">
+ <div className="vr-race-head"><p className="vr-tech">02 / DIÁRIO DE CAMPO</p><h1>O dia da corrida.</h1><p>Um percurso em três atos. Selecione o trecho para ler o que observar em cada ponto.</p></div>
+ <figure className="vr-race-photo"><img src="/concepts/velox-climb.webp" alt="Grupo de corredores sobe uma rua de concreto ao amanhecer." width="1500" height="1000" fetchPriority="high"/><figcaption>FIG. 02 — LEITURA DE PROVA / IMAGEM CONCEITUAL</figcaption></figure>
+ <div className="vr-race-notes"><svg viewBox="0 0 380 220" role="img" aria-label="Mapa esquemático com três pontos de passagem"><path d="M34 166c30-136 78-114 105-56 23 50 68 65 105 20s51-103 102-92" fill="none" stroke="#decbb9" strokeWidth="19"/><path d="M34 166c30-136 78-114 105-56 23 50 68 65 105 20s51-103 102-92" fill="none" stroke="#9e3729" strokeWidth="2" strokeDasharray="6 6"/>{[[34,166],[216,153],[346,38]].map(([x,y],i)=><g key={x}><circle cx={x} cy={y} r={i===stage?15:9} fill={i===stage?"#ed4c36":"#221c19"}/></g>)}</svg>
+ <div><div className="vr-stage-tabs" role="group" aria-label="Escolher trecho da corrida">{stages.map(([l],i)=><button type="button" key={l} aria-pressed={stage===i} onClick={()=>setStage(i)}>{l}</button>)}</div><div className="vr-stage-copy" role="status"><h2>{stages[stage][1]}</h2><p>{stages[stage][2]}</p></div><Link base={base} to="laboratorio">Ver minhas passagens</Link></div></div>
+ </section>;
 }
-
-export default function Velox(){
- const [distance,setDistance]=useState<(typeof distances)[number]>(10);
- const [minutes,setMinutes]=useState(50);
- const [splits,setSplits]=useState(false);
- const pace=minutes*60/distance;
- const segments=distance===21.1?[5,10,15,20,21.1]:distance===10?[2,4,6,8,10]:[1,2,3,4,5];
- const heading=useId();
- return <div className="vx">
-  <header className="vx-header"><a href="#vx-inicio" className="vx-brand"><Mark/><b>VELOX</b><span>PERFORMANCE</span></a>
-   <nav aria-label="Navegação Velox"><a href="#vx-metodo">Método</a><a href="#vx-ritmo">Simular ritmo <span aria-hidden="true">↗︎</span></a></nav>
-  </header>
-  <section className="vx-hero" id="vx-inicio" aria-labelledby={heading}>
-   <div className="vx-hero-copy"><p className="vx-label"><span/> ESTUDO DE MARCA · CORRIDA DE RUA</p>
-    <h1 id={heading}>RITMO É<br/> UMA <em>DECISÃO.</em></h1>
-    <p>A meta é sua. Descubra quanto tempo cada quilômetro precisa levar para chegar até ela.</p>
-    <a className="vx-button" href="#vx-ritmo">Simular meu ritmo <span aria-hidden="true">↘︎</span></a>
-   </div>
-   <figure className="vx-figure"><RunningPlate/><figcaption><span>FIG. 01 — IMPULSO</span><span>ARTE ORIGINAL / VELOX</span></figcaption></figure>
-  </section>
-  <section className="vx-signal" aria-label="Fundamentos do simulador"><span><i>01</i> DISTÂNCIA</span><span><i>02</i> TEMPO-ALVO</span><span><i>03</i> RITMO</span><span><i>04</i> PARCIAIS</span></section>
-  <section className="vx-method" id="vx-metodo">
-   <p className="vx-label">/ O MÉTODO</p>
-   <h2>DIVIDA A PROVA.<br/>LEIA O RITMO.</h2>
-   <p>Em vez de olhar só o tempo final, veja os pontos de passagem. A simulação usa ritmo constante em pista plana. Ela não prevê o esforço, a altimetria ou o desempenho real.</p>
-  </section>
-  <section className="vx-lab" id="vx-ritmo" aria-labelledby="vx-lab-title">
-   <div className="vx-lab-copy"><p className="vx-label">/ LABORATÓRIO DE RITMO</p><h2 id="vx-lab-title">DO ALVO<br/> AO KM.</h2><p>Escolha a distância. Ajuste o tempo total. O simulador recalcula o ritmo e as parciais.</p></div>
-   <div className="vx-console">
-     <fieldset><legend>01 / Distância</legend><div className="vx-distances">{distances.map(d=><button key={d} type="button" aria-pressed={distance===d} onClick={()=>{setDistance(d);setMinutes(defaultMinutes[d]);}}>{d.toLocaleString("pt-BR")} km</button>)}</div></fieldset>
-     <fieldset><legend>02 / Tempo-alvo</legend><div className="vx-time">
-       <button type="button" aria-label="Reduzir tempo-alvo em um minuto" onClick={()=>setMinutes(m=>Math.max(10,m-1))} disabled={minutes===10}>−</button>
-       <output aria-live="polite" aria-label="Tempo total">{clock(minutes*60)} <small>total</small></output>
-       <button type="button" aria-label="Aumentar tempo-alvo em um minuto" onClick={()=>setMinutes(m=>Math.min(240,m+1))} disabled={minutes===240}>+</button>
-     </div>
-     <label className="vx-range"><span>Ajuste de tempo em minutos</span><input aria-label="Ajuste de tempo em minutos" type="range" min="10" max="240" value={minutes} onChange={e=>setMinutes(Number(e.currentTarget.value))} /></label></fieldset>
-     <div className="vx-result" role="status"><span>Ritmo médio</span><strong>{clock(pace)}<small> /km</small></strong></div>
-     <button className="vx-toggle" type="button" aria-expanded={splits} aria-controls="vx-splits-table" onClick={()=>setSplits(v=>!v)}>{splits?"Ocultar parciais":"Ver parciais"} <span aria-hidden="true">{splits?"−":"+"}</span></button>
-     <div id="vx-splits-table" hidden={!splits}><table><caption className="vx-sr">Passagens acumuladas no ritmo escolhido</caption><thead><tr><th scope="col">Distância</th><th scope="col">Tempo acumulado</th></tr></thead><tbody>{segments.map(km=><tr key={km}><th scope="row">{km.toLocaleString("pt-BR")} km</th><td>{clock(km*pace)}</td></tr>)}</tbody></table></div>
-   </div>
-  </section>
-  <footer className="vx-footer"><div className="vx-brand"><Mark/><b>VELOX</b><span>PERFORMANCE</span></div><p>Protótipo conceitual da Kubo Web. Não é cliente real, produto comercial ou orientação de treino.</p></footer>
- </div>;
+const distances=[5,10,21.1,42.195] as const;type Distance=(typeof distances)[number];const normal:Record<Distance,number>={5:25,10:50,21.1:110,42.195:235};
+const marks: Record<Distance,number[]>={5:[1,2,3,4,5],10:[2,4,6,8,10],21.1:[5,10,15,20,21.1],42.195:[10,20,30,40,42.195]};
+function Lab(){
+ const [distance,setDistance]=useState<Distance>(10);const [minutes,setMinutes]=useState(50);const pace=minutes*60/distance;
+ return <section className="vr-lab">
+ <div className="vr-lab-head"><p className="vr-tech">03 / SIMULADOR</p><h1>O relógio<br/><em>tem um plano.</em></h1><p>Informe a distância e o tempo-alvo. O cálculo divide o tempo total pela distância e assume ritmo constante.</p><p className="vr-lab-note">Dados temporários, sem envio. A previsão não considera terreno, clima ou esforço.</p></div>
+ <div className="vr-lab-board">
+  <div className="vr-lab-controls"><fieldset><legend>Distância</legend><div className="vr-distance" role="group" aria-label="Escolher distância">{distances.map(d=><button key={d} type="button" aria-pressed={distance===d} onClick={()=>{setDistance(d);setMinutes(normal[d]);}}>{d===42.195?"42,195":d.toLocaleString("pt-BR")} km</button>)}</div></fieldset>
+  <fieldset><legend>Tempo-alvo</legend><div className="vr-step"><button type="button" aria-label="Reduzir um minuto" disabled={minutes===10} onClick={()=>setMinutes(m=>Math.max(10,m-1))}>−</button><output aria-live="polite">{secs(minutes*60)}</output><button type="button" aria-label="Aumentar um minuto" disabled={minutes===420} onClick={()=>setMinutes(m=>Math.min(420,m+1))}>+</button></div><label>Ajustar tempo em minutos<input type="range" min={10} max={420} value={minutes} onChange={e=>setMinutes(Number(e.currentTarget.value))}/></label></fieldset></div>
+  <div className="vr-readout" role="status"><span>RITMO MÉDIO</span><b>{secs(pace)}<small> /km</small></b></div>
+  <table><caption>Passagens acumuladas</caption><thead><tr><th scope="col">Distância</th><th scope="col">Tempo previsto</th></tr></thead><tbody>{marks[distance].map(n=><tr key={n}><th scope="row">{n.toLocaleString("pt-BR")} km</th><td>{secs(n*pace)}</td></tr>)}</tbody></table>
+ </div>
+ </section>;
+}
+export default function Velox({page,base}:{page:string;base:string}){
+ const current:Page=routes.some(([s])=>s===page)?page as Page:"inicio";const root=base.replace(/\/$/,"");
+ return <div className="vr">
+  <header className="vr-nav"><a href={root+"/inicio"}><Wordmark/></a><nav aria-label="Navegação Velox">{routes.map(([id,name])=><a key={id} href={root+"/"+id} aria-current={current===id?"page":undefined}>{name}</a>)}</nav></header>
+  <main className={"vr-content vr-view-"+current}>{current==="programas"?<Programs base={root}/>:current==="corrida"?<Race base={root}/>:current==="laboratorio"?<Lab/>:<Home base={root}/>}</main>
+  <footer className="vr-footer"><Wordmark/><p>Velox Performance é um estudo conceitual da Kubo Web. Nenhum cliente, serviço, treino prescrito ou resultado real é representado.</p></footer>
+ </div>
 }

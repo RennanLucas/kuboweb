@@ -4,6 +4,7 @@ import path from "path";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { componentTagger } from "lovable-tagger";
 import { collection, collectionPath } from "./src/materia/world/case-catalogue";
+import {conceptBase,conceptPages} from "./src/materia/world/concept-routes";
 
 const SITE_URL = "https://www.kuboweb.com.br";
 
@@ -11,6 +12,7 @@ type SeoRoute = {
   path: string;
   title: string;
   description: string;
+  noindex?: boolean;
 };
 
 const staticSeoRoutes: SeoRoute[] = [
@@ -99,6 +101,7 @@ const withRouteSeo = (sourceHtml: string, route: SeoRoute) => {
   let html = sourceHtml.replace(/<title>[\s\S]*?<\/title>/, `<title>${route.title}</title>`);
 
   html = replaceMeta(html, "name", "description", route.description);
+  if(route.noindex)html=replaceMeta(html,"name","robots","noindex, nofollow");
   html = replaceMeta(html, "property", "og:url", url);
   html = replaceMeta(html, "property", "og:title", route.title);
   html = replaceMeta(html, "property", "og:description", route.description);
@@ -147,13 +150,16 @@ const routeSeoHtmlPlugin = (): Plugin => ({
     });
 
     const caseRoutes=collection.map(item=>({path:collectionPath(item.slug),title:item.name+" — Estudo conceitual | Kubo Web",description:item.brief}));
-    for (const route of [...staticSeoRoutes, ...caseRoutes, ...cityRoutes]) {
+    const conceptRoutes: SeoRoute[]=collection.flatMap((item,index)=>conceptPages[index].map(([slug,label])=>({
+      path:conceptBase(item.slug)+"/"+slug,title:item.name+" | "+label+" · Projeto conceitual",description:item.brief,noindex:true
+    })));
+    for (const route of [...staticSeoRoutes, ...caseRoutes, ...cityRoutes, ...conceptRoutes]) {
       const routeDir = path.join(distDir, route.path.replace(/^\//, ""));
       mkdirSync(routeDir, { recursive: true });
       writeFileSync(path.join(routeDir, "index.html"), withRouteSeo(baseHtml, route), "utf8");
     }
 
-    console.log(`route SEO HTML written (${staticSeoRoutes.length + caseRoutes.length + cityRoutes.length} routes)`);
+    console.log(`route SEO HTML written (${staticSeoRoutes.length + caseRoutes.length + cityRoutes.length + conceptRoutes.length} routes)`);
   },
 });
 

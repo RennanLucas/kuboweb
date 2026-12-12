@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import "./Velox.css";
 
 type Page="inicio"|"programas"|"corrida"|"laboratorio";
@@ -13,15 +13,41 @@ const secs=(n:number)=>{const t=Math.round(n), h=Math.floor(t/3600), m=Math.floo
 function Chevron(){return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h11m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.5"/></svg>;}
 function Wordmark(){return <span className="vr-word" aria-label="Velox Performance"><svg aria-hidden="true" width="34" height="26" viewBox="0 0 34 26"><path d="M0 1h7l7 15L27 1h7L14 26Zm12 0h8l-5 6Z" fill="currentColor"/></svg><b>VELOX</b><small>PERFORMANCE</small></span>}
 function Link({base,to,children}: {base:string;to:Page;children:string}){return <a className="vr-link" href={base+"/"+to}>{children}<Chevron/></a>}
-function Home({base}:{base:string}){return <>
- <section className="vr-home-hero">
-  <img className="vr-hero-image" src="/concepts/velox-sprint.webp" alt="Corredora acelera na pista escura, sob luz vermelha." width="1500" height="1000" fetchPriority="high"/>
-  <div className="vr-home-copy"><p className="vr-tech"><i/> CORRIDA DE RUA / PROJETO CONCEITUAL</p><h1>Corra com<br/><em>intenção.</em></h1><p>Do primeiro quilômetro à linha de chegada. Uma marca de corrida em que ritmo, consistência e leitura de prova vêm antes da pressa.</p><Link base={base} to="programas">Escolher meu percurso</Link></div>
-  <div className="vr-hero-index"><span>01 / THE RUN SERIES</span><span>PLANO · CAMPO · RITMO</span></div>
+const sectors=[
+ {name:"Largada",note:"Encontre uma faixa livre antes de tentar ganhar posições.",factor:.2,point:[90,149]},
+ {name:"Ponto médio",note:"Compare o relógio com a passagem planejada. Leia o terreno antes de ajustar o ritmo.",factor:.5,point:[322,105]},
+ {name:"Chegada",note:"Encerre a simulação no tempo-alvo e compare os pontos de passagem.",factor:1,point:[651,40]},
+];
+function Home({base}:{base:string}){
+ const [distance,setDistance]=useState<Distance>(10);
+ const [minutes,setMinutes]=useState(50);
+ const [sector,setSector]=useState(1);
+ const point=sectors[sector], mark=distance*point.factor;
+ const format=(n:number)=>n.toLocaleString("pt-BR",{maximumFractionDigits:3});
+ return <>
+ <section className="vr-stage" style={{"--vx-route-segment":[.13,.47,.92][sector]} as CSSProperties}>
+  <article className="vr-contour" data-sector={sector}>
+   <img className="vr-contour-photo" src="/concepts/velox-sprint.webp" alt="Corredora em aceleração em uma pista escura." width="1500" height="1000" fetchPriority="high"/>
+   <div className="vr-contour-title"><p className="vr-tech">VELOX / CADERNO DE PROVA</p><h1><span>Leia a</span><span>corrida.</span></h1><p>Escolha uma meta. Veja onde o relógio deve estar em cada trecho.</p></div>
+   <svg className="vr-pace-map" viewBox="0 0 710 190" preserveAspectRatio="none" aria-hidden="true">
+    <path className="vr-pace-trail" d="M0 168Q50 144 90 149C165 162 231 69 322 105S512 100 651 40L710 29" pathLength="100"/>
+    <path className="vr-pace-active" d="M0 168Q50 144 90 149C165 162 231 69 322 105S512 100 651 40L710 29" pathLength="1"/>
+    {sectors.map((s,i)=><circle key={s.name} cx={s.point[0]} cy={s.point[1]} r={sector===i?7:4} className={sector===i?"vr-map-live":""}/>)}
+   </svg>
+   <div className="vr-sector-index" role="group" aria-label="Trecho da prova">{sectors.map((s,i)=><button key={s.name} type="button" aria-pressed={sector===i} onClick={()=>setSector(i)}><span>0{i+1}</span>{s.name}</button>)}</div>
+  </article>
+  <div className="vr-split-board">
+   <div className="vr-split-top"><p className="vr-tech">SIMULAÇÃO / PISTA PLANA</p><span aria-hidden="true">+/-</span></div>
+   <fieldset><legend>Distância da prova</legend><div className="vr-split-distance">{distances.slice(0,3).map(d=><button key={d} type="button" aria-pressed={distance===d} onClick={()=>{setDistance(d);setMinutes(normal[d]);}}>{format(d)} km</button>)}</div></fieldset>
+   <fieldset><legend>Tempo-alvo</legend><div className="vr-split-steps"><button type="button" aria-label="Reduzir tempo-alvo em um minuto" disabled={minutes===10} onClick={()=>setMinutes(m=>Math.max(m-1,10))}>−</button><span className="vr-split-target">{secs(minutes*60)}</span><button type="button" aria-label="Aumentar tempo-alvo em um minuto" disabled={minutes===420} onClick={()=>setMinutes(m=>Math.min(m+1,420))}>+</button></div></fieldset>
+   <div className="vr-split-result" role="status"><p>{point.name} <span>{format(mark)} km</span></p><strong>{secs(minutes*60*point.factor)}</strong><p className="vr-split-sub">{secs(minutes*60/distance)} min/km de média</p><p>{point.note}</p></div>
+   <a href={base+"/laboratorio?distancia="+distance+"&minutos="+minutes} className="vr-handoff">Abrir este plano no laboratório <Chevron/></a>
+  </div>
  </section>
- <section className="vr-home-lead"><p className="vr-tech">01 / O PONTO DE PARTIDA</p><h2>A próxima corrida começa antes da largada.</h2><p>Escolha um programa-modelo, revise os três trechos da prova e traduza o seu tempo-alvo em passagens no laboratório.</p></section>
- <section className="vr-route-list" aria-label="Explore a Velox">{[["programas","01","A estrutura","Selecione entre três percursos e veja as fases de cada ciclo."],["corrida","02","O dia da prova","Explore o que muda na largada, no corpo da prova e na chegada."],["laboratorio","03","A matemática","Converta distância e tempo em ritmo e passagens."]].map(([to,n,title,desc])=><a key={to} href={base+"/"+to}><span>{n}</span><strong>{title}</strong><p>{desc}</p><Chevron/></a>)}</section>
- </>}
+ <section className="vr-home-lead"><p className="vr-tech">O CADERNO VELOX</p><h2>O tempo final não conta a prova toda.</h2><p>Estudo conceitual de corrida de rua. O simulador supõe ritmo constante e não avalia esforço ou prescreve treino.</p></section>
+ <section className="vr-route-list" aria-label="Explore a Velox">{[["programas","01","A estrutura","Compare ciclos fictícios e investigue o objetivo de cada fase."],["corrida","02","O dia da prova","Da primeira faixa livre à última marcação."],["laboratorio","03","A matemática","Converta distância e tempo em passagens."]].map(([to,n,title,desc])=><a key={to} href={base+"/"+to}><span>{n}</span><strong>{title}</strong><p>{desc}</p><Chevron/></a>)}</section>
+ </>;
+}
 function Programs({base}:{base:string}){
  const [plan,setPlan]=useState(0);const [phase,setPhase]=useState(0);const p=plans[plan];
  return <section className="vr-program">
@@ -46,8 +72,15 @@ function Race({base}:{base:string}){
 }
 const distances=[5,10,21.1,42.195] as const;type Distance=(typeof distances)[number];const normal:Record<Distance,number>={5:25,10:50,21.1:110,42.195:235};
 const marks: Record<Distance,number[]>={5:[1,2,3,4,5],10:[2,4,6,8,10],21.1:[5,10,15,20,21.1],42.195:[10,20,30,40,42.195]};
+function initialLab(){
+ const q=new URLSearchParams(typeof window==="undefined"?"":window.location.search);
+ const distance=distances.find(d=>d===Number(q.get("distancia")))||10;
+ const value=Number(q.get("minutos"));
+ return {distance,minutes:Number.isSafeInteger(value)&&value>=10&&value<=420?value:normal[distance]};
+}
 function Lab(){
- const [distance,setDistance]=useState<Distance>(10);const [minutes,setMinutes]=useState(50);const pace=minutes*60/distance;
+ const [seed]=useState(initialLab);
+ const [distance,setDistance]=useState<Distance>(seed.distance);const [minutes,setMinutes]=useState(seed.minutes);const pace=minutes*60/distance;
  return <section className="vr-lab">
  <div className="vr-lab-head"><p className="vr-tech">03 / SIMULADOR</p><h1>O relógio<br/><em>tem um plano.</em></h1><p>Informe a distância e o tempo-alvo. O cálculo divide o tempo total pela distância e assume ritmo constante.</p><p className="vr-lab-note">Dados temporários, sem envio. A previsão não considera terreno, clima ou esforço.</p></div>
  <div className="vr-lab-board">

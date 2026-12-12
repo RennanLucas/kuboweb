@@ -616,7 +616,7 @@ export default function Studio({ path }: { path: string }) {
       <div className="kw demo"><SEO title={W[j][0] + " — Demonstração"} description="Protótipo conceitual da Kubo Web." path={u} noindex/><a className="demo-return" href={u}>← Voltar ao case {W[j][0]}</a><main className="case-interactive"><h1 className="sr-only">{W[j][0]} — Estudo conceitual</h1><ProjectDemo project={j}/></main></div>
     );
   return (
-    <div className={"kw " + (home ? "front taste-front" : "inside taste-inner")} id="topo">
+    <div className={"kw " + (home ? "front taste-front" : "inside taste-inner")+(u==="/portfolio"?" taste-portfolio-exhibit":"")} id="topo">
       <FrameMotion route={u}/>
       <SEO
         title={names[u]}
@@ -647,11 +647,7 @@ export default function Studio({ path }: { path: string }) {
         ) : j >= 0 ? (
           <Case n={j} />
         ) : u === "/portfolio" ? (
-          <><TasteMast label="Portfólio / Estudos autorais" title="Da arquitetura à interface." copy="Sete marcas conceituais para explorar. Cada projeto resolve um problema diferente e tem um protótipo independente." tone="ink">
-            <nav aria-label="Coleção de sete projetos" className="world-directory">
-             {collection.map((item,n)=><a key={item.slug} href={"#case-"+item.slug}><span>{String(n+1).padStart(2,"0")}</span><strong>{item.name}</strong><A/></a>)}
-            </nav>
-          </TasteMast><WorldIndex/>
+          <><WorldIndex/>
           <section className="world-archive" aria-labelledby="world-archive-title"><h2 id="world-archive-title">Laboratório anterior</h2><p>Os estudos Nexo, Forma e Atlas continuam disponíveis.</p>
            <nav aria-label="Índice dos projetos" className="taste-project-index" id="laboratorio-portfolio">
             {W.map(([name,slug,discipline],n)=><a key={slug} href={"#case-"+slug}><span>0{n+1}</span><div><strong>{name}</strong><small>{discipline}</small></div><A/></a>)}

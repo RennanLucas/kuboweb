@@ -79,3 +79,38 @@
  .cln-thought h1{max-width:11ch;}.cln-footer nav{gap:8px 14px;}
  .cln-questions summary{line-height:1.4;padding-top:9px;}
 }
+
+/* The first screen is a simple guide, not a campaign banner. */
+.cln-arrival{
+ display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);grid-template-areas:"heading answer" "steps answer";
+ column-gap:clamp(24px,7vw,105px);row-gap:clamp(15px,2vw,31px);align-items:start;
+ padding:clamp(31px,6vw,85px) max(20px,6vw) clamp(36px,7vw,100px);
+ background:#f5ebdf;border-bottom:1px solid var(--cln-line);
+}
+.cln-arrival__headline{grid-area:heading;align-self:end;}
+.cln-arrival__headline h1{font-size:clamp(50px,7.6vw,117px);margin:.12em 0;}
+.cln-arrival__headline>p:last-child{max-width:35ch;}
+.cln-arrival__steps{grid-area:steps;list-style:none;padding:0;margin:0;border-top:1px solid #b5a192;}
+.cln-arrival__steps li{border-bottom:1px solid #b5a192;}
+.cln-arrival__steps button{
+ cursor:pointer;width:100%;min-height:59px;border:0;padding:9px 4px;background:transparent;color:#3f3035;
+ display:grid;grid-template-columns:26px minmax(0,1fr) 20px;align-items:center;gap:7px;text-align:left;font:650 clamp(.82rem,1.4vw,1.12rem)/1.24 system-ui;
+}
+.cln-arrival__steps li button[aria-pressed=true]{background:#692d44;color:#fff9f0;padding-inline:9px;}
+.cln-arrival__steps button span:first-child{font-size:.72rem;font-weight:550;}
+.cln-arrival__answer{grid-area:answer;background:#3b2a2b;color:#faeee5;min-width:0;}
+.cln-arrival__answer figure{margin:0;}
+.cln-arrival__answer img{width:100%;height:clamp(210px,32vw,410px);object-fit:cover;object-position:50% 58%;}
+.cln-arrival__answer figcaption{padding:8px 17px;display:flex;align-items:center;justify-content:space-between;gap:9px;color:#eed8d0;border-bottom:1px solid #927d79;font-size:.7rem;letter-spacing:.05em;}
+.cln-arrival__story{min-height:210px;padding:clamp(15px,3vw,39px);}
+.cln-arrival__story h2{font-size:clamp(30px,4.4vw,62px);}
+.cln-arrival__story p{line-height:1.52;color:#f6e5de;}
+.cln-arrival__story .cln-link{color:#f9ebe5;}
+.cln-arrival__story .cln-format button[aria-pressed=true]{background:#f2e4d5;color:#402d35;}
+@media(max-width:740px){
+ .cln-arrival{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "steps" "answer";row-gap:17px;padding-inline:19px;}
+ .cln-arrival__headline h1{font-size:clamp(49px,12vw,77px);}
+ .cln-arrival__steps button{min-height:49px;}
+ .cln-arrival__answer img{height:clamp(150px,39vw,300px);}
+ .cln-arrival__story{min-height:0;}
+}

@@ -22,25 +22,88 @@ function Header({base,page}:{base:string;page:Page}){return <header className="p
  <nav aria-label="Pulsar">{pages.map(([slug,label])=><a key={slug} href={route(base,slug)} aria-current={page===slug?"page":undefined}>{label}{slug==="console"&&<Arrow diagonal/>}</a>)}</nav>
  <span className="plr-badge">Estudo conceitual</span>
  </header>;}
-function HeroImage(){return <figure className="plr-instrument"><picture><source media="(max-width: 630px)" srcSet="/concepts/pulsar-interferometer-760.webp"/><img src="/concepts/pulsar-interferometer.webp" alt="Instrumento óptico conceitual de titânio com anéis e abertura azul em laboratório" width="1200" height="800" fetchPriority="high"/></picture><figcaption><span>FIG. 01 — INTERFERÔMETRO</span><span>ARTE CONCEITUAL</span></figcaption></figure>;}
+const operationPlans = [
+ ["Separar trechos por fonte antes de comparar.","Agrupar menções parecidas sem inferir demanda.","Propor um teste que diferencie intenção de ação."],
+ ["Abrir os pedidos sintéticos e extrair apenas o assunto.","Separar dúvidas, alterações e pedidos incompletos.","Montar uma fila de revisão, sem enviar respostas."],
+ ["Separar o que foi observado da interpretação.","Escolher a fricção que impede a próxima ação.","Desenhar um teste de rótulo mantendo o layout fixo."],
+] as const;
+const evidenceSources = [
+ ["Notas de entrevista / 08 entradas","Notas de entrevista / temas recorrentes","Ficha de hipótese / lacunas"],
+ ["Fila sintética / 12 mensagens","Fila sintética / agrupamentos","Tabela de encaminhamento / revisão"],
+ ["Notas de teste / 06 observações","Descrição da tarefa / descoberta","Protocolo local / variação de rótulo"],
+] as const;
 
-function Home({base}:{base:string}){return <>
- <section className="plr-hero">
-  <div className="plr-hero-copy">
-   <p className="plr-label"><span/> SISTEMAS PARA TRABALHO ASSISTIDO</p>
-   <h1>O trabalho,<br/>em <em>fase.</em></h1>
-   <p className="plr-deck">Coordene fluxos assistidos por IA, acompanhe o que foi usado e mantenha a decisão final com você.</p>
-   <a className="plr-cta" href={route(base,"console")}>Abrir console <Arrow diagonal/></a>
-  </div>
-  <HeroImage/>
- </section>
- <section className="plr-premise">
-  <p className="plr-label">01 / PRINCÍPIO DE PRODUTO</p>
-  <h2>Resposta não basta.<br/>Mostre o caminho.</h2>
-  <div><p>Entradas viram etapas verificáveis. Você pode parar no meio, abrir a trilha de evidências e revisar o próximo passo.</p><a href={route(base,"plataforma")} className="plr-inline">Explorar a plataforma <Arrow/></a></div>
- </section>
- <section className="plr-home-index"><h2>Três pontos de partida.</h2><ol>{workflows.map((w,i)=><li key={w.id}><a href={route(base,"fluxos")+"?fluxo="+w.id}><span className="plr-mono">0{i+1} / {w.team}</span><strong>{w.title}</strong><Arrow diagonal/></a></li>)}</ol></section>
- </>;}
+function Home({base}:{base:string}){
+ const [selected,select]=useScenario();
+ const [done,setDone]=useState(()=>readRunProgress(1));
+ const [inspected,setInspected]=useState(()=>Math.max(0,readRunProgress(1)-1));
+ const active=workflows[selected];
+ const pass=done===3;
+ const isEvidence=inspected<done;
+ const inspectId=useId();
+ const slug=active.id;
+ const runHref=route(base,"console")+"?fluxo="+slug+"&etapas="+done;
+ const scenarioHref=route(base,"fluxos")+"?fluxo="+slug;
+ function choose(i:number){
+  select(i);setDone(1);setInspected(0);
+ }
+ function advance(){
+  if(pass){setDone(0);setInspected(0);return;}
+  setInspected(done);setDone(done+1);
+ }
+ return <>
+  <section className="plr-desk" aria-labelledby="plr-desk-title">
+   <div className="plr-desk-frame">
+    <header className="plr-desk-mast">
+     <div><p className="plr-label"><span/> PULSAR LAB / SIMULAÇÃO LOCAL</p><h1 id="plr-desk-title">Mesa de execução<span>.</span></h1></div>
+     <p>Inspecione os dados, execute o próximo passo e leve a trilha ao console. Nenhum modelo ou serviço externo está conectado.</p>
+    </header>
+    <div className="plr-desk-selector" role="group" aria-label="Cenários da mesa">
+     {workflows.map((w,i)=><button key={w.id} type="button" aria-pressed={i===selected} onClick={()=>choose(i)}><span>0{i+1}</span>{w.label}</button>)}
+    </div>
+    <div className="plr-desk-task">
+     <div><p className="plr-label">{active.team} / AMOSTRA #{String(selected+1).padStart(2,"0")}</p><h2>{active.title}</h2></div>
+     <p className="plr-desk-state" role="status"><span data-complete={pass}/>{done===1?"1 de 3 etapas":done+" de 3 etapas"}</p>
+    </div>
+    <div className="plr-desk-work">
+     <ol className="plr-desk-timeline" aria-label="Etapas inspecionáveis">
+      {active.checkpoints.map((label,i)=><li key={label} data-complete={i<done}>
+       <button type="button" aria-controls={inspectId} aria-pressed={i===inspected} onClick={()=>setInspected(i)}>
+        <span className="plr-desk-step">{i<done?<svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><path d="m4.5 9 3 3 6-6" fill="none" stroke="currentColor" strokeWidth="2"/></svg>:String(i+1).padStart(2,"0")}</span>
+        <span><strong>{label}</strong><small>{i<done?"Evidência disponível":i===done?"Próxima etapa":"Em espera"}</small></span>
+        <Arrow/>
+       </button>
+      </li>)}
+     </ol>
+     <section className="plr-desk-inspector" id={inspectId} aria-labelledby={inspectId+"-title"} aria-live="polite">
+      <p className="plr-label">{isEvidence?"REGISTRO OBSERVÁVEL":"PLANO LOCAL"} / 0{inspected+1}</p>
+      <h3 id={inspectId+"-title"}>{active.checkpoints[inspected]}</h3>
+      <p>{isEvidence?active.evidence[inspected]:operationPlans[selected][inspected]}</p>
+      <p className="plr-desk-source"><span>FONTE FICTÍCIA</span>{evidenceSources[selected][inspected]}</p>
+     </section>
+    </div>
+    <footer className="plr-desk-tools">
+     <button className="plr-desk-run" type="button" onClick={advance}>{pass?"Reiniciar amostra":done===0?"Executar primeira etapa":"Executar próxima etapa"} <Arrow/></button>
+     <a href={runHref}>Abrir no console <Arrow diagonal/></a>
+     <span>{pass?"REVISÃO DISPONÍVEL":"MODO DE EXEMPLO"}</span>
+    </footer>
+   </div>
+  </section>
+  <section className="plr-desk-edition">
+   <div>
+    <p className="plr-label">CADERNO / ARQUITETURA DE PRODUTO</p>
+    <h2>Rastreie uma decisão até o dado que a sustenta.</h2>
+    <p>O sinal pode ser forte sem ser suficiente. Uma etapa concluída mostra sua fonte; a revisão final continua nas mãos de uma pessoa.</p>
+    <a className="plr-inline" href={route(base,"plataforma")}>Como a plataforma funciona <Arrow/></a>
+    <a className="plr-inline" href={scenarioHref}>Ficha deste fluxo <Arrow/></a>
+   </div>
+   <InstrumentCaption/>
+  </section>
+ </>;
+}
+function InstrumentCaption(){
+ return <figure className="plr-desk-image"><picture><source media="(max-width: 630px)" srcSet="/concepts/pulsar-interferometer-760.webp"/><img src="/concepts/pulsar-interferometer.webp" alt="Instrumento óptico conceitual de titânio em laboratório" width="1200" height="800" loading="lazy"/></picture><figcaption>ESTUDO DE FORMA / INTERFERÔMETRO 01</figcaption></figure>;
+}
 
 const layers=[
  ["Insumos","Comece por material identificado, não por uma caixa de texto em branco.","Notas de pesquisa|Ficha de hipótese|Escopo de teste"],
@@ -65,6 +128,11 @@ function Platform({base}:{base:string}){
  </section>;
 }
 function useScenario(){return useState(()=>{if(typeof window==="undefined")return 0;const slug=new URLSearchParams(window.location.search).get("fluxo");return Math.max(0,workflows.findIndex(w=>w.id===slug));});}
+function readRunProgress(fallback:number){
+ if(typeof window==="undefined")return fallback;
+ const value=new URLSearchParams(window.location.search).get("etapas");
+ return value!==null&&/^[0-3]$/.test(value)?Number(value):fallback;
+}
 function Flows({base}:{base:string}){
  const [selected,select]=useScenario();const active=workflows[selected];
  return <section className="plr-flows">
@@ -80,7 +148,7 @@ function Flows({base}:{base:string}){
  </section>;
 }
 function Console({base}:{base:string}){
- const [selected,select]=useScenario();const [step,setStep]=useState(0);const [running,setRunning]=useState(false);const [reviewed,setReviewed]=useState(false);const [expanded,setExpanded]=useState(false);const active=workflows[selected];const finished=step===3;
+ const [selected,select]=useScenario();const [step,setStep]=useState(()=>readRunProgress(0));const [running,setRunning]=useState(false);const [reviewed,setReviewed]=useState(false);const [expanded,setExpanded]=useState(false);const active=workflows[selected];const finished=step===3;
  useEffect(()=>{
   if(!running||step===3)return;
   const timer=window.setTimeout(()=>{setStep(step+1);if(step===2)setRunning(false);},510);
@@ -89,7 +157,7 @@ function Console({base}:{base:string}){
  function reset(next:number){select(next);setStep(0);setRunning(false);setReviewed(false);setExpanded(false);}
  function start(){if(running){setRunning(false);return;} if(finished)reset(selected);setRunning(true);}
  return <section className="plr-console">
-  <header className="plr-console-head"><p className="plr-label">04 / SIMULAÇÃO LOCAL</p><h1>Console de execução</h1><p className="plr-deck">Ambiente de demonstração. Não há modelo de IA conectado, conta ou ação externa.</p><a className="plr-inline" href={route(base,"fluxos")}>Voltar aos fluxos <Arrow/></a></header>
+  <header className="plr-console-head"><p className="plr-label">04 / SIMULAÇÃO LOCAL</p><h1>Console de execução</h1><p className="plr-deck">Ambiente de demonstração. Não há modelo de IA conectado, conta ou ação externa.</p><a className="plr-inline" href={route(base,"fluxos")+"?fluxo="+active.id}>Voltar aos fluxos <Arrow/></a></header>
   <div className="plr-terminal">
    <div className="plr-terminal-bar"><span><i/> SESSÃO / PULSAR LAB</span><span>AMOSTRA FICTÍCIA</span></div>
    <div className="plr-terminal-body">
@@ -111,7 +179,7 @@ function Console({base}:{base:string}){
 }
 export default function Pulsar({page,base}:{page:string;base:string}){
  const active:Page=page==="plataforma"||page==="fluxos"||page==="console"?page:"inicio";
- return <main className="plr"><a className="plr-skip" href="#plr-content">Pular para o conteúdo</a><Header page={active} base={base}/>
+ return <main className="plr" data-page={active}><a className="plr-skip" href="#plr-content">Pular para o conteúdo</a><Header page={active} base={base}/>
   <div id="plr-content">{active==="plataforma"?<Platform base={base}/>:active==="fluxos"?<Flows base={base}/>:active==="console"?<Console base={base}/>:<Home base={base}/>}</div>
   <footer className="plr-foot"><Brand base={base}/><p>Estudo conceitual da Kubo Web. Nenhum serviço de IA é oferecido.</p><nav aria-label="Navegação de rodapé da Pulsar"><a href={route(base,"plataforma")}>Plataforma</a><a href={route(base,"fluxos")}>Fluxos</a></nav></footer>
  </main>;

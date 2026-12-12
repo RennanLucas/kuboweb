@@ -27,3 +27,55 @@
 .cv-opening,.cv-manifest,.cv-spread,.cv-planstory,.cv-index{grid-template-columns:minmax(0,1fr)}.cv-opening{gap:21px}.cv-opening h1,.cv-section-title h1{font-size:clamp(3.9rem,13vw,7.2rem)}.cv-frontphoto img,.cv-project-main img,.cv-gallery-view img,.cv-studio-image img{aspect-ratio:1.38/1}.cv-manifest{gap:17px}.cv-spread img{aspect-ratio:1.42/1}.cv-spread figcaption{min-height:38px}.cv-site figcaption{padding-block:8px}.cv-project-main>span{position:static}.cv-gallery figcaption{align-items:start}.cv-contact-sheet{gap:4px}.cv-contact-sheet img{aspect-ratio:1.2/1}.cv-footer{grid-template-columns:auto 1fr;align-items:start;padding-block:27px}.cv-footer-nav{grid-column:2}}
 
 .cv-footer-nav{display:flex;flex-wrap:wrap;gap:0 15px;align-items:center;font-size:.84rem}
+
+.cv-walk{position:relative;background:#242921;color:#fbf6e8;isolation:isolate}
+.cv-walk .cv-walk-figure{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(490px,58vw,780px)}
+.cv-walk-media,.cv-walk-figure::after{position:absolute;inset:0}
+.cv-walk-figure::after{content:"";z-index:-1;background:linear-gradient(0deg,rgba(13,18,13,.81),transparent 47%),linear-gradient(135deg,rgba(13,18,13,.67) 0%,transparent 48%);pointer-events:none}
+.cv-walk-media{z-index:-2;background:#222b21}
+.cv-site .cv-walk-media img{width:100%;height:100%;object-fit:cover}
+.cv-walk-imprint{position:absolute;top:clamp(16px,4.7vw,69px);left:var(--cv-g);color:#fffdf2;line-height:1.3}
+.cv-walk-imprint .cv-label,.cv-walk-caption .cv-label{letter-spacing:.13em;color:#fff5dd}
+.cv-site .cv-walk-imprint h1{font-size:clamp(2rem,4.45vw,5.6rem);letter-spacing:-.078em;line-height:.94;margin:.3em 0 .12em;text-shadow:0 1px 12px #0e160b8a}
+.cv-walk-imprint>span{font-size:.77rem}
+.cv-walk-camera{position:absolute;top:clamp(16px,4.7vw,69px);right:var(--cv-g);display:grid;gap:2px;text-align:right;color:#fffdf2;text-shadow:0 1px 9px #0e160c;background:#1e281f92;border-left:1px solid #fefbd58a;padding:.48em .7em;font:500 .62rem/1.24 "Courier New",monospace;letter-spacing:.14em}
+.cv-walk-camera strong{font-weight:600;font-size:1.14rem}
+.cv-walk-caption{position:absolute;left:var(--cv-g);bottom:clamp(22px,4vw,58px);max-width:calc(100% - 430px);padding-top:12px;border-top:1px solid #f7f0d5aa;text-shadow:0 1px 9px #182015}
+.cv-site .cv-walk-caption h2{font-size:clamp(1.8rem,4vw,4.1rem);letter-spacing:-.047em;margin:6px 0 5px;line-height:1.02}
+.cv-walk-caption p:last-child{font-size:clamp(.87rem,1.25vw,1.14rem);line-height:1.4;max-width:35ch}
+.cv-walk-console{position:absolute;z-index:2;right:var(--cv-g);bottom:calc(65px + clamp(14px,3vw,41px));width:clamp(285px,28vw,420px);padding:12px clamp(9px,1.2vw,18px) 3px;background:#eae7d7;color:#292d25;border:1px solid #f8f7e4;box-shadow:0 21px 58px #12171175}
+.cv-walk-console-head,.cv-walk-stepper{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cv-walk-console-head{padding-bottom:7px;border-bottom:1px solid #aeb0a2}
+.cv-walk-console-head>span,.cv-walk-stepper>span{font:600 .61rem/1.2 "Courier New",monospace;letter-spacing:.08em}
+.cv-walk-plan{position:relative;min-width:0;aspect-ratio:320/188;margin:4px auto}
+.cv-walk-plan>svg{width:100%;height:100%;display:block}
+.cv-walk-plan button{position:absolute;translate:-50% -50%;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;border-radius:50%}
+.cv-walk-plan button span{display:grid;place-items:center;min-width:32px;min-height:32px;background:#f3eed9;color:#33392d;border:1px solid #7c806f;border-radius:50%;font:700 .69rem/1 "Courier New",monospace}
+.cv-walk-plan button[aria-pressed=true] span{background:#394435;border-color:#394435;color:#fff9e4;box-shadow:0 0 0 3px #ecede0}
+.cv-walk-plan button:hover span{border-color:#343b2e}
+.cv-walk-stepper{border-top:1px solid #aeb0a2}
+.cv-walk-stepper button{display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;font-size:1.13rem}
+.cv-walk-stepper button:hover{background:#d9d9c6}
+.cv-walk-sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0 var(--cv-g);min-height:65px;background:#292f26;border-top:1px solid #9da08c72}
+.cv-walk-sequence li{display:flex;min-width:0;border-right:1px solid #9da08c52}
+.cv-walk-sequence li:first-child{border-left:1px solid #9da08c52}
+.cv-walk-sequence button{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(4px,1.1vw,15px);min-height:65px;width:100%;padding:10px clamp(6px,1.25vw,18px);text-align:left;border:0;background:transparent;color:#faf6e8;font-size:clamp(.78rem,1.3vw,1rem)}
+.cv-walk-sequence button span{font:600 .69rem/1 "Courier New",monospace;color:#ced2bd}
+.cv-walk-sequence button i{margin-left:auto;font-style:normal;font-size:.9rem}
+.cv-walk-sequence button[aria-current=step]{background:#eae7d7;color:#252b22;box-shadow:inset 0 3px #8c9d75}
+.cv-walk-sequence button[aria-current=step] span{color:#4c5948}
+.cv-walk-sequence button:not([aria-current]):hover{background:#333d30}
+.cv-walk-sequence button:focus-visible{outline-color:#ffeead;outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference){.cv-walk-media{animation:cv-walk-develop .62s cubic-bezier(.23,.78,.28,1) both}@keyframes cv-walk-develop{from{opacity:.57;scale:1.025}to{opacity:1;scale:1}}}
+@media(max-width:850px){
+ .cv-walk .cv-walk-figure{min-height:clamp(385px,88vw,610px)}
+ .cv-walk-caption{max-width:calc(100% - var(--cv-g) * 2)}
+ .cv-walk-console{position:relative;right:auto;bottom:auto;width:auto;box-shadow:none;border:0;border-bottom:1px solid #87917d;padding:11px var(--cv-g) 0}
+ .cv-walk-plan{max-width:340px}
+ .cv-walk-sequence{min-height:62px}
+ .cv-walk-sequence button{min-height:62px}
+}
+@media(max-width:430px){
+ .cv-walk-sequence button{display:grid;grid-template-columns:1fr;align-content:center;gap:4px;justify-items:start}
+ .cv-walk-sequence button i{display:none}
+}

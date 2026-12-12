@@ -14,7 +14,7 @@ function Photo({src,alt,priority=false}:{src:string;alt:string;priority?:boolean
  return <img src={src} alt={alt} width="1160" height="870" loading={priority?"eager":"lazy"} fetchPriority={priority?"high":"auto"} decoding="async"/>;
 }
 function Availability(){
- const [mode,setMode]=useState(0),[choice,setChoice]=useState<{day:string;hour:string}|null>(null),[review,setReview]=useState(false);
+ const [mode,setMode]=useState(()=>new URLSearchParams(window.location.search).get("formato")==="online"?1:0),[choice,setChoice]=useState<{day:string;hour:string}|null>(null),[review,setReview]=useState(false);
  const current=modes[mode];
  return <div className="cln-booking" data-step={review?"review":choice?"selected":"choice"}>
   <div className="cln-booking__main">
@@ -40,6 +40,33 @@ function Availability(){
   </div>
  </div>;
 }
+const visit=[
+ {name:"Como começa?",label:"01 / Antes",title:"Sem preencher um histórico.",copy:"A primeira conversa serve para conhecer o formato do atendimento e esclarecer dúvidas. Neste site não é preciso explicar o motivo da visita nem informar dados pessoais.",path:"atendimento",action:"Entender o atendimento",art:detail,alt:"Luz suave entrando por uma passagem em madeira e linho."},
+ {name:"Onde acontece?",label:"02 / O espaço",title:"Uma sala reservada.",copy:"Conheça o espaço fictício antes de escolher o formato. O percurso mostra a chegada, a luz da sala e a privacidade da conversa.",path:"consultorio",action:"Visitar o consultório",art:image,alt:"Sala de atendimento conceitual com poltronas, madeira e iluminação natural."},
+ {name:"Como escolho a hora?",label:"03 / Horários",title:"Você escolhe o formato.",copy:"Veja horários fictícios para uma visita presencial ou por vídeo. As opções mudam com o formato e a seleção fica só neste navegador durante a visita.",path:"agendar",action:"Ver horários de exemplo",art:detail,alt:"Detalhe de uma cortina de linho junto da entrada do consultório."},
+] as const;
+
+function ArrivalGuide({base}:{base:string}){
+ const [step,select]=useState(0),[format,setFormat]=useState("presencial");
+ const current=visit[step];
+ return <section className="cln-arrival" aria-labelledby="cln-arrival-title">
+  <div className="cln-arrival__headline"><p className="cln-label">Primeira visita <span/> Consultório conceitual</p><h1 id="cln-arrival-title">Antes de<br/>conversar.</h1><p>Escolha o que quer saber primeiro. Não pedimos seu nome, telefone ou histórico.</p></div>
+  <ol className="cln-arrival__steps" aria-label="O que quer saber primeiro?" onKeyDown={e=>{
+   if(!["ArrowUp","ArrowDown","Home","End"].includes(e.key))return;
+   e.preventDefault();
+   const next=e.key==="Home"?0:e.key==="End"?visit.length-1:(step+(e.key==="ArrowDown"?1:-1)+visit.length)%visit.length;
+   select(next);e.currentTarget.querySelectorAll("button")[next]?.focus();
+  }}>{visit.map((item,i)=><li key={item.name}><button type="button" aria-pressed={step===i} aria-controls="cln-arrival-answer" onClick={()=>select(i)}><span>0{i+1}</span>{item.name}<span aria-hidden="true">→</span></button></li>)}</ol>
+  <div className="cln-arrival__answer" id="cln-arrival-answer">
+   <figure><Photo src={current.art} alt={current.alt} priority/><figcaption><span>{current.label}</span><span>Imagem conceitual</span></figcaption></figure>
+   <div className="cln-arrival__story"><div role="status" aria-atomic="true"><h2>{current.title}</h2><p>{current.copy}</p></div>
+    {step===2&&<div className="cln-format" aria-label="Escolher formato para ver horários" role="group">{modes.map(m=><button key={m.id} type="button" aria-pressed={format===m.id} onClick={()=>setFormat(m.id)}>{m.name}</button>)}</div>}
+    <a className="cln-link" href={base+"/"+current.path+(step===2?"?formato="+format:"")}>{current.action} {arrow}</a>
+   </div>
+  </div>
+ </section>;
+}
+
 export default function Clara({page,base}:Props){
  const to=(slug:string)=>base+"/"+slug;
  return <div className="cln-site">
@@ -51,10 +78,7 @@ export default function Clara({page,base}:Props){
   </header>
   <main id="cln-main" tabIndex={-1}>
   {page==="inicio"?<>
-   <section className="cln-hero">
-    <div className="cln-hero__copy"><p className="cln-label">Consultório conceitual <span/> São Paulo</p><h1>Um tempo<br/>pra <em>escutar.</em></h1><p>Um espaço reservado para conversar com calma. Descubra como funciona o primeiro encontro, presencial ou por vídeo.</p><div className="cln-actions"><a className="cln-action" href={to("atendimento")}>Conhecer o atendimento {arrow}</a><a className="cln-link" href={to("consultorio")}>Ver o espaço</a></div></div>
-    <figure className="cln-hero__photo"><Photo src={image} alt="Sala reservada com poltronas em vinho e bege, iluminada pela janela." priority/><figcaption>01 / Sala de atendimento <span>Imagem conceitual</span></figcaption></figure>
-   </section>
+   <ArrivalGuide base={base}/>
    <section className="cln-manifest"><p className="cln-label">Primeiro encontro</p><h2>Você não precisa chegar com tudo decidido.</h2><p>A primeira conversa é para conhecer o formato, esclarecer dúvidas e combinar como o atendimento seria organizado.</p><a href={to("atendimento")} className="cln-link">Entender como funciona {arrow}</a></section>
    <section className="cln-end"><div><p className="cln-label">Por vídeo ou presencial</p><h2>Escolha o formato.</h2><p>O percurso é curto: formato, horário fictício e revisão. Nenhum dado pessoal é solicitado.</p></div><a className="cln-action" href={to("agendar")}>Ver horários de exemplo {arrow}</a></section>
   </>:page==="atendimento"?<>

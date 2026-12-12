@@ -56,21 +56,87 @@ function Curve({balances, startBalance,caption}:{balances:number[],startBalance:
  </figure>;
 }
 
+const markers=["Abertura","Sem. 01","Sem. 02","Sem. 03","Sem. 04"] as const;
+const defaultProjection=[start,...projection(0,start).map(x=>x.balance)];
+const sets=[
+ {id:"atraso",name:"Recebimento adiado",externalId:1},
+ {id:"extra",name:"Custo imprevisto",externalId:2},
+] as const;
+
+function ForecastInstrument({base}:{base:string}){
+ const [scenario,setScenario]=useState(0);
+ const [week,setWeek]=useState(3);
+ const [showTable,setShowTable]=useState(false);
+ const uid=useId().replace(/:/g,"");
+ const alternative=sets[scenario];
+ const sequence=projection(alternative.externalId,start);
+ const baseRows=projection(0,start);
+ const speculative=[start,...sequence.map(x=>x.balance)];
+ const baseValue=defaultProjection[week];
+ const caseValue=speculative[week];
+ const delta=caseValue-baseValue;
+ const deltaFormat=(n:number)=>(n>0?"+ ":n<0?"− ":"")+money(Math.abs(n));
+ const x=(i:number)=>52+i*132;
+ const y=(amount:number)=>193-((amount+10000)/40000)*168;
+ const path=(series:number[])=>series.map((n,i)=>(i?"L":"M")+x(i)+" "+y(n)).join(" ");
+ const area=path(defaultProjection)+" "+[...speculative].reverse().map((n,i)=>"L"+x(4-i)+" "+y(n)).join(" ")+" Z";
+ const refName="Plano original";
+ return <section className="ob3-instrument" aria-labelledby={uid+"-title"}>
+   <div className="ob3-amplitude"><div><p className="ob2-label">ÓRBITA / LAB. 01</p><h2 id={uid+"-title"}>Ensaio de caixa</h2></div><span>04 SEMANAS <b>·</b> BRL SIMULADO</span></div>
+   <fieldset className="ob3-switch"><legend>O que muda no plano?</legend><div>{sets.map((item,i)=><label key={item.id}><input name={uid+"-scenario"} type="radio" checked={i===scenario} onChange={()=>setScenario(i)}/><span>{item.name}</span></label>)}</div></fieldset>
+   <div className="ob3-scope">
+    <figure className="ob3-auditor">
+     <figcaption><span><i/> {refName}</span><span><i/> {alternative.name}</span></figcaption>
+     <svg viewBox="0 0 620 214" role="img" aria-labelledby={uid+"-chart"}><title id={uid+"-chart"}>{refName} e {alternative.name}: {markers.map((m,i)=>m+", "+money(defaultProjection[i])+" e "+money(speculative[i])).join("; ")}.</title>
+      <defs><pattern id={uid+"-hatch"} width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2 2-2M0 8 8 0M6 10 10 6" stroke="#bad667" strokeWidth="1" opacity=".39"/></pattern></defs>
+      {[30000,20000,10000,0,-10000].map(n=><g key={n}><line x1="52" x2="580" y1={y(n)} y2={y(n)} stroke={n===0?"#d9ddca":"#46503f"} strokeWidth={n===0?1.4:1} strokeDasharray={n===0?undefined:"3 5"}/><text x="45" y={y(n)+4} textAnchor="end" fill={n===0?"#e2e9d3":"#bec7b7"} fontSize="13">{n/1000} mil</text></g>)}
+      <path d={area} fill={"url(#"+uid+"-hatch)"}/>
+      <rect x={x(week)-15} y="25" height="168" width="30" rx="2" fill="#d4ed7630"/>
+      <line x1={x(week)} x2={x(week)} y1="25" y2="193" stroke="#e4f09d" opacity=".8" strokeDasharray="4 3"/>
+      <path d={path(defaultProjection)} fill="none" stroke="#eaeee3" strokeWidth="2.4" strokeDasharray="6 6"/>
+      <path d={path(speculative)} fill="none" stroke="#d4ed76" strokeWidth="3.1" strokeLinejoin="round"/>
+      {speculative.map((n,i)=><circle key={i} cx={x(i)} cy={y(n)} r={i===week?6:3.4} fill={i===week?"#e5f78f":"#1e271d"} stroke="#d4ed76" strokeWidth="2"/>)}
+      <circle cx={x(week)} cy={y(baseValue)} r="4.8" fill="#1c251a" stroke="#f5f7ed" strokeWidth="2"/>
+     </svg>
+     <div className="ob3-scrubber">
+       <label htmlFor={uid+"-week"}>Semana em foco</label>
+       <input id={uid+"-week"} type="range" min="0" max="4" step="1" value={week} onChange={e=>setWeek(Number(e.target.value))} aria-valuetext={markers[week]}/>
+       <div aria-hidden="true">{markers.map((m,i)=><span key={m} data-active={week===i||undefined}>{m}</span>)}</div>
+     </div>
+    </figure>
+    <div className="ob3-annotation" aria-live="polite" aria-atomic="true">
+      <p className="ob2-label">LEITURA / {markers[week]}</p>
+      <p className="ob3-counter">{money(caseValue)}</p>
+      <p>{week===0?"O ponto de partida é igual nas duas projeções.":caseValue<0?"O saldo projetado cruza a linha de zero nesta semana.":delta===0?"Os dois trajetos chegam ao mesmo saldo nesta semana.":"Saldo projetado após os movimentos desta semana."}</p>
+      <dl><div><dt>{refName}</dt><dd>{money(baseValue)}</dd></div><div><dt>Diferença</dt><dd>{deltaFormat(delta)}</dd></div></dl>
+      {week>0&&<p className="ob3-causes">No cenário alternativo: entram {money(sequence[week-1].incoming)} e saem {money(sequence[week-1].outgoing)}.</p>}
+    </div>
+   </div>
+   <div className="ob3-instrument-tail">
+     <button className="ob3-table-trigger" type="button" aria-expanded={showTable} aria-controls={uid+"-breakdown"} onClick={()=>setShowTable(!showTable)}>{showTable?"Ocultar tabela de leitura":"Ver os números da projeção"} <span aria-hidden="true">{showTable?"−":"+"}</span></button>
+     <a href={base+"/simulador?cenario="+alternative.id}>Editar premissas no simulador <Arrow diagonal/></a>
+   </div>
+   <div id={uid+"-breakdown"} className="ob3-breakdown" hidden={!showTable}>
+    <table><caption>Saldo ao fim de cada semana, comparado ao plano original</caption><thead><tr><th scope="col">Intervalo</th><th scope="col">Original</th><th scope="col">Alternativo</th><th scope="col">Diferença</th></tr></thead><tbody>{baseRows.map((r,i)=><tr key={r.week}><th scope="row">{markers[i+1]}</th><td>{money(r.balance)}</td><td>{money(speculative[i+1])}</td><td>{deltaFormat(speculative[i+1]-r.balance)}</td></tr>)}</tbody></table>
+   </div>
+ </section>;
+}
+
 function Home({base}:{base:string}){
  return <>
-  <section className="ob2-home-hero">
-   <div className="ob2-home-text">
-    <p className="ob2-label"><span/> Inteligência de caixa / estudo de produto</p>
-    <h1>O futuro do caixa, à vista.</h1>
-    <p>Uma mesa de planejamento para operações que precisam tomar decisões hoje, sem confundir saldo final com segurança ao longo do mês.</p>
-    <div className="ob2-actions"><a className="ob2-solid" href={base+"/simulador"}>Experimentar a projeção <Arrow diagonal/></a><a href={base+"/produto"}>Conhecer o produto <Arrow/></a></div>
+  <div className="ob3-opening">
+   <div className="ob3-opening-text">
+    <p className="ob2-label"><i/> ÓRBITA FINTECH <span>ESTUDO DE PRODUTO</span></p>
+    <div><h1>Onde o caixa<br/>muda de rumo.</h1><p>Teste uma mudança no calendário e siga o saldo semana a semana. Um mês que fecha no positivo ainda pode ter uma semana no vermelho.</p></div>
    </div>
-   <figure className="ob2-architecture"><img src="/concepts/orbita-clearinghouse.webp" alt="Escada em metal e vidro translúcido num átrio de pedra, imagem conceitual da Órbita" srcSet="/concepts/orbita-clearinghouse-610.webp 610w, /concepts/orbita-clearinghouse.webp 1100w" sizes="(max-width: 760px) 100vw, 53vw" width="1100" height="1374" fetchPriority="high"/><figcaption><span>ESTUDO DE LUZ / 01</span><span>ÓRBITA / PERSPECTIVA</span></figcaption></figure>
+   <ForecastInstrument base={base}/>
+  </div>
+  <section className="ob3-method" aria-labelledby="orbita-method-title">
+   <figure className="ob3-method-art"><img src="/concepts/orbita-clearinghouse.webp" alt="Escadaria em metal e vidro translúcido num átrio de pedra, imagem conceitual da Órbita" srcSet="/concepts/orbita-clearinghouse-610.webp 610w, /concepts/orbita-clearinghouse.webp 1100w" sizes="(max-width: 760px) 100vw, 45vw" width="1100" height="1374" loading="lazy" decoding="async"/><figcaption>ESTUDO DE LUZ / CAMINHOS FORA DO EIXO</figcaption></figure>
+   <div className="ob3-method-note"><p className="ob2-label">O método / 01</p><h2 id="orbita-method-title">Primeiro a data.<br/>Depois o total.</h2><p>O ponto de partida é um caixa fictício de R$ 18 mil. Alteramos apenas o momento da entrada ou o valor de uma despesa, mantendo o restante do calendário.</p>
+    <div><a href={base+"/produto"}>Conhecer o mapa operacional <Arrow/></a><a href={base+"/cenarios"}>Ler o caderno de cenários <Arrow/></a></div>
+   </div>
   </section>
-  <nav aria-label="Explore a Órbita" className="ob2-home-index">
-   {[["01","Organize o calendário","Produto","produto"],["02","Compare caminhos","Cenários","cenarios"],["03","Altere as premissas","Simulador","simulador"]].map(([i,title,sub,to])=><a href={base+"/"+to} key={to}><small>{i} / {sub}</small><strong>{title}</strong><Arrow diagonal/></a>)}
-  </nav>
-  <section className="ob2-home-note"><p className="ob2-label">A leitura que faltava</p><h2>Mês positivo.<br/>Semana apertada.</h2><div><p>Duas projeções podem fechar com o mesmo número e ter riscos muito diferentes no meio do caminho. Por isso a Órbita prioriza o tempo, não apenas o total.</p><a href={base+"/cenarios"}>Ver a comparação <Arrow/></a></div></section>
  </>;
 }
 

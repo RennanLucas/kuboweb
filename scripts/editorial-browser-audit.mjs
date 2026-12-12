@@ -139,6 +139,32 @@ try {
     await first.locator("summary").click();
     return await first.getAttribute("open")!==null;
    });
+   await check("scene-index-with-reduced-motion","/",async()=>{
+    const index=page.getByRole("navigation",{name:"Cenas da página",exact:true});
+    await index.getByRole("button").click();
+    await index.getByRole("link",{name:/Projetos em ação/}).click();
+    return new URL(page.url()).hash==="#estudo-em-cartaz" &&
+      await index.getByRole("button").getAttribute("aria-expanded")==="false" &&
+      !await page.locator(".kw-film-rail").isVisible();
+   });
+   await check("projects-next-and-keyboard","/",async()=>{
+    const frame=page.locator("#taste-demo");
+    await frame.getByRole("button",{name:"Próximo projeto",exact:true}).click();
+    if(await frame.getAttribute("data-project")!=="forma")return false;
+    const tabs=page.getByRole("group",{name:"Selecionar projeto em destaque"});
+    await tabs.getByRole("button",{name:"Forma",exact:true}).focus();
+    await page.keyboard.press("ArrowRight");
+    return await frame.getAttribute("data-project")==="atlas";
+   });
+   await check("city-story-step","/criacao-de-sites-recife",async()=>{
+    const view=page.locator(".city-prototype");
+    await view.getByRole("button",{name:"Percurso da visita",exact:true}).click();
+    const status=view.getByRole("status");
+    const before=await status.textContent();
+    await view.getByRole("button",{name:"Avançar no percurso",exact:true}).click();
+    return before!==await status.textContent()&&
+      await view.locator(".prototype-stages button").nth(1).getAttribute("aria-pressed")==="true";
+   });
    await check("menu-keyboard","/",async()=>{await page.getByRole("button",{name:"Menu",exact:true}).click();const menu=page.getByRole("dialog",{name:"Navegação"});if(!await menu.isVisible()||!await menu.getByRole("button",{name:/Fechar/}).evaluate(node=>document.activeElement===node))return false;await page.keyboard.press("Tab");if(!await menu.evaluate(node=>node.contains(document.activeElement)))return false;await page.keyboard.press("Escape");await menu.waitFor({state:"hidden"});return await page.getByRole("button",{name:"Menu",exact:true}).evaluate(node=>document.activeElement===node);});
    await check("studio-principles","/sobre",async()=>{for(const i of [1,2,0]){const button=page.locator(".craft-nav button").nth(i);await button.click();const caption=page.locator(".craft-caption .craft-label");await caption.waitFor({state:"visible"});if(await caption.textContent()!==["01 / Direção visual","02 / Experiência","03 / Estratégia"][i]||await button.getAttribute("aria-pressed")!=="true")return false;}return true;});
    await check("process-development","/sobre",async()=>{await page.getByRole("button",{name:"Desenvolvimento",exact:true}).click();return await page.locator(".process-proof").getByText("Da informação à decisão.",{exact:true}).isVisible();});

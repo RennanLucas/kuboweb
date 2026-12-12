@@ -4,13 +4,16 @@ import "./frame-motion.css";
 const frames = [
   ".opening-cut", ".kubo-screening", ".capability-console", ".new-portfolio-item",
   ".case-campaign-plate", ".service-chapter", ".edition-cover", ".commercial-spread",
+  ".taste-lead", ".taste-frame", ".taste-feature", ".taste-method", ".taste-questions", ".taste-outro",
+  ".taste-mast__body", ".taste-mast__frame", ".taste-project-row", ".taste-contact-layout",
+  ".service-context", ".service-next", ".city-film__intro", ".city-film__chapter", ".city-film__close", ".taste-extra", ".taste-faq-interior",
   ".care-timeline", ".quiz", ".closing-cut", ".spread", ".capability-head", ".portfolio-catalogue", ".director-contact", ".city-film__opening", ".city-film__shot", ".kubo-orbit",
 ].join(",");
 
 export function FrameMotion({route}:{route:string}) {
   const marker=useRef<HTMLDivElement>(null);
   const [paused,setPaused]=useState(()=>{try{return typeof window!=="undefined" && window.localStorage.getItem("kubo-motion")==="paused";}catch{return false;}});
-  function toggle(){const next=!paused;setPaused(next);try{window.localStorage.setItem("kubo-motion",next?"paused":"playing");}catch{/* Preference remains local for this page. */}}
+  function toggle(){const next=!paused;setPaused(next);window.dispatchEvent(new CustomEvent("kubo-motion-change",{detail:next}));try{window.localStorage.setItem("kubo-motion",next?"paused":"playing");}catch{/* Preference remains local for this page. */}}
   useEffect(()=>{
     const rail=marker.current;
     const root=rail?.closest<HTMLElement>(".kw");

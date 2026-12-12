@@ -36,7 +36,10 @@ function Shot({ city }: { city: Cidade }) {
           ? <button type="button" aria-controls={previewId} aria-pressed={index === stage} onClick={()=>chooseStage(index)}><span aria-hidden="true">0{index + 1}</span>{step}</button>
           : <><span aria-hidden="true">0{index + 1}</span>{step}</>}</li>)}</ol>
         {story
-          ? <p className="prototype-feedback" id={previewId} role="status">{feedback[stage]}</p>
+          ? <div className="prototype-controller">
+              <div className="prototype-controller-output" id={previewId} role="status"><p className="prototype-feedback" key={stage}>{feedback[stage]}</p></div>
+              <button type="button" onClick={()=>chooseStage((stage+1)%stages.length)}>{stage===stages.length-1?"Rever o percurso":"Avançar no percurso"} <span aria-hidden="true">→</span></button>
+            </div>
           : <p className="prototype-action">{action} <span className="prototype-arrow" aria-hidden="true"/></p>}
 
       </div>

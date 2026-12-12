@@ -24,15 +24,27 @@ const projectInfo = [
 function ProjectStage() {
   const [project, setProject] = useState(0);
   const selected = conceptMeta[project];
+ const next = (step:number)=>setProject(value=>(value+step+conceptMeta.length)%conceptMeta.length);
   return <section id="estudo-em-cartaz" className="taste-work" aria-label="Demonstrações de projetos">
-    <div className="taste-switch" role="group" aria-label="Selecionar projeto em destaque">
+    <div className="taste-switch" role="group" aria-label="Selecionar projeto em destaque" onKeyDown={e=>{
+      if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"&&e.key!=="Home"&&e.key!=="End")return;
+      e.preventDefault();
+      const n=e.key==="Home"?0:e.key==="End"?conceptMeta.length-1:(project+(e.key==="ArrowRight"?1:-1)+conceptMeta.length)%conceptMeta.length;
+      setProject(n);
+      e.currentTarget.querySelectorAll("button")[n]?.focus();
+    }}>
       {conceptMeta.map((m, i) => <button type="button" key={m.slug} aria-pressed={project===i} aria-controls="taste-demo" onClick={()=>setProject(i)}>{m.name}</button>)}
     </div>
     <figure className="taste-frame" id="taste-demo" data-project={selected.slug}>
-      <div className="taste-frame__bar"><p><i aria-hidden="true"/> {selected.name} <span>· {projectInfo[project][0]}</span></p><a href={"/portfolio/"+selected.slug}>Abrir case <span className="sr-only">{selected.name}</span><Arrow/></a></div>
+      <div className="taste-frame__bar"><p><i aria-hidden="true"/> {selected.name} <span>· {projectInfo[project][0]}</span></p><div className="cinema-take-controls" role="group" aria-label="Percorrer projetos">
+        <button type="button" aria-label="Projeto anterior" onClick={()=>next(-1)}><Arrow/></button>
+        <span className="cinema-take-number" aria-hidden="true">{project+1}/{conceptMeta.length}</span>
+        <button type="button" aria-label="Próximo projeto" onClick={()=>next(1)}><Arrow/></button>
+      </div><a href={"/portfolio/"+selected.slug}>Abrir case <span className="sr-only">{selected.name}</span><Arrow/></a></div>
       <div className="taste-frame__screen" key={selected.slug}><ConceptInterface project={project} interactive/></div>
       <figcaption><span>Estudo conceitual</span><span>{projectInfo[project][1]}</span></figcaption>
     </figure>
+    <p className="sr-only" role="status">Projeto em exibição: {selected.name}.</p>
   </section>;
 }
 

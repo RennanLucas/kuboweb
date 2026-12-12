@@ -85,6 +85,24 @@ try{
       if(city==="manaus")await p.getByText("Entrei por um anúncio",{exact:true}).click();
     });
   }
+  await stateCheck("/","cinema-film-sequence",async()=>{
+    const hero=p.locator(".taste-lead");
+    await p.waitForFunction(()=>document.querySelector(".taste-lead")?.hasAttribute("data-frame-exposed"));
+    if(await hero.locator("h1").evaluate(el=>getComputedStyle(el).animationName)!=="cinema-aperture")throw Error("Missing opening cut");
+    const preview=p.locator("#taste-demo");
+    await preview.getByRole("button",{name:"Próximo projeto",exact:true}).click();
+    if(await preview.getAttribute("data-project")!=="forma")throw Error("Next project did not change");
+    await p.getByRole("button",{name:"Pausar movimento",exact:true}).click();
+    try{
+     await p.waitForFunction(()=>document.documentElement.dataset.kuboMotion==="paused"&&!document.querySelector(".kw")?.hasAttribute("data-frame-motion"));
+     await p.goto(base+"/servicos",{waitUntil:"domcontentloaded"});
+     await p.getByRole("button",{name:"Retomar movimento",exact:true}).waitFor();
+     if(await p.locator("html").getAttribute("data-kubo-motion")!=="paused")throw Error("Motion restarted after a navigation");
+    }finally{
+     if(await p.getByRole("button",{name:"Retomar movimento",exact:true}).count())await p.getByRole("button",{name:"Retomar movimento",exact:true}).click();
+     await p.evaluate(()=>localStorage.removeItem("kubo-motion"));
+    }
+  });
   await stateCheck("/","original-orbit",async()=>{
     const section=p.locator(".kubo-orbit");
     const spin=section.locator(".kubo-orbit__spin");

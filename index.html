@@ -1,11 +1,26 @@
 <!doctype html>
 <html lang="pt-BR" translate="no" class="notranslate">
   <head>
-    <style>
+    <style id="kubo-view-transitions">
       @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
       html.kubo-home, html.kubo-home body { background: #151b16; }
     </style>
-    <script>if (location.pathname === '/') document.documentElement.classList.add('kubo-home');</script>
+    <script>
+      if (location.pathname === '/') document.documentElement.classList.add('kubo-home');
+      (function () {
+        var style = document.getElementById('kubo-view-transitions');
+        var rule = '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }';
+        function apply(paused) {
+          style.textContent = (paused ? '' : rule) + ' html.kubo-home,html.kubo-home body{background:#151b16}';
+          document.documentElement.dataset.kuboMotion = paused ? 'paused' : 'playing';
+        }
+        try { apply(localStorage.getItem('kubo-motion') === 'paused'); } catch (_) {}
+        window.addEventListener('kubo-motion-change', function (e) { apply(e.detail); });
+        window.addEventListener('pageshow', function (e) {
+          if (e.persisted) try { apply(localStorage.getItem('kubo-motion') === 'paused'); } catch (_) {}
+        });
+      })();
+    </script>
 
     <link rel="preload" href="/materia/dm.woff2" as="font" type="font/woff2" crossorigin>
     <meta charset="UTF-8" />

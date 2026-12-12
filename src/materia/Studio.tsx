@@ -1,5 +1,6 @@
 import { CityEdition } from "./CityEdition";
 import { FrameMotion } from "./FrameMotion";
+import { CinemaIndex } from "./CinemaIndex";
 import { Worktable } from "./Worktable";
 import { ServiceChapters } from "./ServiceChapters";
 import { CommerceStage, CareTimeline } from "./CommerceStage";
@@ -178,7 +179,12 @@ function Services() {
  const s=S[active];
  return <TasteMast label="Serviços do estúdio" title="O que você quer colocar no ar?" copy="Compare quatro caminhos, teste as demonstrações e veja qual solução faz mais sentido agora.">
    <div className="services-preview">
-    <div className="services-preview__tabs" role="group" aria-label="Escolher especialidade">{S.map((item,n)=><button type="button" key={item[1]} aria-pressed={active===n} onClick={()=>select(n)}>{item[0]}</button>)}</div>
+    <div className="services-preview__tabs" role="group" aria-label="Escolher especialidade" onKeyDown={e=>{
+      if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
+      e.preventDefault();
+      const n=e.key==="Home"?0:e.key==="End"?S.length-1:(active+(e.key==="ArrowRight"?1:-1)+S.length)%S.length;
+      select(n);e.currentTarget.querySelectorAll("button")[n]?.focus();
+    }}>{S.map((item,n)=><button type="button" key={item[1]} aria-pressed={active===n} onClick={()=>select(n)}>{item[0]}</button>)}</div>
     <div key={s[1]} className="services-preview__body">
       <div className="services-preview__copy"><p>{s[2]}</p><h2>{s[3]}</h2><p>{s[4]}</p><a className="taste-link" href={"/servicos/"+s[1]}>Explorar serviço <A/></a></div>
       <ServiceScene n={active}/>
@@ -677,6 +683,7 @@ export default function Studio({ path }: { path: string }) {
           <Extra u={u} />
         )}
       </main>
+      <CinemaIndex route={u}/>
       <Contact compact={u==="/contato"} topic={S[i]?.[0] || (u === "/servicos/loja-virtual" ? "Loja virtual" : u === "/manutencao" ? "Manutenção" : undefined)} />
     </div>
   );

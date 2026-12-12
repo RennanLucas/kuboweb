@@ -17,3 +17,9 @@ A paleta, os textos, o logotipo, as interfaces funcionais e os destinos são da 
 ### Ampliação para todo o site
 
 As rotas internas agora usam a mesma navegação compacta, com aberturas específicas por assunto. Serviços exibem a interface demonstrativa antes do detalhamento e do próximo passo. O portfólio compara três estudos com projeto, problema e prova visível; os cases mostram sua própria interface de entrada. Contato, FAQ, guia, busca de cidades, loja, manutenção e diagnóstico foram recompostos sem alterar destinos ou operação. As cidades mantêm seus argumentos e protótipos particulares, com o novo acabamento editorial.
+
+### Camada de motion e interação
+
+A direção aprovada permanece como base. A câmera é encenada com enquadramentos e entradas curtas nos títulos, na abertura, nos quadros demonstrativos, nos capítulos de serviço, nas cidades e nos créditos. A luz dos quadros responde à rolagem apenas quando visível. Nada fica oculto esperando uma animação. Os cortes de projetos e serviços podem ser acionados com clique, toque ou setas; os exemplos municipais têm uma sequência manual de etapas. A navegação “Cenas da página” permite pular para o trecho desejado sem travar a rolagem.
+
+A preferência por movimento reduzido remove entradas e transições, mas mantém a navegação e as demonstrações. O botão de pausa permanece entre páginas e também desliga as transições de rota. Nenhuma nova dependência ou mídia foi carregada.

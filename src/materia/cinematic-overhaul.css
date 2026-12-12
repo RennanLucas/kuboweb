@@ -29,7 +29,7 @@
 .kw .capability-stage .demo-desk button{color:#e3ecdd;border-color:#829980}
 .kw .capability-stage .demo-desk button[aria-pressed=true]{background:#c8e8b9;color:#15251a}
 .kw .capability-detail{padding:24px 0;border-bottom:1px solid #829784}
-.kw .capability-detail h3{color:#1b3022}.kw .capability-detail p,.kw .capability-detail li{color:#3a5441}
+.kw .capability-detail :is(h2,h3){color:#1b3022}.kw .capability-detail p,.kw .capability-detail li{color:#3a5441}
 .kw .capability-detail .director-button{background:#1d3525;border-color:#1d3525;color:#f0f5ed}
 .kw .capability-stage .scene-surface,.kw .spread-demo .scene-surface{background:radial-gradient(ellipse at 25% 12%,#647d68,#15281c 73%);isolation:isolate}
 .kw .demo-1 .scene-surface{background:linear-gradient(125deg,#e8d1b3,#80634a)}

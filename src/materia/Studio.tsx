@@ -200,7 +200,7 @@ function Manifest() {
 }
 function Services({page=false}:{page?:boolean}) {
  const [active,select]=useState(0);
- const service=S[active], Title=page?"h1":"h2";
+ const service=S[active], Title=page?"h1":"h2", Detail=page?"h2":"h3";
  const tags=[["Direção de arte","Sites responsivos","SEO técnico"],["Oferta e copy","Conversão","Integrações"],["Pesquisa e mídia","Mensuração","Otimização"],["Produto digital","Sistemas sob medida","Interfaces"]];
  return <section id="servicos" className={"capability-theatre "+(page?"capability-page":"")} aria-labelledby="capability-heading">
   <div className="capability-head"><SceneAtmosphere tone="metal"/><div><small>02 / CAPACIDADES DO ESTÚDIO</small><Title id="capability-heading">Do primeiro clique<br/> <em>ao produto.</em></Title></div><p>Da primeira impressão ao produto que as pessoas usam. Explore as possibilidades e veja como cada solução funciona.</p></div>
@@ -209,7 +209,7 @@ function Services({page=false}:{page?:boolean}) {
    <div className={"capability-stage cap-scene-"+active} key={service[1]}>
     <div className="capability-stage-head"><span>EXPERIÊNCIA / 0{active+1}</span><span>DEMONSTRAÇÃO CONCEITUAL</span></div>
     <ServiceScene n={active}/>
-    <div className="capability-detail"><div><h3>{service[3]}</h3><p>{service[4]}</p><ul>{tags[active].map(tag=><li key={tag}>{tag}</li>)}</ul></div><a className="director-button" href={"/servicos/"+service[1]}>Explorar serviço <A/></a></div>
+    <div className="capability-detail"><div><Detail>{service[3]}</Detail><p>{service[4]}</p><ul>{tags[active].map(tag=><li key={tag}>{tag}</li>)}</ul></div><a className="director-button" href={"/servicos/"+service[1]}>Explorar serviço <A/></a></div>
    </div>
   </div>
  </section>;

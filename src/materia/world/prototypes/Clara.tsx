@@ -45,7 +45,7 @@ export default function Clara({page,base}:Props){
  return <div className="cln-site">
   <a className="cln-skip" href="#cln-main">Pular para conteúdo</a>
   <header className="cln-header">
-   <a href={to("inicio")} className="cln-brand" aria-label="Dra. Clara Monteiro, início">{mark}<span>Clara Monteiro<small>ATENDIMENTO EM PSICOLOGIA</small></span></a>
+   <a href={to("inicio")} className="cln-brand">{mark}<span>Clara Monteiro<small>ATENDIMENTO EM PSICOLOGIA</small></span></a>
    <nav aria-label="Navegação do consultório">{nav.slice(1,3).map(([id,label])=><a key={id} href={to(id)} aria-current={page===id?"page":undefined}>{label}</a>)}</nav>
    <a className="cln-header-cta" href={to("agendar")}>Agendar visita {arrow}</a>
   </header>

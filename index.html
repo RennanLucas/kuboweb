@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR" translate="no" class="notranslate">
   <head>
+    <meta charset="UTF-8" />
     <style id="kubo-view-transitions">
       @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
       html.kubo-home, html.kubo-home body { background: #151b16; }
@@ -22,8 +23,6 @@
       })();
     </script>
 
-    <link rel="preload" href="/materia/dm.woff2" as="font" type="font/woff2" crossorigin>
-    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kubo Web — Sites, aplicativos e gestão de anúncios</title>
     <meta
@@ -73,17 +72,30 @@
     <meta name="twitter:image" content="https://www.kuboweb.com.br/og-image.png" />
     <meta name="twitter:image:alt" content="Kubo Web — símbolo e assinatura do estúdio digital" />
 
-    <!-- Google Ads base tag -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17979954388"></script>
+    <!-- Trackers: production host only, never on concept sites, localhost or previews. -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-17979954388');
-
       window._kw = window._kw || function() {
         (window._kw.q = window._kw.q || []).push(arguments);
       };
+      (function () {
+        var host = location.hostname;
+        var production = host === 'kuboweb.com.br' || host === 'www.kuboweb.com.br';
+        var concept = /^\/portfolio\/[^/]+\/site(\/|$)/.test(location.pathname);
+        if (!production || concept) return;
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'AW-17979954388');
+        var ads = document.createElement('script');
+        ads.async = true;
+        ads.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17979954388';
+        document.head.appendChild(ads);
+        var analytics = document.createElement('script');
+        analytics.defer = true;
+        analytics.src = 'https://gitzmynfamubetgujtmm.supabase.co/functions/v1/tracker-script?pid=5081e7a5-d77b-4415-8f06-f8129e61284c';
+        document.head.appendChild(analytics);
+      })();
     </script>
 
     <!-- Verification -->
@@ -173,8 +185,6 @@
       }
     </script>
 
-    <!-- Kubo Web Analytics Production -->
-    <script src="https://gitzmynfamubetgujtmm.supabase.co/functions/v1/tracker-script?pid=5081e7a5-d77b-4415-8f06-f8129e61284c" defer></script>
   </head>
 
   <body>

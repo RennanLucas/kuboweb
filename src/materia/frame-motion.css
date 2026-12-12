@@ -26,6 +26,6 @@
  .kw[data-frame-motion] [data-frame-exposed].care-timeline ol,.kw[data-frame-motion] [data-frame-exposed].quiz .quiz-chapters{
   animation:kw-editorial-cut 760ms cubic-bezier(.16,1,.3,1) both;
  }
- @keyframes kw-editorial-cut{from{opacity:.76}to{opacity:1}}
+ @keyframes kw-editorial-cut{from{opacity:1}to{opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){.kw-film-rail{display:none!important}}

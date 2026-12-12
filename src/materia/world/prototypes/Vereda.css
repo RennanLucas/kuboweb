@@ -27,3 +27,5 @@
 .cv-opening,.cv-manifest,.cv-spread,.cv-planstory,.cv-index{grid-template-columns:minmax(0,1fr)}.cv-opening{gap:21px}.cv-opening h1,.cv-section-title h1{font-size:clamp(3.9rem,13vw,7.2rem)}.cv-frontphoto img,.cv-project-main img,.cv-gallery-view img,.cv-studio-image img{aspect-ratio:1.38/1}.cv-manifest{gap:17px}.cv-spread img{aspect-ratio:1.42/1}.cv-spread figcaption{min-height:38px}.cv-site figcaption{padding-block:8px}.cv-project-main>span{position:static}.cv-gallery figcaption{align-items:start}.cv-contact-sheet{gap:4px}.cv-contact-sheet img{aspect-ratio:1.2/1}.cv-footer{grid-template-columns:auto 1fr;align-items:start;padding-block:27px}.cv-footer-nav{grid-column:2}}
 
 .cv-footer-nav{display:flex;flex-wrap:wrap;gap:0 15px;align-items:center;font-size:.84rem}
+
+.cv-opening>.cv-concept-label{grid-column:1/-1;text-transform:uppercase}

@@ -40,6 +40,7 @@ import "./exhibition.css";
 import "./taste-editorial.css";
 import "./taste-home.css";
 import "./taste-interior.css";
+import "./brief3-fixes.css";
 const wa = "https://wa.me/5511932197334";
 const contactTopics = [...S.map(s => s[0]), "Loja virtual", "Manutenção"];
 const email = "contato.kuboweb@gmail.com";
@@ -301,9 +302,14 @@ function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) 
     </footer>
   );
 }
+function MastPlate({src,alt,caption,width,height}:{src:string;alt:string;caption:string;width:number;height:number}) {
+ return <figure className="kw-plate"><img src={src} alt={alt} width={width} height={height} fetchPriority="high" decoding="async"/><figcaption>{caption}</figcaption></figure>;
+}
 function ContactIntro() {
  return <>
-  <TasteMast id="contact-heading" label="Contato" title="Conte o que você quer resolver." copy="O formulário prepara uma mensagem. Você revisa o texto antes de enviar pelo WhatsApp." tone="ink"/>
+  <TasteMast id="contact-heading" label="Contato" title="Conte o que você quer resolver." copy="O formulário prepara uma mensagem. Você revisa o texto antes de enviar pelo WhatsApp." tone="ink">
+   <MastPlate src="/signature/pavilion-768.webp" alt="Perspectiva do Pavilhão Kubo: pórticos metálicos, piso escuro e luz verde refletida." caption="Pavilhão 01 — cena arquitetônica original da Kubo" width={768} height={432}/>
+  </TasteMast>
   <section id="contato" className="taste-contact-layout" aria-label="Canais e formulário de contato">
    <div><h2>Fale direto com o estúdio.</h2><p>Não precisa chegar com tudo definido. Uma ideia, uma dúvida ou um site pra melhorar já é um começo.</p><div className="contact-direct"><a href={wa}>Conversar no WhatsApp <A/></a><a href={"mailto:"+email}>{email} <A/></a></div><a className="taste-link" href="/diagnostico">Ainda em dúvida? Faça o diagnóstico <A/></a></div>
    <div className="contact-form-panel"><div className="form-panel-head"><span>BRIEFING</span><span>Rascunho antes do envio</span></div><BriefForm/></div>
@@ -617,7 +623,6 @@ export default function Studio({ path }: { path: string }) {
     );
   return (
     <div className={"kw " + (home ? "front taste-front" : "inside taste-inner")} id="topo">
-      <FrameMotion route={u}/>
       <SEO
         title={names[u]}
         path={u}
@@ -636,6 +641,7 @@ export default function Studio({ path }: { path: string }) {
         Pular para o conteúdo
       </a>
       <Header />
+      <div className="kw-controls"><CinemaIndex route={u}/><FrameMotion route={u}/></div>
       <main id="principal" tabIndex={-1}>
         
         {home ? (
@@ -648,6 +654,7 @@ export default function Studio({ path }: { path: string }) {
           <Case n={j} />
         ) : u === "/portfolio" ? (
           <><TasteMast label="Portfólio / Estudos autorais" title="Da arquitetura à interface." copy="Sete marcas conceituais para explorar. Cada projeto resolve um problema diferente e tem um protótipo independente." tone="ink">
+            <MastPlate src="/portfolio-stills/casa-vereda-v2.webp" alt="Abertura do site conceitual Casa Vereda" caption="Casa Vereda — estudo conceitual · 01 / 07" width={1080} height={720}/>
             <nav aria-label="Coleção de sete projetos" className="world-directory">
              {collection.map((item,n)=><a key={item.slug} href={"#case-"+item.slug}><span>{String(n+1).padStart(2,"0")}</span><strong>{item.name}</strong><A/></a>)}
             </nav>
@@ -695,7 +702,6 @@ export default function Studio({ path }: { path: string }) {
           <Extra u={u} />
         )}
       </main>
-      <CinemaIndex route={u}/>
       <Contact compact={u==="/contato"} topic={S[i]?.[0] || (u === "/servicos/loja-virtual" ? "Loja virtual" : u === "/manutencao" ? "Manutenção" : undefined)} />
     </div>
   );

@@ -94,7 +94,7 @@
 .kw.taste-front > footer{background:#101e16;color:#f3f5e9;}
 @media(prefers-reduced-motion:no-preference){
  .kw .taste-frame__screen{animation:taste-cut .32s ease-out both;}
- @keyframes taste-cut{from{opacity:.73;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes taste-cut{from{transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 }
 @media(max-width:740px){
  .kw.taste-front > header{width:calc(100% - 30px);top:12px;}

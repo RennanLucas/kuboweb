@@ -1,12 +1,13 @@
-// Areas: title, lead, artwork, brief. Chapter: pitch, exercise, recommendation, services.
+// Areas: title, lead, artwork, brief. Mobile order is always title, lead, brief (CTA), artwork.
+// Chapter: pitch, exercise, recommendation, services.
 type Cut = [string, string, string, string, string, string, string];
 export const cuts: Record<string, Cut> = {
-  recife: ["ttaaa/llaaa/bbaaa", "talb", "bridge", "", "", "", ""],
-  santos: ["ttll/aaaa/bbbb", "tlab", "panorama", "", "", "", ""],
-  manaus: ["aaaa/ttll/ttbb", "atlb", "delta", "", "", "", ""],
+  recife: ["ttaaa/llaaa/bbaaa", "tlba", "bridge", "", "", "", ""],
+  santos: ["ttll/aaaa/bbbb", "tlba", "panorama", "", "", "", ""],
+  manaus: ["aaaa/ttll/ttbb", "tlba", "delta", "", "", "", ""],
   niteroi: [
     "aaatt/aaall/aaabb",
-    "talb",
+    "tlba",
     "arch",
     "pxrs",
     "Qual obra abre a visita?",
@@ -15,7 +16,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "sao-paulo": [
     "tttaaa/lllaaa/bbbaaa",
-    "atlb",
+    "tlba",
     "sky",
     "xprs",
     "Como dividir um escritório com várias áreas?",
@@ -24,7 +25,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "rio-de-janeiro": [
     "aatt/aall/bbbb",
-    "tlab",
+    "tlba",
     "wave",
     "prxs",
     "O que vem depois da vista?",
@@ -33,7 +34,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "belo-horizonte": [
     "tttt/aall/aabb",
-    "ltab",
+    "tlba",
     "slab",
     "rxps",
     "O que merece a primeira dobra?",
@@ -51,7 +52,7 @@ export const cuts: Record<string, Cut> = {
   ],
   salvador: [
     "aatt/aatt/llbb",
-    "atlb",
+    "tlba",
     "stairs",
     "xpsr",
     "Como apresentar um ateliê?",
@@ -60,7 +61,7 @@ export const cuts: Record<string, Cut> = {
   ],
   fortaleza: [
     "ttaaa/bbaaa/lllll",
-    "tbal",
+    "tlba",
     "sail",
     "rpxs",
     "A oferta sobrevive ao clique?",
@@ -69,7 +70,7 @@ export const cuts: Record<string, Cut> = {
   ],
   curitiba: [
     "lltt/aatt/aabb",
-    "latb",
+    "tlba",
     "glass",
     "prsx",
     "O que fica atrás da vitrine?",
@@ -78,7 +79,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "porto-alegre": [
     "aaatt/aaatt/aaall/bbbbb",
-    "atlb",
+    "tlba",
     "sun",
     "xrps",
     "O que fica na memória?",
@@ -87,7 +88,7 @@ export const cuts: Record<string, Cut> = {
   ],
   belem: [
     "ttaa/llaa/bbaa",
-    "talb",
+    "tlba",
     "weave",
     "psxr",
     "Como organizar uma feira digital?",
@@ -96,7 +97,7 @@ export const cuts: Record<string, Cut> = {
   ],
   goiania: [
     "llaa/ttaa/bbaa",
-    "ltab",
+    "tlba",
     "doors",
     "psrx",
     "Uma escola, duas portas",
@@ -105,7 +106,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "campo-grande": [
     "aaaa/llll/ttbb",
-    "altb",
+    "tlba",
     "horizon",
     "xsrp",
     "Qual detalhe muda o orçamento?",
@@ -114,7 +115,7 @@ export const cuts: Record<string, Cut> = {
   ],
   cuiaba: [
     "aattt/aabbb/lllll",
-    "atbl",
+    "tlba",
     "mineral",
     "xspr",
     "O que carregar primeiro?",
@@ -123,7 +124,7 @@ export const cuts: Record<string, Cut> = {
   ],
   florianopolis: [
     "ttll/aabb/aabb",
-    "tlab",
+    "tlba",
     "isles",
     "rspx",
     "O que conecta as áreas de um produto?",
@@ -132,7 +133,7 @@ export const cuts: Record<string, Cut> = {
   ],
   vitoria: [
     "ttaa/ttaa/llaa/bbbb",
-    "tabl",
+    "tlba",
     "steel",
     "rsxp",
     "Que pedido deve chegar ao fornecedor?",
@@ -141,7 +142,7 @@ export const cuts: Record<string, Cut> = {
   ],
   natal: [
     "llll/aaaa/ttbb",
-    "latb",
+    "tlba",
     "dune",
     "sprx",
     "O que pode sair da abertura?",
@@ -150,7 +151,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "joao-pessoa": [
     "tttt/llaa/bbaa",
-    "tlab",
+    "tlba",
     "dawn",
     "spxr",
     "O visitante reconhece o serviço?",
@@ -159,7 +160,7 @@ export const cuts: Record<string, Cut> = {
   ],
   maceio: [
     "aall/aatt/aabb",
-    "altb",
+    "tlba",
     "layers",
     "sxpr",
     "Que pergunta vale acompanhar?",
@@ -168,7 +169,7 @@ export const cuts: Record<string, Cut> = {
   ],
   aracaju: [
     "tttt/aaaa/llbb",
-    "talb",
+    "tlba",
     "tide",
     "sxrp",
     "Qual maré trouxe a visita?",
@@ -177,7 +178,7 @@ export const cuts: Record<string, Cut> = {
   ],
   teresina: [
     "ttaa/bbaa/llaa",
-    "tbal",
+    "tlba",
     "fork",
     "srpx",
     "Como comparar dois planos?",
@@ -186,7 +187,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "sao-luis": [
     "aattt/aalll/aabbb",
-    "talb",
+    "tlba",
     "tiles",
     "srxp",
     "Como manter unidade entre coleções?",
@@ -195,7 +196,7 @@ export const cuts: Record<string, Cut> = {
   ],
   palmas: [
     "lltt/aaaa/bbbb",
-    "ltab",
+    "tlba",
     "square",
     "pxrs",
     "O que pertence ao menu?",
@@ -204,7 +205,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "porto-velho": [
     "aaall/aaatt/aaabb",
-    "atlb",
+    "tlba",
     "rails",
     "prxs",
     "Onde termina o anúncio?",
@@ -213,7 +214,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "rio-branco": [
     "ttaaa/ttaaa/llaaa/bbbbb",
-    "talb",
+    "tlba",
     "wood",
     "xprs",
     "Como manter a conversa pessoal?",
@@ -222,7 +223,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "boa-vista": [
     "aaaaa/tttll/bbbbb",
-    "atlb",
+    "tlba",
     "fan",
     "rxps",
     "Qual convite é mais claro?",
@@ -231,7 +232,7 @@ export const cuts: Record<string, Cut> = {
   ],
   macapa: [
     "tttll/aaaaa/bbbbb",
-    "tlab",
+    "tlba",
     "mirror",
     "pxsr",
     "Duas demandas parecidas?",
@@ -240,7 +241,7 @@ export const cuts: Record<string, Cut> = {
   ],
   campinas: [
     "ttttt/aaall/aaabb",
-    "tabl",
+    "tlba",
     "station",
     "rpxs",
     "Como abrir outra unidade?",
@@ -249,7 +250,7 @@ export const cuts: Record<string, Cut> = {
   ],
   joinville: [
     "llaaa/ttaaa/bbaaa",
-    "latb",
+    "tlba",
     "gear",
     "xpsr",
     "Como explicar um conjunto mecânico?",
@@ -258,7 +259,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "ribeirao-preto": [
     "aall/aatt/bbbb",
-    "altb",
+    "tlba",
     "terrace",
     "prsx",
     "Como apresentar uma formação?",
@@ -267,7 +268,7 @@ export const cuts: Record<string, Cut> = {
   ],
   sorocaba: [
     "ttaa/llaa/bbbb",
-    "talb",
+    "tlba",
     "bearing",
     "xrps",
     "O formulário ajuda a especificar a peça?",
@@ -276,7 +277,7 @@ export const cuts: Record<string, Cut> = {
   ],
   uberlandia: [
     "llll/ttaa/bbaa",
-    "ltab",
+    "tlba",
     "knot",
     "psxr",
     "Como separar campanhas?",
@@ -285,7 +286,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "caxias-do-sul": [
     "aaaaa/llttt/bbttt",
-    "atlb",
+    "tlba",
     "ridge",
     "psrx",
     "O que mostrar de uma fabricação?",
@@ -294,7 +295,7 @@ export const cuts: Record<string, Cut> = {
   ],
   londrina: [
     "aaatt/aaabb/lllll",
-    "tlab",
+    "tlba",
     "orbit",
     "xspr",
     "O título combina com o anúncio?",
@@ -303,7 +304,7 @@ export const cuts: Record<string, Cut> = {
   ],
   maringa: [
     "tttt/llbb/aaaa",
-    "tbal",
+    "tlba",
     "garden",
     "xsrp",
     "Como facilitar a volta?",
@@ -312,7 +313,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "sao-jose-dos-campos": [
     "ttttt/llaaa/bbaaa",
-    "talb",
+    "tlba",
     "wing",
     "rsxp",
     "Como testar antes de construir?",
@@ -321,7 +322,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "feira-de-santana": [
     "aattt/aalll/bbbbb",
-    "atlb",
+    "tlba",
     "plaza",
     "rspx",
     "Quem busca no atacado?",
@@ -330,7 +331,7 @@ export const cuts: Record<string, Cut> = {
   ],
   "vila-velha": [
     "aaaa/ttbb/llbb",
-    "tlab",
+    "tlba",
     "stone",
     "spxr",
     "Como mudar o ponto de vista?",

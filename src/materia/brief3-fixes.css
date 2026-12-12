@@ -1,0 +1,119 @@
+/* Brief 3 fixes — editorial shell: flat graphite ground, plate imagery,
+   plain eyebrow rules instead of pills, in-flow mobile controls.
+   Imported last from Studio.tsx so it wins over earlier layers. */
+
+/* ---------- chapter chip + pause: floating on desktop, bar on mobile ---------- */
+.kw .kw-controls{display:contents}
+
+@media(max-width:740px){
+  html{scroll-padding-top:60px}
+  /* overflow-x:hidden on html/body creates a scroll container and breaks sticky */
+  html,body{overflow-x:clip}
+  /* In-flow sticky strip: occupies layout space, so it never covers text,
+     forms or controls at rest; anchored/focused targets clear it via
+     scroll-padding above. */
+  .kw .kw-controls{
+    position:sticky;top:0;z-index:40;display:flex;align-items:center;
+    justify-content:space-between;gap:8px;min-height:48px;padding:2px 12px;
+    background:#101613;color:#eef2e6;border-bottom:1px solid #ffffff2b;
+  }
+  .kw .kw-controls .cinema-index{position:relative;inset:auto;display:flex;min-width:0}
+  .kw .kw-controls .cinema-index__trigger{
+    height:44px;max-width:58vw;padding:0 4px;background:none;border:0;
+    border-radius:0;box-shadow:none;color:inherit;
+  }
+  .kw .kw-controls .cinema-index__trigger small{color:#b9dd9c}
+  .kw .kw-controls .cinema-index__list{top:calc(100% + 8px);bottom:auto;left:0}
+  .kw .kw-controls .cine-pause{
+    position:static;inset:auto;display:inline-flex;flex:none;
+    min-width:44px;min-height:44px;padding:0 4px;background:none;border:0;
+    box-shadow:none;color:inherit;font-size:.72rem;
+  }
+  .kw .kw-controls .cine-pause span{display:inline}
+  .kw.taste-front > header,.kw.taste-inner > header{top:60px}
+}
+
+/* ---------- home hero: flat ground, left editorial column, plate ---------- */
+.kw .taste-intro{background:#101613;color:#f4f3e9;padding-bottom:clamp(48px,6vw,84px)}
+.kw .taste-lead{
+  width:min(1080px,calc(100% - 46px));max-width:none;margin-inline:auto;
+  padding:clamp(116px,9.5vw,148px) 0 0;text-align:left;
+}
+.kw .taste-kicker{
+  min-height:44px;padding:0;border:0;background:none;border-radius:0;
+  color:#b9dd9c;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+.kw .taste-lead #taste-title{font-size:clamp(46px,6.4vw,92px);line-height:.98;margin:12px 0 16px}
+.kw .taste-lead > p{margin-inline:0;color:#d8ded2}
+.kw .taste-cta{justify-content:flex-start;margin-top:26px}
+.kw .taste-cta a,.kw .taste-outro a{border-radius:3px}
+.kw .taste-cta a:first-child{background:#f4f3e9;color:#14241a;border:1px solid #f4f3e9}
+.kw .taste-cta a:nth-child(2){
+  background:none;color:#f4f3e9;text-decoration:underline;
+  text-underline-offset:6px;padding-inline:6px;
+}
+.kw .taste-home .pavilion.taste-bound{margin-top:clamp(28px,3.6vw,44px);border-color:#ffffff33}
+.kw .pavilion__image{aspect-ratio:3.3}
+.kw .taste-work{margin-top:clamp(40px,5vw,64px)}
+.kw .taste-switch{background:#1c2a21;border-color:#ffffff2b;color:#eef2e6;border-radius:4px}
+.kw .taste-switch button{border-radius:3px}
+.kw .taste-switch button[aria-pressed="true"]{background:#f4f3e9;color:#14241a}
+.kw .taste-home .taste-frame{border-radius:4px;border-color:#ffffff33}
+.kw .taste-frame__bar{border-radius:0}
+.kw .taste-frame figcaption{border-radius:0}
+.kw .taste-outro{background:#101613;color:#f4f3e9}
+.kw .taste-outro a{background:#f4f3e9;color:#14241a}
+
+/* ---------- interior mastheads: flat tone, rule eyebrow, plate frame ---------- */
+.kw .taste-mast{
+  background:var(--mast-night);text-align:left;
+  padding:clamp(132px,11vw,172px) 23px clamp(42px,5vw,72px);
+}
+.kw .taste-mast__body{width:min(1080px,100%);max-width:none;margin-inline:auto}
+.kw .taste-mast__label{
+  min-height:0;padding:0;border:0;background:none;border-radius:0;color:#b9dd9c;
+  font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+}
+.kw .taste-mast .taste-mast__body h1{margin:.22em 0 .24em}
+.kw .taste-mast__desc{margin:0;color:#dfe5da}
+.kw .taste-mast__actions{justify-content:flex-start;margin-top:22px}
+.kw .taste-mast__actions a{border-radius:3px;background:#f4f3e9;color:#14241a}
+.kw .taste-mast__actions a:nth-child(2){
+  background:none;border:0;color:#f4f3e9;text-decoration:underline;
+  text-underline-offset:6px;padding-inline:6px;
+}
+.kw .taste-mast__frame{
+  margin-top:clamp(28px,4vw,46px);padding:0;border:1px solid #ffffff33;
+  border-radius:4px;background:#f4f3e9;
+}
+.kw .kw-plate{margin:0;background:#f4f3e9}
+.kw .kw-plate img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
+.kw .kw-plate figcaption{
+  display:flex;align-items:center;min-height:44px;padding:8px 14px;
+  color:#314b39;font-size:.75rem;font-weight:650;letter-spacing:.04em;
+}
+
+/* ---------- mobile composition ---------- */
+@media(max-width:740px){
+  .kw .taste-lead{width:calc(100% - 32px);padding-top:76px}
+  .kw .taste-lead #taste-title{font-size:clamp(40px,11vw,54px);margin:10px 0 12px}
+  .kw .taste-cta{display:flex;flex-wrap:wrap;width:auto;margin-top:20px;gap:6px}
+  .kw .taste-cta a{padding-inline:13px;font-size:.9rem}
+  .kw .taste-cta a:nth-child(2){padding-inline:2px}
+  .kw .taste-home .pavilion.taste-bound{margin-top:24px}
+  .kw .pavilion__image{aspect-ratio:1.7}
+  .kw .taste-work{width:calc(100% - 32px);margin-top:36px}
+  .kw .taste-mast{padding:76px 16px 38px}
+  .kw .taste-mast .taste-mast__body h1{font-size:clamp(36px,9.5vw,52px)}
+  .kw .taste-mast__frame{margin-top:24px}
+  .kw .kw-plate img{aspect-ratio:16/9}
+  /* controls strip (48px) replaces part of the old hero top padding */
+  .kw.taste-inner .city-film.exhibition[data-cut][data-city] .city-film__opening{
+    padding-top:65px;gap:16px;
+  }
+  .kw .taste-inner .taste-quiz{padding-top:57px}
+  .kw .world-case__open{padding-top:67px}
+  /* services: demonstration plate before the copy in the first fold */
+  .kw .services-preview__body{display:flex;flex-direction:column}
+  .kw .services-preview__body .showroom{order:-1;width:100%}
+}

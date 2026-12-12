@@ -144,7 +144,7 @@ export default function Orbita({page,base}:{page:string;base:string}){
  const content=active==="produto"?<Product base={base}/>:active==="cenarios"?<Scenarios base={base}/>:active==="simulador"?<Simulator base={base}/>:<Home base={base}/>;
  return <div className="ob2" data-page={active}>
   <a className="ob2-skip" href="#orbita-main">Pular para o conteúdo</a>
-  <header className="ob2-header"><a className="ob2-brand" href={base+"/inicio"} aria-label="Órbita, início"><Mark/><span>órbita<small>CAIXA OPERACIONAL</small></span></a>
+  <header className="ob2-header"><a className="ob2-brand" href={base+"/inicio"}><Mark/><span>órbita<small>CAIXA OPERACIONAL</small></span></a>
    <nav aria-label="Navegação Órbita">{pages.map(([key,label])=><a key={key} href={base+"/"+key} aria-current={active===key?"page":undefined}>{label}</a>)}</nav>
    <div className="ob2-flag"><i/> ESTUDO CONCEITUAL</div>
   </header>

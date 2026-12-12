@@ -1,7 +1,7 @@
 import { CityEdition } from "./CityEdition";
 import { FrameMotion } from "./FrameMotion";
 import { CinemaIndex } from "./CinemaIndex";
-import { WorldCase, WorldDemo, WorldIndex } from "./world/Collection";
+import { WorldCase, WorldIndex } from "./world/Collection";
 import { collection, collectionPath } from "./world/case-catalogue";
 import { Worktable } from "./Worktable";
 import { ServiceChapters } from "./ServiceChapters";
@@ -611,7 +611,6 @@ export default function Studio({ path }: { path: string }) {
     }
     return () => clean.abort();
   }, [path]);
-  if (world >= 0 && new URLSearchParams(location.search).has("demo"))return <WorldDemo index={world}/>;
   if (j >= 0 && new URLSearchParams(location.search).has("demo"))
     return (
       <div className="kw demo"><SEO title={W[j][0] + " — Demonstração"} description="Protótipo conceitual da Kubo Web." path={u} noindex/><a className="demo-return" href={u}>← Voltar ao case {W[j][0]}</a><main className="case-interactive"><h1 className="sr-only">{W[j][0]} — Estudo conceitual</h1><ProjectDemo project={j}/></main></div>

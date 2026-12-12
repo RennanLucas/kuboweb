@@ -1,154 +1,118 @@
 import { useEffect, useId, useState } from "react";
 import "./Pulsar.css";
 
-const scenarios = [
-  {
-    name: "Pesquisa", mark: "R / 01", query: "Compare sinais de interesse pelo lançamento da série Atlas.",
-    inputs: ["Notas de pesquisa", "Entrevistas simuladas"], count: "08", unit: "fontes da amostra",
-    steps: ["Ler o material", "Cruzar hipóteses", "Entregar a síntese"],
-    notes: ["8 fontes fictícias foram separadas por tipo.", "Os relatos convergem em 3 temas. Não há inferência de tamanho de mercado.", "Principal sinal: as pessoas querem experimentar antes de decidir."],
-    output: "Priorize uma demonstração curta. As entrevistas simuladas destacam três perguntas que a próxima versão precisa responder.",
-  },
-  {
-    name: "Suporte", mark: "S / 02", query: "Separe os pedidos de uma fila de atendimento de exemplo.",
-    inputs: ["Fila sintética", "Regras de roteamento"], count: "12", unit: "chamados de amostra",
-    steps: ["Ler a fila", "Agrupar por tema", "Preparar encaminhamentos"],
-    notes: ["12 mensagens fictícias foram carregadas no ambiente local.", "8 dúvidas de uso, 3 pedidos de alteração e 1 caso com informação incompleta.", "Os encaminhamentos são rascunhos. Nenhum retorno foi enviado."],
-    output: "Comece pelas dúvidas de uso e encaminhe o caso incompleto para revisão humana. O material não saiu do protótipo.",
-  },
-  {
-    name: "Produto", mark: "P / 03", query: "Transforme observações sobre um protótipo em um plano de teste.",
-    inputs: ["Anotações de teste", "Critérios de priorização"], count: "06", unit: "observações de amostra",
-    steps: ["Separar evidências", "Priorizar fricções", "Montar o próximo teste"],
-    notes: ["6 observações fictícias foram organizadas por tarefa.", "O primeiro ponto de atrito é encontrar o próximo passo.", "Plano local: validar navegação, rótulo e retorno visual após confirmação."],
-    output: "Teste dois rótulos para a ação principal e observe se as pessoas encontram o caminho sem ajuda.",
-  },
+type Scenario = {
+ id:string; label:string; team:string; title:string; objective:string;
+ materials:string[]; checkpoints:[string,string,string]; evidence:[string,string,string]; recommendation:string;
+};
+const workflows:Scenario[]=[
+ {id:"pesquisa",label:"Pesquisa",team:"ESTRATÉGIA",title:"Comparar sinais de interesse",objective:"Reúna observações sobre uma proposta de produto e identifique o que merece um teste, sem inferir tamanho de mercado.",materials:["8 notas de entrevista simuladas","Ficha de hipótese de produto"],checkpoints:["Separar fontes","Cruzar temas","Formular próximo teste"],evidence:["O material foi separado em notas diretas e observações do pesquisador.","Experimentação curta e custo inicial aparecem em várias entrevistas da amostra.","Ainda falta observar se usuários completam a tarefa sem orientação."],recommendation:"Prototipe a demonstração curta e acompanhe uma sessão sem roteiro. As notas não sustentam uma conclusão sobre demanda."},
+ {id:"suporte",label:"Suporte",team:"OPERAÇÕES",title:"Organizar uma fila de atendimento",objective:"Agrupe solicitações simuladas para preparar encaminhamentos sem mandar respostas automaticamente.",materials:["12 mensagens sintéticas","Tabela de encaminhamento"],checkpoints:["Ler pedidos","Identificar grupos","Preparar encaminhamentos"],evidence:["A fila contém 12 mensagens fictícias sem dados pessoais.","Oito dúvidas de uso, três alterações e um pedido sem informação suficiente.","As sugestões foram preparadas localmente, sem envio ou atualização externa."],recommendation:"Separe as dúvidas de uso e encaminhe o pedido incompleto para uma pessoa. Nenhuma mensagem foi enviada."},
+ {id:"produto",label:"Produto",team:"DESIGN DE PRODUTO",title:"Planejar a próxima rodada de testes",objective:"Transforme observações sintéticas de navegação em um teste que permita verificar uma hipótese por vez.",materials:["6 observações sintéticas","Descrição da tarefa do protótipo"],checkpoints:["Separar observações","Priorizar atrito","Escrever plano local"],evidence:["Seis observações foram organizadas conforme a tarefa testada.","A descoberta da próxima ação é o primeiro ponto de atrito da amostra.","O plano compara dois rótulos e mantém os demais elementos iguais."],recommendation:"Compare dois rótulos do botão principal e observe se a tarefa é concluída sem instrução. Não altere a posição do botão nesta rodada."}
+];
+const pages=[["inicio","Início"],["plataforma","Plataforma"],["fluxos","Fluxos"],["console","Console"]] as const;
+type Page=(typeof pages)[number][0];
+const route=(base:string,page:Page)=>base.replace(/\/$/,"")+"/"+page;
+
+function Sign(){return <svg viewBox="0 0 38 38" width="34" height="34" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="16.8" stroke="currentColor" strokeWidth="1.6"/><path d="M8 20h5l3-7 5 13 3-7h6" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"/></svg>;}
+function Arrow({diagonal=false}:{diagonal?:boolean}){return <svg viewBox="0 0 18 18" aria-hidden="true" width="17" height="17"><path d={diagonal?"M4 14 14 4m-8 0h8v8":"M3 9h11m-5-5 5 5-5 5"} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>;}
+function Brand({base}:{base:string}){return <a href={route(base,"inicio")} className="plr-brand"><Sign/><span>Pulsar<span>AI</span></span></a>;}
+function Header({base,page}:{base:string;page:Page}){return <header className="plr-head">
+ <Brand base={base}/>
+ <nav aria-label="Pulsar">{pages.map(([slug,label])=><a key={slug} href={route(base,slug)} aria-current={page===slug?"page":undefined}>{label}{slug==="console"&&<Arrow diagonal/>}</a>)}</nav>
+ <span className="plr-badge">Estudo conceitual</span>
+ </header>;}
+function HeroImage(){return <figure className="plr-instrument"><picture><source media="(max-width: 630px)" srcSet="/concepts/pulsar-interferometer-760.webp"/><img src="/concepts/pulsar-interferometer.webp" alt="Instrumento óptico conceitual de titânio com anéis e abertura azul em laboratório" width="1200" height="800" fetchPriority="high"/></picture><figcaption><span>FIG. 01 — INTERFERÔMETRO</span><span>ARTE CONCEITUAL</span></figcaption></figure>;}
+
+function Home({base}:{base:string}){return <>
+ <section className="plr-hero">
+  <div className="plr-hero-copy">
+   <p className="plr-label"><span/> SISTEMAS PARA TRABALHO ASSISTIDO</p>
+   <h1>O trabalho,<br/>em <em>fase.</em></h1>
+   <p className="plr-deck">Coordene fluxos assistidos por IA, acompanhe o que foi usado e mantenha a decisão final com você.</p>
+   <a className="plr-cta" href={route(base,"console")}>Abrir console <Arrow diagonal/></a>
+  </div>
+  <HeroImage/>
+ </section>
+ <section className="plr-premise">
+  <p className="plr-label">01 / PRINCÍPIO DE PRODUTO</p>
+  <h2>Resposta não basta.<br/>Mostre o caminho.</h2>
+  <div><p>Entradas viram etapas verificáveis. Você pode parar no meio, abrir a trilha de evidências e revisar o próximo passo.</p><a href={route(base,"plataforma")} className="plr-inline">Explorar a plataforma <Arrow/></a></div>
+ </section>
+ <section className="plr-home-index"><h2>Três pontos de partida.</h2><ol>{workflows.map((w,i)=><li key={w.id}><a href={route(base,"fluxos")+"?fluxo="+w.id}><span className="plr-mono">0{i+1} / {w.team}</span><strong>{w.title}</strong><Arrow diagonal/></a></li>)}</ol></section>
+ </>;}
+
+const layers=[
+ ["Insumos","Comece por material identificado, não por uma caixa de texto em branco.","Notas de pesquisa|Ficha de hipótese|Escopo de teste"],
+ ["Etapas","Veja o que foi executado e o que ficou pendente antes de chegar ao resultado.","Ler e separar|Cruzar observações|Preparar a saída"],
+ ["Revisão","As respostas são rascunhos. Cabe a uma pessoa decidir o que pode seguir.","Conferir a origem|Checar limites|Decidir o próximo passo"],
 ] as const;
-
-function Sign() {
-  return <svg viewBox="0 0 32 32" aria-hidden="true" width="30" height="30"><path d="M3 16c0-7 6-13 13-13M29 16c0 7-6 13-13 13M10 16a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6" fill="none" stroke="currentColor" strokeWidth="1.3"/><path d="M16 12v8m-4-4h8m-17 0h4m18 0h4M16 3v4m0 18v4" fill="none" stroke="currentColor" strokeWidth="1.3"/></svg>;
+function Platform({base}:{base:string}){
+ const [layer,setLayer]=useState(0);
+ const selected=layers[layer];
+ const panel=useId();
+ return <section className="plr-platform">
+  <div className="plr-platform-intro"><p className="plr-label">02 / PLATAFORMA</p><h1>Um sistema que explica o que fez.</h1><p className="plr-deck">Em vez de uma resposta opaca, a Pulsar organiza o trabalho em entradas, etapas e uma revisão que não é automatizada.</p><a className="plr-inline" href={route(base,"fluxos")}>Ver fluxos de exemplo <Arrow/></a></div>
+  <section className="plr-architecture" aria-labelledby="plr-architecture-title">
+   <div className="plr-architecture-head"><h2 id="plr-architecture-title">Arquitetura do fluxo</h2><span>FIG. 02 / SISTEMA</span></div>
+   <div className="plr-layer-switch" role="group" aria-label="Camadas do sistema">{layers.map(([label],i)=><button key={label} type="button" aria-controls={panel} aria-pressed={layer===i} onClick={()=>setLayer(i)}><span>0{i+1}</span>{label}</button>)}</div>
+   <section className="plr-layer-body" id={panel} aria-live="polite">
+    <p className="plr-label">CAMADA 0{layer+1}</p>
+    <h3>{selected[0]}</h3><p>{selected[1]}</p>
+    <ol>{selected[2].split("|").map((line,i)=><li key={line}><span>{String.fromCharCode(65+i)}</span>{line}</li>)}</ol>
+   </section>
+  </section>
+ </section>;
 }
-
-function OrbitalSignal({ index }: { index: number }) {
-  const uid = useId().replace(/:/g, "");
-  const rings = Array.from({ length: 4 }, (_, i) => i);
-  return (
-    <div className="ps-signal" aria-hidden="true" data-signal={index}>
-      <svg viewBox="0 0 670 650" focusable="false">
-        <defs>
-          <radialGradient id={uid + "atmo"} cx="53%" cy="49%" r="53%"><stop offset="0" stopColor="#d74228" stopOpacity=".32"/><stop offset=".5" stopColor="#5b1917" stopOpacity=".51"/><stop offset="1" stopColor="#160e0e" stopOpacity="0"/></radialGradient>
-          <radialGradient id={uid + "planet"} cx="41%" cy="34%" r="69%"><stop stopColor="#fa8e62"/><stop offset=".24" stopColor="#ad392a"/><stop offset=".53" stopColor="#501816"/><stop offset=".82" stopColor="#180a0a"/><stop offset="1" stopColor="#0d0809"/></radialGradient>
-          <linearGradient id={uid + "sweep"} x1="0" x2=".94" y1="0" y2=".6"><stop stopColor="#b8402d" stopOpacity=".06"/><stop offset=".35" stopColor="#ee8365"/><stop offset=".7" stopColor="#ffc6a5"/><stop offset="1" stopColor="#692d27" stopOpacity=".13"/></linearGradient>
-          <clipPath id={uid + "clip"}><circle cx="345" cy="318" r="105"/></clipPath>
-          <pattern id={uid + "grid"} width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#f4d5c5" strokeOpacity=".12" strokeWidth=".6"/><circle cx="0" cy="0" r="1.35" fill="#c86f5c" opacity=".53"/></pattern>
-        </defs>
-        <rect width="670" height="650" fill={`url(#${uid}atmo)`}/>
-        <rect x="45" y="20" width="590" height="590" fill={`url(#${uid}grid)`}/>
-        <path d="M38 318H637M345 38v574" stroke="#f4b29c" strokeOpacity=".29" strokeDasharray="2 7"/>
-        {[132,179,224,267].map(r => <circle key={r} cx="345" cy="318" r={r} fill="none" stroke="#ed8e77" strokeOpacity=".35" strokeDasharray={r === 179 ? "1 6" : undefined}/>)}
-        <circle cx="345" cy="318" r="105" fill={`url(#${uid}planet)`} stroke="#ed795c" strokeOpacity=".58"/>
-        <g clipPath={`url(#${uid}clip)`} opacity=".55">{Array.from({length: 12}, (_, i) => <path key={i} d={`M223 ${249+i*13}q93 -37 237 22`} strokeWidth={i % 3 === 0 ? "1.75" : ".8"} stroke="#ff946f" strokeOpacity={1 - i*.07} fill="none"/>)}</g>
-        <g transform="rotate(-27 345 318)">{rings.map(i => <ellipse key={i} cx="345" cy="318" rx={198+i*16} ry={52+i*14} fill="none" stroke={`url(#${uid}sweep)`} strokeWidth={i === 1 ? "2.4" : ".8"}/>)}</g>
-        <g className="ps-orbit-cursor"><circle cx="492" cy="209" r="14" fill="#f97a57" fillOpacity=".12"/><circle cx="492" cy="209" r="5" fill="#ffc8a7"/><path d="M499 205l22-19h66M237 406l-28 24h-58" stroke="#ffc9ac" strokeOpacity=".65" fill="none"/></g>
-        <path d="M65 98v-16h16m533 16V82h-16M65 542v16h16m533-16v16h-16" stroke="#ffbda0" strokeOpacity=".9" fill="none"/>
-        <text x="88" y="102" fill="#ffc7ad" className="ps-svg-label">EIXO 01 / SINAL</text>
-        <text x="423" y="560" fill="#ffc7ad" className="ps-svg-label">Ð / {(index + 1).toString().padStart(2, "0")}.09</text>
-      </svg>
+function useScenario(){return useState(()=>{if(typeof window==="undefined")return 0;const slug=new URLSearchParams(window.location.search).get("fluxo");return Math.max(0,workflows.findIndex(w=>w.id===slug));});}
+function Flows({base}:{base:string}){
+ const [selected,select]=useScenario();const active=workflows[selected];
+ return <section className="plr-flows">
+  <header><p className="plr-label">03 / BIBLIOTECA DE CENÁRIOS</p><h1>Escolha por<br/>onde começar.</h1><p className="plr-deck">Três fluxos para testar com dados fictícios. Cada um tem uma entrada, checkpoints e um limite claro.</p></header>
+  <div className="plr-flow-sheet">
+   <div className="plr-flow-index" role="group" aria-label="Escolha um fluxo">{workflows.map((w,i)=><button key={w.id} type="button" aria-pressed={selected===i} onClick={()=>select(i)}><span>0{i+1}</span>{w.label}<Arrow/></button>)}</div>
+   <section className="plr-flow-detail" aria-live="polite">
+    <p className="plr-label">{active.team} / 0{selected+1}</p><h2>{active.title}</h2><p>{active.objective}</p>
+    <ol>{active.checkpoints.map(line=><li key={line}>{line}</li>)}</ol>
+    <a href={route(base,"console")+"?fluxo="+active.id} className="plr-cta">Testar este fluxo <Arrow diagonal/></a>
+   </section>
+  </div>
+ </section>;
+}
+function Console({base}:{base:string}){
+ const [selected,select]=useScenario();const [step,setStep]=useState(0);const [running,setRunning]=useState(false);const [reviewed,setReviewed]=useState(false);const [expanded,setExpanded]=useState(false);const active=workflows[selected];const finished=step===3;
+ useEffect(()=>{
+  if(!running||step===3)return;
+  const timer=window.setTimeout(()=>{setStep(step+1);if(step===2)setRunning(false);},510);
+  return ()=>window.clearTimeout(timer);
+ },[running,step]);
+ function reset(next:number){select(next);setStep(0);setRunning(false);setReviewed(false);setExpanded(false);}
+ function start(){if(running){setRunning(false);return;} if(finished)reset(selected);setRunning(true);}
+ return <section className="plr-console">
+  <header className="plr-console-head"><p className="plr-label">04 / SIMULAÇÃO LOCAL</p><h1>Console de execução</h1><p className="plr-deck">Ambiente de demonstração. Não há modelo de IA conectado, conta ou ação externa.</p><a className="plr-inline" href={route(base,"fluxos")}>Voltar aos fluxos <Arrow/></a></header>
+  <div className="plr-terminal">
+   <div className="plr-terminal-bar"><span><i/> SESSÃO / PULSAR LAB</span><span>AMOSTRA FICTÍCIA</span></div>
+   <div className="plr-terminal-body">
+    <div className="plr-terminal-input">
+     <label htmlFor="plr-console-flow">Fluxo demonstrado</label><select id="plr-console-flow" value={selected} onChange={e=>reset(Number(e.target.value))}>{workflows.map((w,i)=><option key={w.id} value={i}>{w.label}</option>)}</select>
+     <h2>{active.title}</h2><p>Entradas da sessão</p><ul>{active.materials.map(line=><li key={line}>{line}</li>)}</ul>
+     <button className="plr-cta" type="button" onClick={start}>{running?"Pausar execução":finished?"Executar novamente":step>0?"Retomar execução":"Iniciar simulação"} <Arrow/></button>
     </div>
-  );
+    <div className="plr-terminal-stage">
+     <div className="plr-terminal-stage-head"><h2>Trilha de trabalho</h2><span role="status">{running?"Em execução":finished?"Concluído":step>0?"Pausado":"Aguardando"}</span></div>
+     <ol className="plr-checkpoints">{active.checkpoints.map((line,i)=><li key={line} data-state={i<step?"done":i===step&&running?"run":"wait"}><span>0{i+1}</span><strong>{line}</strong><small>{i<step?"Concluída":i===step&&running?"Em execução":"Pendente"}</small></li>)}</ol>
+     <button className="plr-log" type="button" aria-expanded={expanded} aria-controls="plr-terminal-log" onClick={()=>setExpanded(v=>!v)}>{expanded?"Ocultar":"Abrir"} evidências <span aria-hidden="true">{expanded?"−":"+"}</span></button>
+     <div id="plr-terminal-log" hidden={!expanded}>{step===0?<p>Nenhuma etapa foi concluída.</p>:<ol>{active.evidence.slice(0,step).map(line=><li key={line}>{line}</li>)}</ol>}</div>
+     {finished&&<section className="plr-result" aria-label="Resultado da simulação"><small>SAÍDA DE EXEMPLO</small><p>{active.recommendation}</p><button type="button" aria-pressed={reviewed} onClick={()=>setReviewed(v=>!v)}>{reviewed?"Revisado no protótipo":"Marcar como revisado"}</button></section>}
+    </div>
+   </div>
+  </div>
+ </section>;
 }
-
-export default function Pulsar() {
-  const [selected, select] = useState(0);
-  const [step, setStep] = useState(0);
-  const [running, setRunning] = useState(false);
-  const [paused, pause] = useState(false);
-  const [showLog, toggleLog] = useState(false);
-  const scene = scenarios[selected];
-  const completed = step === scene.steps.length;
-
-  useEffect(() => {
-    if (!running || step >= scene.steps.length) return;
-    const timer = window.setTimeout(() => {
-      setStep(step + 1);
-      if (step + 1 === scene.steps.length) setRunning(false);
-    }, 570);
-    return () => window.clearTimeout(timer);
-  }, [running, step, scene.steps.length]);
-
-  function choose(index: number) {
-    if (index === selected) return;
-    select(index);
-    setRunning(false);
-    setStep(0);
-  }
-
-  return (
-    <main className="ps" data-paused={paused}>
-      <a className="ps-skip" href="#pulsar-console">Pular para o simulador</a>
-      <header className="ps-header">
-        <a href="#pulsar-top" className="ps-brand"><Sign/><span>PULSAR<sup>AI</sup></span></a>
-        <nav aria-label="Navegação da Pulsar">
-          <a href="#pulsar-console">Console</a><a href="#pulsar-criteria">Princípios</a>
-        </nav>
-        <button type="button" onClick={() => pause(!paused)} className="ps-quiet" aria-pressed={paused}><span aria-hidden="true">||</span><span>{paused ? "Retomar movimento" : "Pausar movimento"}</span></button>
-      </header>
-
-      <section id="pulsar-top" className="ps-hero">
-        <OrbitalSignal index={selected}/>
-        <div className="ps-intro">
-          <span className="ps-code"><i/> SISTEMAS DE OPERAÇÃO / 01</span>
-          <h1>Agentes<br/>em <em>órbita.</em></h1>
-          <p>Orquestre fluxos assistidos por IA. Veja de onde cada resposta parte, o que foi feito e o que ainda precisa de você.</p>
-          <a href="#pulsar-console" className="ps-primary">Abrir simulador <span aria-hidden="true">↘</span></a>
-          <p className="ps-caption">ESTUDO CONCEITUAL · SEM SERVIÇO DE IA CONECTADO</p>
-        </div>
-        <div className="ps-coordinate"><span aria-hidden="true">⊕</span><span>OBSERVATÓRIO 01<br/>PULSAR SYSTEMS</span></div>
-      </section>
-
-      <section id="pulsar-console" className="ps-console">
-        <div className="ps-console-lead">
-          <p className="ps-tag">01 / AMBIENTE DE TESTE</p>
-          <h2>Do sinal<br/>ao resultado.</h2>
-          <div><p>Escolha um cenário e acompanhe a execução passo a passo. Tudo aqui é determinístico e fica nesta página.</p><span className="ps-local"><i/> SIMULAÇÃO LOCAL</span></div>
-        </div>
-        <div className="ps-workbench">
-          <div aria-label="Escolha um cenário" role="group" className="ps-switch">
-            {scenarios.map((s, index) => <button type="button" aria-pressed={index === selected} onClick={() => choose(index)} key={s.mark}><small>{s.mark}</small>{s.name}</button>)}
-          </div>
-          <div className="ps-board">
-            <div className="ps-brief">
-              <span className="ps-tag">ENTRADA / MISSÃO {selected + 1}</span>
-              <h3>{scene.query}</h3>
-              <ul aria-label="Insumos fictícios">{scene.inputs.map(input => <li key={input}>{input}</li>)}</ul>
-              <button type="button" className="ps-primary" onClick={() => {
-                if (running) { setRunning(false); return; }
-                if (completed) setStep(0);
-                setRunning(true);
-              }}>{running ? "Interromper execução" : completed ? "Executar de novo" : step > 0 ? "Continuar execução" : "Executar simulação"}<span aria-hidden="true">{running ? "■" : "▶"}</span></button>
-            </div>
-            <div className="ps-run">
-              <div className="ps-run-top"><div><span className="ps-tag">INSUMOS / BASE FICTÍCIA</span><p><strong>{scene.count}</strong> {scene.unit}</p></div><span className="ps-run-status" role="status">{running ? "Em execução" : completed ? "Concluído" : step > 0 ? "Interrompido" : "Aguardando"}</span></div>
-              <ol aria-label="Etapas da execução" className="ps-steps">{scene.steps.map((label, index) => (
-                <li key={label} data-state={index < step ? "done" : index === step && running ? "running" : "waiting"}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>{label}
-                  <small>{index < step ? "Concluída" : index === step && running ? "Em execução" : "Pendente"}</small>
-                </li>
-              ))}</ol>
-              <button type="button" className="ps-log-toggle" aria-expanded={showLog} aria-controls="pulsar-log" onClick={() => toggleLog(!showLog)}>{showLog ? "Ocultar" : "Ver"} registro da execução <span aria-hidden="true">{showLog ? "−" : "+"}</span></button>
-              <div hidden={!showLog} id="pulsar-log" className="ps-log"><ol>{scene.notes.slice(0, step).map(note => <li key={note}>{note}</li>)}</ol>{step === 0 && <p>O registro aparece conforme a simulação avança.</p>}</div>
-              {completed && <div className="ps-output" role="status"><strong>Resultado de exemplo</strong><p>{scene.output}</p></div>}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="pulsar-criteria" className="ps-criteria">
-        <span className="ps-tag">02 / PROJETO DE PRODUTO</span>
-        <h2>Automatize o fluxo.<br/><em>Não o julgamento.</em></h2>
-        <dl><div><dt>01 / Rastreável</dt><dd>As etapas ficam na ordem em que aconteceram. Cada resultado tem um caminho de volta à origem.</dd></div><div><dt>02 / Interrompível</dt><dd>Você pode parar a sequência, trocar o cenário ou continuar do mesmo ponto.</dd></div><div><dt>03 / Dentro do protótipo</dt><dd>Os exemplos são fictícios. Não há modelo externo, conta, envio de mensagens nem coleta de dados.</dd></div></dl>
-      </section>
-      <footer className="ps-footer"><a href="#pulsar-top" className="ps-brand"><Sign/><span>PULSAR<sup>AI</sup></span></a><span>ESTUDO CONCEITUAL / KUBO WEB</span><a href="#pulsar-top">Voltar ao topo ↑</a></footer>
-    </main>
-  );
+export default function Pulsar({page,base}:{page:string;base:string}){
+ const active:Page=page==="plataforma"||page==="fluxos"||page==="console"?page:"inicio";
+ return <main className="plr"><a className="plr-skip" href="#plr-content">Pular para o conteúdo</a><Header page={active} base={base}/>
+  <div id="plr-content">{active==="plataforma"?<Platform base={base}/>:active==="fluxos"?<Flows base={base}/>:active==="console"?<Console base={base}/>:<Home base={base}/>}</div>
+  <footer className="plr-foot"><Brand base={base}/><p>Estudo conceitual da Kubo Web. Nenhum serviço de IA é oferecido.</p><nav aria-label="Navegação de rodapé da Pulsar"><a href={route(base,"plataforma")}>Plataforma</a><a href={route(base,"fluxos")}>Fluxos</a></nav></footer>
+ </main>;
 }

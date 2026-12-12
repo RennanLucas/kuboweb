@@ -6,13 +6,13 @@ const citySource = await readFile("src/data/cidades.ts", "utf8");
 const cities = [...citySource.matchAll(/slug:\s*"([a-z0-9-]+)"/g)].map(m=>"/criacao-de-sites-"+m[1]);
 routes.push(...cities);
 await mkdir("audit-results",{recursive:true});
-const browser = await chromium.launch({headless:true});
+const browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH || undefined});
 const results=[];
 try {
  for (const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:740},{width:375,height:812},{width:430,height:932},{width:768,height:1024},{width:1024,height:768},{width:1280,height:800},{width:1920,height:1080},{width:2560,height:1440},{width:3840,height:2160}]) {
   const context = await browser.newContext({viewport,reducedMotion:"reduce",deviceScaleFactor:1,hasTouch:viewport.width <= 430});
   const page = await context.newPage();
-  const cityIdentities={shape:new Set(),trace:new Set(),story:new Set(),brief:new Set()};
+  const cityIdentities={title:new Set(),stages:new Set(),story:new Set(),brief:new Set()};
   // No real leads, tracking requests, or external messages are sent.
   await context.route("**/*",route=>route.request().url().startsWith(base+"/")?route.continue():route.abort());
   for(const path of routes){
@@ -28,15 +28,15 @@ try {
     if(cities.includes(path)){
      const expected=path.replace("/criacao-de-sites-","");
      const edition=page.locator(".city-film");
-     const art=edition.locator("svg[data-art]");
-     const [slug,rendered,shape,trace,story,brief,reduced]=await Promise.all([
-      edition.getAttribute("data-city"),art.getAttribute("data-art"),
-      art.locator(".city-film__silhouette").getAttribute("d"),art.locator(".city-film__trace").getAttribute("d"),
+     const art=edition.locator("figure[data-prototype]");
+     const [slug,rendered,title,stages,story,brief,reduced]=await Promise.all([
+      edition.getAttribute("data-city"),art.getAttribute("data-prototype"),
+      art.locator(".prototype-title").textContent(),art.locator(".prototype-stages").textContent(),
       edition.getByRole("heading",{level:2}).textContent(),edition.locator(".city-film__logline").textContent(),
-      art.locator(".city-film__optics").evaluate(node=>getComputedStyle(node).animationName==="none"),
+      art.locator(".prototype-view").evaluate(node=>getComputedStyle(node).animationName==="none"),
      ]);
-     if(slug!==expected||rendered!==expected||!shape||!trace||!story||!brief||!reduced)throw Error("City has no independent static/reduced composition: "+expected);
-     for(const [key,value] of Object.entries({shape,trace,story,brief})){
+     if(slug!==expected||rendered!==expected||!title||!stages||!story||!brief||!reduced)throw Error("City has no independent static/reduced composition: "+expected);
+     for(const [key,value] of Object.entries({title,stages,story,brief})){
       if(cityIdentities[key].has(value))throw Error("Reused city "+key+": "+expected);
       cityIdentities[key].add(value);
      }
@@ -102,10 +102,10 @@ try {
    });
    await check("cinema-access-reduced-motion","/criacao-de-sites-santos",async()=>{
     const cover=page.locator(".city-film__opening");
-    const artwork=cover.locator("svg[data-art='santos']");
+    const artwork=cover.locator("figure[data-prototype='santos']");
     return await artwork.isVisible() &&
       !await page.getByRole("button",{name:"Pausar movimento"}).isVisible() &&
-      await artwork.locator(".city-film__optics").evaluate(el=>getComputedStyle(el).animationName==="none");
+      await artwork.locator(".prototype-view").evaluate(el=>getComputedStyle(el).animationName==="none");
    });
    await check("orbit-access-reduced-motion","/",async()=>{
     const orbit=page.locator(".kubo-orbit");
@@ -119,7 +119,7 @@ try {
     return await artwork.evaluate(img=> {
      const matte=getComputedStyle(img);
      const frame=img.closest(".opening-cut").getBoundingClientRect();
-     return img.naturalWidth>0 && img.currentSrc.includes("/signature/materia-") &&
+     return img.naturalWidth>0 && img.currentSrc.includes("/signature/editorial-") &&
        matte.maskImage==="none" && Math.abs(img.getBoundingClientRect().width-frame.width) <= 2;
     }) &&
      await page.locator(".opening-cut h1").isVisible() &&

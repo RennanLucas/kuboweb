@@ -10,9 +10,9 @@
  --plate:#182e25;--paper:#edf0e3;--signal:#bfd9c0;display:grid;background:var(--plate);border-radius:0;
  align-content:space-between;color:var(--paper);
 }
-.kw .city-prototype[data-format="sequence"]{--plate:#522f25;--paper:#fff0df;--signal:#f3bda3;}
-.kw .city-prototype[data-format="split"]{--plate:#182a35;--paper:#eef2f6;--signal:#b5d8df;}
-.kw .city-prototype[data-format="ledger"]{--plate:#28262f;--paper:#f3edf2;--signal:#e1cadd;}
+.kw .exhibition[data-cut][data-city] .city-prototype[data-format="sequence"]{--plate:#522f25;--paper:#fff0df;--signal:#f3bda3;}
+.kw .exhibition[data-cut][data-city] .city-prototype[data-format="split"]{--plate:#182a35;--paper:#eef2f6;--signal:#b5d8df;}
+.kw .exhibition[data-cut][data-city] .city-prototype[data-format="ledger"]{--plate:#28262f;--paper:#f3edf2;--signal:#e1cadd;}
 .kw .city-prototype .prototype-stage{padding:clamp(19px,3.7vw,64px);display:grid;gap:clamp(30px,5vw,82px);align-content:start;}
 .kw .city-prototype .prototype-meta{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid currentColor;padding-bottom:12px;letter-spacing:.09em;text-transform:uppercase;font-size:.67rem;color:var(--signal);}
 .kw .city-prototype .prototype-view{display:grid;grid-template-areas:"k" "t" "s" "a";gap:12px;min-width:0;}
@@ -22,11 +22,11 @@
 .kw .city-prototype .prototype-stages li{display:flex;align-items:baseline;gap:.7ch;border-top:1px solid color-mix(in srgb,var(--signal) 57%,transparent);padding:9px 0;font-size:clamp(.8rem,1.18vw,1.1rem);line-height:1.35;overflow-wrap:anywhere;}
 .kw .city-prototype .prototype-stages li span{font-size:.65em;color:var(--signal);}
 .kw .city-prototype .prototype-action{grid-area:a;width:fit-content;display:flex;gap:1em;padding:.9em 1em;background:var(--signal);color:var(--plate);font-size:.8rem;font-weight:750;margin:6px 0 0;}
-.kw .city-prototype[data-format="spread"] .prototype-title{font-family:Serifa,Georgia,serif;font-weight:400;letter-spacing:-.045em;}
-.kw .city-prototype[data-format="split"] .prototype-stages{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;}
-.kw .city-prototype[data-format="split"] .prototype-stages li:nth-child(3){grid-column:1/-1;}
-.kw .city-prototype[data-format="ledger"] .prototype-view{grid-template-areas:"k" "t" "a" "s";}
-.kw .city-prototype[data-format="ledger"] .prototype-stages li{justify-content:space-between;flex-direction:row-reverse;}
+.kw .exhibition[data-cut][data-city] .city-prototype[data-format="spread"] .prototype-title{font-family:Serifa,Georgia,serif;font-weight:400;letter-spacing:-.045em;}
+.kw .exhibition[data-cut][data-city] .city-prototype[data-format="split"] .prototype-stages{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;}
+.kw .exhibition[data-cut][data-city] .city-prototype[data-format="split"] .prototype-stages li:nth-child(3){grid-column:1/-1;}
+.kw .exhibition[data-cut][data-city] .city-prototype[data-format="ledger"] .prototype-view{grid-template-areas:"k" "t" "a" "s";}
+.kw .exhibition[data-cut][data-city] .city-prototype[data-format="ledger"] .prototype-stages li{justify-content:space-between;flex-direction:row-reverse;}
 .kw .exhibition[data-city] .city-prototype figcaption{padding-inline:clamp(12px,2vw,26px);line-height:1.25;gap:10px;}
 .kw .city-prototype figcaption button[aria-pressed="true"]{text-decoration-thickness:3px;}
 .kw .city-prototype figcaption button:focus-visible{outline:2px solid #dbece0;outline-offset:-4px;}
@@ -72,3 +72,12 @@
 .kw .city-film.exhibition[data-city] .city-film__opening .city-film__actions a:nth-child(2){color:#253d31;border-color:currentColor;}
 .kw .exhibition[data-cut][data-city] .city-film__shot.city-prototype{border-radius:0;}
 .kw .city-prototype .prototype-action{align-items:center;}
+
+.kw .prototype-arrow{
+ flex:0 0 9px;width:9px;height:9px;border-top:1px solid currentColor;border-right:1px solid currentColor;
+ position:relative;
+}
+.kw .prototype-arrow::after{
+ content:"";position:absolute;top:0;right:0;width:11px;height:1px;background:currentColor;
+ transform-origin:right center;transform:rotate(-45deg);
+}

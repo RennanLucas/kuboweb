@@ -37,7 +37,7 @@ function Shot({ city }: { city: Cidade }) {
           : <><span aria-hidden="true">0{index + 1}</span>{step}</>}</li>)}</ol>
         {story
           ? <p className="prototype-feedback" id={previewId} role="status">{feedback[stage]}</p>
-          : <p className="prototype-action">{action} <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor"/></svg></p>}
+          : <p className="prototype-action">{action} <span className="prototype-arrow" aria-hidden="true"/></p>}
 
       </div>
     </div>

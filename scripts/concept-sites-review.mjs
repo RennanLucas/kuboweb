@@ -64,6 +64,49 @@ for(const width of widths){
   }
   if(width===390||width===1440){
    async function test(name,run){if(process.env.CONCEPT_SLUGS&&!sites.some(([slug])=>name.toLowerCase().startsWith(slug.split("-")[0])))return;try{await run();summary.interactions.push({name,width,pass:true});}catch(e){summary.interactions.push({name,width,error:String(e)});}}
+   await test("Casa Vereda, primeiro clique na planta",async()=>{
+    await go("/portfolio/casa-vereda/site/inicio");
+    const frame=p.locator("#cv-walk-frame");const before=await frame.getAttribute("data-frame");
+    await p.getByRole("group",{name:/Pontos da planta/}).getByRole("button").nth(1).click();
+    if(before===await frame.getAttribute("data-frame"))throw Error("A vista não acompanhou a planta");
+   });
+   await test("Aurea, primeira inspeção sem WebGL",async()=>{
+    await go("/portfolio/aurea-horlogerie/site/inicio");
+    const stage=p.locator(".ar3-loupe");const initial=await stage.getAttribute("data-station");
+    await p.getByRole("group",{name:"Vistas do Meridian"}).getByRole("button").last().click();
+    if(initial===await stage.getAttribute("data-station")||!await stage.locator("img").isVisible())throw Error("A vista não mudou");
+   });
+   await test("Pulsar, executar uma etapa na abertura",async()=>{
+    await go("/portfolio/pulsar-ai/site/inicio");const run=p.getByRole("button",{name:/Executar (primeira|próxima) etapa/});
+    const state=p.locator(".plr-desk-state");const before=await state.textContent();await run.click();if(before===await state.textContent())throw Error("A etapa não avançou");
+   });
+   await test("Velox, primeiro trecho da prova",async()=>{
+    await go("/portfolio/velox-performance/site/inicio");const result=p.locator(".vr-split-result");const before=await result.textContent();
+    await p.getByRole("group",{name:"Trecho da prova"}).getByRole("button").last().click();
+    if(before===await result.textContent())throw Error("Trecho não alterou o parcial");
+   });
+   await test("Órbita, mudar semana do cenário na abertura",async()=>{
+    await go("/portfolio/orbita-fintech/site/inicio");
+    const result=p.locator(".ob3-counter");const before=await result.textContent();
+    const slider=p.getByRole("slider",{name:"Semana em foco"});await slider.focus();await p.keyboard.press("Home");
+    if(before===await result.textContent())throw Error("Leitura mensal não acompanhou a semana");
+   });
+   await test("Noma, retrato e link do acorde selecionado",async()=>{
+    await go("/portfolio/noma-botanicals/site/inicio");
+    const before=await p.locator("#nmb-plate").getAttribute("data-note");
+    await p.getByRole("group",{name:"Índice de matérias"}).getByRole("button").nth(1).click();
+    const next=await p.locator("#nmb-plate").getAttribute("data-note");
+    const link=p.getByRole("link",{name:/Conhecer o perfume/}).first();
+    if(before===next||!(await link.getAttribute("href"))?.endsWith("?acorde="+next))throw Error("Acorde e destino divergentes");
+   });
+   await test("Clara, formato escolhido passa para os horários",async()=>{
+    await go("/portfolio/dra-clara-monteiro/site/inicio");
+    await p.getByRole("button",{name:/Como escolho a hora/}).click();
+    await p.getByRole("group",{name:"Escolher formato para ver horários"}).getByRole("button",{name:"Por vídeo",exact:true}).click();
+    await p.getByRole("link",{name:/Ver horários de exemplo/}).first().click();
+    await p.waitForURL(/formato=online/);
+    if(await p.getByRole("group",{name:"Formato da visita"}).getByRole("button",{name:"Por vídeo",exact:true}).getAttribute("aria-pressed")!=="true")throw Error("Escolha não chegou ao horário");
+   });
    await test("Casa Vereda, projeto e galeria",async()=>{
     await go("/portfolio/casa-vereda/site/residencia");
     const options=p.locator("main button[aria-pressed]");
@@ -71,7 +114,7 @@ for(const width of widths){
     const button=options.nth(1);await button.click();if(await button.getAttribute("aria-pressed")!=="true")throw Error("Gallery did not switch");
    });
    await test("Aurea, inspeção de materiais",async()=>{
-    await go("/portfolio/aurea-horlogerie/site/meridian");const b=p.getByRole("group",{name:"Inspecionar material"}).getByRole("button").nth(1);await b.click();if(await b.getAttribute("aria-pressed")!=="true")throw Error("Material state did not switch");
+    await go("/portfolio/aurea-horlogerie/site/meridian");const b=p.getByRole("group",{name:"Vistas do Meridian"}).getByRole("button").nth(1);await b.click();if(await b.getAttribute("aria-pressed")!=="true")throw Error("Material state did not switch");
    });
    await test("Pulsar, seletor de fluxo e console",async()=>{
     await go("/portfolio/pulsar-ai/site/fluxos");const b=p.locator("main a[href*='/console?']").first();await b.click();await p.waitForURL(/\/console\?fluxo=/);await p.locator("main h1").waitFor();

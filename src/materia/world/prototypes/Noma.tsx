@@ -10,12 +10,14 @@ const notes=[
 ] as const;
 const sizes=["2 ml","30 ml"] as const;
 const baseImage="/concepts/";
-const photos={hero:"noma-iris.webp",collection:"noma-collection.webp",atelier:"noma-atelier.webp"};
+const photos={hero:"noma-iris.webp",figo:"noma-figo.webp",resina:"noma-resina.webp",collection:"noma-collection.webp",atelier:"noma-atelier.webp"};
+const editionArt=["hero","figo","resina"] as const;
+const editionVisual=["Frasco violeta de Íris de Pedra, com pétalas de íris e pedra escura.", "Frasco de Folha de Chuva com folhas verdes molhadas sobre ardósia.", "Frasco âmbar de Resina Lenta acompanhado por casca cítrica e resina."];
 const nav=[["colecao","Coleção"],["perfume","Perfume"],["atelier","Ateliê"]] as const;
 
 function Arrow({back=false}:{back?:boolean}){return <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" style={back?{transform:"rotate(180deg)"}:undefined}><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"/></svg>}
 function Mark(){return <span className="nmb-logo"><svg viewBox="0 0 30 34" width="24" height="28" aria-hidden="true" fill="none"><path d="M15 32C13 24 3 20 3 11c6 0 10 6 12 11 3-5 6-11 12-12-1 9-6 15-12 22Zm0-12c-4-6-4-12 0-17 4 6 4 11 0 17Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/></svg><span>NOMA<small>PARFUMERIE BOTANIQUE</small></span></span>}
-function Photo({which,alt,hero=false}:{which:keyof typeof photos;alt:string;hero?:boolean}){return <img src={baseImage+photos[which]} alt={alt} width={1440} height={which==="atelier"?1080:960} loading={hero?"eager":"lazy"} fetchPriority={hero?"high":"auto"} decoding="async"/>}
+function Photo({which,alt,hero=false}:{which:keyof typeof photos;alt:string;hero?:boolean}){return <img src={baseImage+photos[which]} alt={alt} width={which==="figo"||which==="resina"?1200:1440} height={which==="atelier"?1080:which==="figo"||which==="resina"?1200:960} loading={hero?"eager":"lazy"} fetchPriority={hero?"high":"auto"} decoding="async"/>}
 function initialSamples():Sample[]{try{const val=JSON.parse(sessionStorage.getItem("noma-retail-v2")||"[]");return Array.isArray(val)?val.filter(x=>x&&notes.some(n=>n.id===x.id)&&sizes.some(s=>s===x.size)):[]}catch{return []}}
 function initialNote(){const id=new URLSearchParams(location.search).get("acorde");return Math.max(0,notes.findIndex(n=>n.id===id))}
 
@@ -33,10 +35,35 @@ export default function Noma({page,base}:Props){
   <header className="nmb-header"><a href={link("inicio")} aria-label="Noma Botanicals — início"><Mark/></a><nav aria-label="Navegação Noma Botanicals">{nav.map(([id,label])=><a href={link(id)} key={id} aria-current={route===id?"page":undefined}>{label}</a>)}</nav><button type="button" ref={open} onClick={()=>dialog.current?.showModal()}>Seleção <span>{samples.length}</span></button></header>
   <main id="nmb-main" tabIndex={-1}>
   {route==="inicio"?<>
-   <section className="nmb-hero">
-    <Photo which="hero" alt="Frasco de perfume Noma em vidro violeta sobre pedra escura, recortado por luz natural." hero/>
-    <div className="nmb-opening"><p className="nmb-kicker">PERFUMARIA DE NICHO · COLEÇÃO 01</p><h1>O que a terra<br/>guarda.</h1><p>Íris, figo e resina. Três fragrâncias que olham para a natureza de perto.</p><a className="nmb-btn" href={link("colecao")}>Descobrir a coleção <Arrow/></a></div>
-    <p className="nmb-scene">01 / ÍRIS DE PEDRA — ESTUDO BOTÂNICO</p>
+   <section className="nmb-atlas" aria-labelledby="nmb-atlas-title">
+    <div className="nmb-atlas-heading"><div><p className="nmb-kicker">NOMA · CADERNO OLFATIVO</p><h1 id="nmb-atlas-title">Terra<br className="nmb-desktop-break"/> Interior.</h1></div><p>Três perfumes, do floral mineral ao âmbar. Escolha uma matéria para abrir sua prancha.</p><span>EDIÇÃO 01<br/>TRÊS FRAGRÂNCIAS</span></div>
+    <div className="nmb-atlas-stage">
+     <div className="nmb-atlas-index">
+      <p className="nmb-atlas-instruction" id="nmb-index-label"><span/> Índice de matérias</p>
+      <div className="nmb-atlas-choices" role="group" aria-labelledby="nmb-index-label" onKeyDown={event=>{
+       const offset=event.key==="ArrowLeft"||event.key==="ArrowUp"?-1:event.key==="ArrowRight"||event.key==="ArrowDown"?1:0;
+       if(!offset&&event.key!=="Home"&&event.key!=="End")return;
+       event.preventDefault();
+       const next=event.key==="Home"?0:event.key==="End"?notes.length-1:(idx+offset+notes.length)%notes.length;
+       setIdx(next);event.currentTarget.querySelectorAll("button")[next]?.focus();
+      }}>
+       {notes.map((n,i)=><button key={n.id} type="button" aria-pressed={i===idx} aria-controls="nmb-plate" onClick={()=>setIdx(i)}><span>{n.no}</span><strong>{n.name}</strong><small>{n.accord}</small><Arrow/></button>)}
+      </div>
+      <p className="nmb-atlas-hint">Pequeno atlas de raízes, folhas e resinas.</p>
+     </div>
+     <figure id="nmb-plate" className="nmb-atlas-plate" data-note={item.id} key={item.id}>
+      <Photo which={editionArt[idx]} alt={editionVisual[idx]} hero={idx===0}/>
+      <span className="nmb-plate-cross nmb-plate-cross-a" aria-hidden="true"/><span className="nmb-plate-cross nmb-plate-cross-b" aria-hidden="true"/>
+      <figcaption><span>PRANCHA {item.no} <span aria-hidden="true">/</span> 03</span><em>{item.heart}</em></figcaption>
+     </figure>
+     <div className="nmb-atlas-description">
+      <p className="nmb-kicker">REGISTRO / {item.no}</p>
+      <p className="nmb-atlas-name">{item.name}</p>
+      <dl><div><dt>Saída</dt><dd>{item.top}</dd></div><div><dt>Coração</dt><dd>{item.heart}</dd></div><div><dt>Fundo</dt><dd>{item.base}</dd></div></dl>
+      <a className="nmb-atlas-link" href={link("perfume")+"?acorde="+item.id}>Conhecer o perfume <Arrow/></a>
+     </div>
+    </div>
+    <p className="nmb-sr" role="status">Prancha em exibição: {item.name}, {item.accord}.</p>
    </section>
    <section className="nmb-home-story"><div><p className="nmb-kicker">TRÊS MATÉRIAS · TRÊS ATMOSFERAS</p><h2>À primeira<br/>impressão.</h2></div><p>Conheça as notas antes de escolher. Do floral mineral ao âmbar amadeirado, cada acorde tem um começo, um coração e algo que fica.</p></section>
    <section className="nmb-home-feature"><Photo which="collection" alt="Três frascos Noma em violeta, verde e âmbar sobre travertino."/><div><p className="nmb-kicker">NOMA · COLEÇÃO 01</p><h2>Três formas de voltar para a terra.</h2><a className="nmb-inline" href={link("colecao")}>Conhecer os acordes <Arrow/></a></div></section>
@@ -46,7 +73,7 @@ export default function Noma({page,base}:Props){
    <section className="nmb-catalog" aria-label="Fragrâncias da coleção">{notes.map(n=><article key={n.id} style={{"--nmb-swatch":n.shade} as React.CSSProperties}><span>{n.no}</span><i aria-hidden="true"/><div><p>{n.accord}</p><h2>{n.name}</h2></div><p>{n.copy}</p><a className="nmb-inline" href={link("perfume")+"?acorde="+n.id}>Conhecer <span className="nmb-sr">{n.name}</span> <Arrow/></a></article>)}</section>
   </>:route==="perfume"?<>
    <section className="nmb-product">
-    <div className="nmb-product-photo" data-perfume={item.id}><Photo which={item.id==="iris"?"hero":"collection"} alt={item.id==="iris"?"Frasco conceitual Íris de Pedra em vidro violeta.":"Fotografia editorial da coleção Noma em vidro violeta, verde e âmbar."} hero/><span>ESTUDO {item.no} · TERRA INTERIOR</span></div>
+    <div className="nmb-product-photo" data-perfume={item.id}><Photo which={editionArt[idx]} alt={editionVisual[idx]} hero/><span>ESTUDO {item.no} · TERRA INTERIOR</span></div>
     <div className="nmb-product-copy"><a className="nmb-inline" href={link("colecao")}><Arrow back/> Voltar à coleção</a><p className="nmb-kicker">EAU DE PARFUM · {item.accord}</p><h1>{item.name}.</h1><p>{item.copy}</p>
      <div className="nmb-choices" role="group" aria-label="Escolher fragrância">{notes.map((n,i)=><button type="button" key={n.id} aria-pressed={idx===i} onClick={()=>setIdx(i)}>{n.name}</button>)}</div>
      <h2>Formato</h2><div className="nmb-choices" role="group" aria-label="Escolher tamanho">{sizes.map(s=><button type="button" key={s} aria-pressed={s===size} onClick={()=>setSize(s)}>{s}</button>)}</div>

@@ -1,7 +1,7 @@
 name: Kubo independent concept sites
 on:
   push:
-    branches: [design/kubo-seven-full-sites]
+    branches: [design/kubo-seven-full-sites, design/kubo-interaction-direction]
   workflow_dispatch:
 permissions:
   contents: read

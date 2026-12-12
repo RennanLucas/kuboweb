@@ -8,7 +8,7 @@ const end:Cue=["#contato, #rodape","Contato"];
 const byRoute:Record<string,Cue[]>={
  "/":[[".taste-lead","Abertura"],["#pavilhao","Pavilhão"],["#estudo-em-cartaz","Projetos em ação"],[".taste-capabilities","Serviços"],["#colecao-autoral","Coleção autoral"],[".taste-method","Método"],[".taste-orbit-wrap","Órbita"],[".taste-faq","Perguntas"]],
  "/servicos":[[".taste-mast__body","Visão geral"],[".services-preview","Demonstrações"],[".extended-services","Outras soluções"]],
- "/portfolio":[[".taste-mast__body","Portfólio"],["#colecao-autoral","Coleção atual"],["#laboratorio-portfolio","Laboratório anterior"]],
+ "/portfolio":[[".world-index__head","Portfólio"],[".world-exhibit__room","Coleção atual"],["#laboratorio-portfolio","Laboratório anterior"]],
  "/sobre":[[".taste-mast__body","Estúdio"],[".craft-criteria","Princípios"],[".process-proof","Processo"]],
  "/atendimento":[[".taste-mast__body","Atendimento"],[".directory-edition","Buscar cidade"]],
  "/faq":[[".taste-mast__body","Abertura"],[".taste-faq-interior","Respostas"]],

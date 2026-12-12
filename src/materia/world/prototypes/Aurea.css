@@ -36,3 +36,66 @@
 @media(max-width:850px){.ar2-head{grid-template-columns:1fr auto}.ar2-edition{display:none}.ar2-atelier>div{padding:38px 22px}.ar2-catalog-note{grid-template-columns:1fr 1.5fr}.ar2-catalog-note a{grid-column:2}}
 @media(max-width:600px){.ar2-head{grid-template-columns:1fr;gap:2px;min-height:0;padding:12px 16px 5px}.ar2-head nav{justify-content:space-between;gap:4px}.ar2-head nav a{min-height:42px;font-size:.77rem}.ar2-hero{min-height:680px;align-items:end}.ar2-hero picture img{object-position:center 38%}.ar2-hero::after{background:linear-gradient(0deg,#0b0e09 4%,#10130ce6 24%,#10130c4a 57%,transparent 75%)}.ar2-hero-content{padding:20px 18px 58px}.ar2-hero h1{font-size:clamp(3.7rem,15vw,5.5rem)}.ar2-plate{font-size:.56rem;right:15px;bottom:14px}.ar2-cta{margin-top:16px}.ar2-spread,.ar2-catalog,.ar2-product,.ar2-atelier,.ar2-chapters{grid-template-columns:minmax(0,1fr);gap:18px}.ar2-catalog-note{grid-template-columns:1fr}.ar2-catalog-note a{grid-column:auto}.ar2-catalog-item{margin:0}.ar2-work-link{min-height:350px}.ar2-product figure{aspect-ratio:1.05}.ar2-atelier>div{padding-bottom:14px}.ar2-foot{grid-template-columns:1fr auto}.ar2-foot p{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.ar2-catalog-img img,.ar2-product figure img{transition:none}}
+
+/* The atelier is the first screen: a real instrument and a printed reading in one spread. */
+.ar3-bench{--ar3-paper:#e7ddc5;background:#191e17;color:var(--ar3-paper);display:grid;grid-template-columns:minmax(0,1.65fr) minmax(275px,1fr);column-gap:clamp(26px,5vw,88px);row-gap:0;padding:clamp(19px,4vw,70px) clamp(19px,5vw,88px) clamp(44px,6vw,100px);align-items:start}
+.ar3-instrument{grid-column:1;grid-row:1/span 2;min-width:0;border:1px solid #807e62;background:#121912}
+.ar3-instrument-id,.ar3-instrument-control{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;color:#e7d6ac;font:650 .65rem/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+.ar3-instrument-id{border-bottom:1px solid #807e62}.ar3-instrument-control{min-height:55px;border-top:1px solid #807e62}
+.ar3-instrument-control button,.ar3-tuning button{min-height:44px;border:1px solid #b4ad87;background:#b7a477;color:#161b12;font:650 .74rem/1.3 system-ui;padding:0 9px;cursor:pointer}
+.ar3-instrument-control button:hover,.ar3-tuning button:hover{background:#e3cca1}
+.ar3-loupe{position:relative;isolation:isolate;overflow:hidden;min-height:0;aspect-ratio:1.08;background:radial-gradient(ellipse at 50% 46%,#3e4838 0,#232f24 42%,#141d16 72%)}
+.ar3-loupe>img,.ar3-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ar3-loupe>img{object-position:center 46%}
+.ar3-loupe[data-station="1"]>img{object-position:73% 50%}
+.ar3-loupe[data-live=true]{cursor:ew-resize;touch-action:pan-y;user-select:none}
+.ar3-loupe[data-live=true]>img{opacity:0}
+.ar3-loupe[data-live=false] .ar3-canvas{opacity:0;pointer-events:none}
+.ar3-reticle{pointer-events:none;position:absolute;width:18px;height:18px;border:1px solid #e4d1a4;mix-blend-mode:normal}
+.ar3-reticle-a{inset:13px auto auto 13px;border-right:0;border-bottom:0}
+.ar3-reticle-b{inset:auto 13px 13px auto;border-left:0;border-top:0}
+.ar3-heading,.ar3-side{grid-column:2;min-width:0;padding-top:5px}.ar3-heading{grid-row:1}.ar3-side{grid-row:2}
+.ar3-heading .ar2-label,.ar3-side .ar2-label{color:#dfc697}
+.ar3-heading h1{font-size:clamp(3rem,6vw,7.8rem);margin:.18em 0 .24em}
+.ar3-heading h1 em{display:block;color:#e0caa2;font-size:.86em}
+.ar3-preface{color:#e4dece;max-width:42ch}
+.ar3-stations{border-top:1px solid #827e65;margin-top:clamp(18px,3vw,41px)}
+.ar3-stations button{width:100%;min-height:46px;display:grid;grid-template-columns:2.2ch 1fr auto;gap:13px;align-items:center;text-align:left;padding:6px 8px;color:#f0e8d4;background:transparent;border:0;border-bottom:1px solid #827e65;font:650 .84rem/1.3 system-ui;cursor:pointer}
+.ar3-stations button:hover,.ar3-stations button[aria-pressed=true]{background:#c9b690;color:#182015}
+.ar3-stations small{font:.68rem ui-monospace,monospace}
+.ar3-reading{min-height:150px;padding-top:16px}
+.ar3-reading h2{font-size:clamp(1.85rem,3.3vw,3.2rem);margin:.2em 0 .31em}
+.ar3-reading p:last-child{max-width:42ch;font-size:.9rem;color:#e4dece}
+.ar3-tuning{display:grid;gap:12px;margin-top:15px;padding-top:12px;border-top:1px solid #827e65}
+.ar3-tuning label{display:grid;grid-template-columns:1fr max-content;gap:0 10px;font:650 .74rem/1.5 system-ui}
+.ar3-tuning output{font-variant-numeric:tabular-nums}
+.ar3-tuning input{grid-column:1/-1;min-width:0;height:33px;width:100%;margin:0;accent-color:#d0b88d}
+.ar3-tuning button{justify-self:start}
+.ar3-side .ar2-link{margin-top:12px;color:#f1dcad}
+.ar3-plate{position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(360px,54vw,760px);background:#1b231c;color:#f3e5c6}
+.ar3-plate>img,.ar3-plate::after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-1}
+.ar3-plate>img{object-position:68% center}
+.ar3-plate::after{content:"";background:linear-gradient(0deg,#081008eb 0,transparent 72%);pointer-events:none}
+.ar3-plate>div{padding:clamp(20px,5vw,90px)}
+.ar3-plate h2{font-size:clamp(2.15rem,6vw,7rem);margin-top:.16em}
+@media(max-width:720px){
+ .ar3-bench{grid-template-columns:minmax(0,1fr);gap:22px;padding-inline:16px}
+ .ar3-instrument,.ar3-heading,.ar3-side{grid-column:1;grid-row:auto}
+ .ar3-heading h1{font-size:clamp(3rem,12vw,5.6rem)}
+ .ar3-stations{margin-top:0}.ar3-reading{min-height:0}
+ .ar3-side .ar2-link{margin-top:14px}.ar3-loupe{aspect-ratio:1.13}
+
+}
+@media(prefers-reduced-motion:reduce){.ar3-loupe img,.ar3-canvas{transition:none!important}}
+
+
+/* Physical-feeling station switches remain beside the instrument at every width. */
+.ar3-instrument-id{min-height:31px}
+.ar3-instrument .ar3-stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;border:none}
+.ar3-instrument .ar3-stations button{min-height:44px;font-size:clamp(.65rem,1.1vw,.85rem);padding:4px 8px;gap:5px;border-right:1px solid #807e62}
+.ar3-instrument .ar3-stations button:last-child{border-right:0}
+.ar3-instrument-control{border-top:0;border-bottom:1px solid #807e62}
+.ar3-reading{padding-top:clamp(28px,5vw,73px);min-height:0}
+@media(max-width:720px){.ar3-reading{padding-top:0}.ar3-instrument .ar3-stations button{min-height:44px}.ar3-instrument .ar3-stations small{font-size:.58rem}}
+
+.ar3-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

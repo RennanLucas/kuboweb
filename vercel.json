@@ -40,6 +40,34 @@
   ],
   "rewrites": [
     {
+      "source": "/portfolio/casa-vereda",
+      "destination": "/portfolio/casa-vereda/index.html"
+    },
+    {
+      "source": "/portfolio/aurea-horlogerie",
+      "destination": "/portfolio/aurea-horlogerie/index.html"
+    },
+    {
+      "source": "/portfolio/pulsar-ai",
+      "destination": "/portfolio/pulsar-ai/index.html"
+    },
+    {
+      "source": "/portfolio/velox-performance",
+      "destination": "/portfolio/velox-performance/index.html"
+    },
+    {
+      "source": "/portfolio/orbita-fintech",
+      "destination": "/portfolio/orbita-fintech/index.html"
+    },
+    {
+      "source": "/portfolio/noma-botanicals",
+      "destination": "/portfolio/noma-botanicals/index.html"
+    },
+    {
+      "source": "/portfolio/dra-clara-monteiro",
+      "destination": "/portfolio/dra-clara-monteiro/index.html"
+    },
+    {
       "source": "/portfolio/forma",
       "destination": "/portfolio/forma/index.html"
     },

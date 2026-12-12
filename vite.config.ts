@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { componentTagger } from "lovable-tagger";
+import { collection, collectionPath } from "./src/materia/world/case-catalogue";
 
 const SITE_URL = "https://www.kuboweb.com.br";
 
@@ -31,7 +32,7 @@ const staticSeoRoutes: SeoRoute[] = [
   {
     path: "/portfolio",
     title: "Portfólio | Kubo Web",
-    description: "Explore Nexo, Forma e Atlas: três estudos autorais de produto financeiro, comércio editorial e operação digital.",
+    description: "Sete estudos autorais, com protótipos independentes de arquitetura, produtos de luxo, IA, esporte, finanças, comércio e saúde.",
   },
   {
     path: "/diagnostico",
@@ -145,13 +146,14 @@ const routeSeoHtmlPlugin = (): Plugin => ({
       };
     });
 
-    for (const route of [...staticSeoRoutes, ...cityRoutes]) {
+    const caseRoutes=collection.map(item=>({path:collectionPath(item.slug),title:item.name+" — Estudo conceitual | Kubo Web",description:item.brief}));
+    for (const route of [...staticSeoRoutes, ...caseRoutes, ...cityRoutes]) {
       const routeDir = path.join(distDir, route.path.replace(/^\//, ""));
       mkdirSync(routeDir, { recursive: true });
       writeFileSync(path.join(routeDir, "index.html"), withRouteSeo(baseHtml, route), "utf8");
     }
 
-    console.log(`route SEO HTML written (${staticSeoRoutes.length + cityRoutes.length} routes)`);
+    console.log(`route SEO HTML written (${staticSeoRoutes.length + caseRoutes.length + cityRoutes.length} routes)`);
   },
 });
 

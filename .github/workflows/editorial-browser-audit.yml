@@ -1,7 +1,7 @@
 name: Kubo editorial browser audit
 on:
   push:
-    branches: [design/kubo-final-refinement, design/kubo-cinematic-overhaul, design/kubo-taste-editorial]
+    branches: [design/kubo-final-refinement, design/kubo-cinematic-overhaul, design/kubo-taste-editorial, design/kubo-world-cinematic]
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,6 +43,17 @@ jobs:
             done
           fi
           node scripts/signature-quality.mjs
+      - name: World collection and prototype audit
+        if: always() && github.ref_name == 'design/kubo-world-cinematic'
+        run: |
+          if ! curl -fsS http://127.0.0.1:4173/ >/dev/null; then
+            npm run preview -- --host 127.0.0.1 --port 4173 --strictPort >/tmp/kubo-world.log 2>&1 &
+            for attempt in {1..30}; do
+              if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+              sleep 1
+            done
+          fi
+          node scripts/world-review.mjs
       - name: Create lightweight visual review sheets
         if: always()
         run: node scripts/make-review-sheets.mjs

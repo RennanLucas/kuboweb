@@ -4,6 +4,7 @@ import "./frame-motion.css";
 const frames = [
   ".opening-cut", ".kubo-screening", ".capability-console", ".new-portfolio-item",
   ".case-campaign-plate", ".service-chapter", ".edition-cover", ".commercial-spread",
+  ".pavilion", ".world-index__entry", ".world-case__open", ".world-case__editorial", ".world-case__still",
   ".taste-lead", ".taste-frame", ".taste-feature", ".taste-method", ".taste-questions", ".taste-outro",
   ".taste-mast__body", ".taste-mast__frame", ".taste-project-row", ".taste-contact-layout",
   ".service-context", ".service-next", ".city-film__intro", ".city-film__chapter", ".city-film__close", ".taste-extra", ".taste-faq-interior",

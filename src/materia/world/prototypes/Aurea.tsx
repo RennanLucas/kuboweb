@@ -23,7 +23,7 @@ export default function Aurea({ page,base }:AureaProps){
  return <div className="ar2">
   <a className="ar2-skip" href="#ar2-main">Pular para o conteúdo</a>
   <header className="ar2-head">
-   <a className="ar2-mark" href={href("inicio")} aria-label="Aurea Horlogerie, início"><svg width="35" height="46" viewBox="0 0 35 46" aria-hidden="true"><path d="M4 34 17.5 5 31 34M10 23h15M4 41h27" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg><span>AUREA<small>HORLOGERIE</small></span></a>
+   <a className="ar2-mark" href={href("inicio")}><svg width="35" height="46" viewBox="0 0 35 46" aria-hidden="true"><path d="M4 34 17.5 5 31 34M10 23h15M4 41h27" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg><span>AUREA<small>HORLOGERIE</small></span></a>
    <nav aria-label="Navegação da Aurea">{links.map(([slug,title])=><a key={slug} href={href(slug)} aria-current={view===slug?"page":undefined}>{title}</a>)}</nav>
    <span className="ar2-edition">Estudo conceitual<br/>Edição 01</span>
   </header>

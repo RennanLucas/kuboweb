@@ -15,19 +15,20 @@ export default function Vereda({page,base}:Props){
  const [selected,setSelected]=useState(0);
  const url=(to:string)=>base+"/"+to;
  const home=page!=="projetos"&&page!=="residencia"&&page!=="estudio";
- const pages=[["inicio","Início"],["projetos","Projetos"],["estudio","Estúdio"]] as const;
+ const pages=[["inicio","Início"],["projetos","Projetos"],["residencia","Residência"],["estudio","Estúdio"]] as const;
  const controls=(delta:number)=>setSelected(value=>(value+delta+gallery.length)%gallery.length);
- return <article className="cv-site">
-   <a className="cv-skip" href="#cv-content">Pular para o conteúdo</a>
+ return <div className="cv-site">
    <header className="cv-header">
-     <a className="cv-wordmark" href={url("inicio")} aria-label="Casa Vereda, início"><Monogram/><span>CASA<br/>VEREDA<span>ESTÚDIO</span></span></a>
+     <a className="cv-skip" href="#cv-content">Pular para o conteúdo</a>
+     <a className="cv-wordmark" href={url("inicio")}><Monogram/><span>CASA<br/>VEREDA<span>ESTÚDIO</span></span></a>
      <span className="cv-header-note">ARQUITETURA<br/>E INTERIORES</span>
      <button type="button" className="cv-menu" onClick={()=>setMenu(!menu)} aria-controls="cv-nav" aria-expanded={menu}>{menu?"Fechar":"Menu"} <span aria-hidden="true">{menu?"×":"+"}</span></button>
-     <nav className="cv-nav" id="cv-nav" data-open={menu} aria-label="Navegação Casa Vereda">{pages.map(([slug,label])=><a aria-current={(home&&slug==="inicio"||page===slug||page==="residencia"&&slug==="projetos")?"page":undefined} href={url(slug)} key={slug}>{label}</a>)}</nav>
+     <nav className="cv-nav" id="cv-nav" data-open={menu} aria-label="Navegação Casa Vereda">{pages.map(([slug,label])=><a aria-current={(home&&slug==="inicio"||page===slug)?"page":undefined} href={url(slug)} key={slug}>{label}</a>)}</nav>
    </header>
    <main id="cv-content">
    {home&&<>
     <section className="cv-opening" aria-labelledby="cv-title">
+     <p className="cv-label cv-concept-label">Estudo conceitual — marca e residência fictícias</p>
      <h1 id="cv-title">A casa começa<br/><em>no lugar.</em></h1>
      <p>Residências desenhadas de dentro para fora. A partir da luz, dos materiais e da paisagem que já existe.</p>
      <figure className="cv-frontphoto">{photo(gallery[0],true)}<figcaption><span>ESTUDO Nº 01 / RESIDÊNCIA ENTRE ÁGUAS</span><a href={url("residencia")}>Visitar residência <b aria-hidden="true">↗</b></a></figcaption></figure>
@@ -56,5 +57,5 @@ export default function Vereda({page,base}:Props){
    </section>}
    </main>
    <footer className="cv-footer"><Monogram/><div><strong>Casa Vereda</strong><p>Estudo fictício de arquitetura e interiores. Imagens conceituais; não representam um imóvel existente.</p></div><nav className="cv-footer-nav" aria-label="Mais Casa Vereda">{pages.map(([slug,label])=><a href={url(slug)} key={slug}>{label}</a>)}</nav></footer>
- </article>;
+ </div>;
 }

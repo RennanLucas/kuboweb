@@ -30,7 +30,7 @@ export default function Noma({page,base}:Props){
  function toggleSample(id:string,amount:string){setSamples(old=>old.some(s=>s.id===id&&s.size===amount)?old.filter(s=>s.id!==id||s.size!==amount):[...old,{id,size:amount}])}
  return <div className={"nmb nmb-"+route}>
   <a className="nmb-skip" href="#nmb-main">Ir para o conteúdo</a>
-  <header className="nmb-header"><a href={link("inicio")} aria-label="Noma Botanicals — início"><Mark/></a><nav aria-label="Navegação Noma Botanicals">{nav.map(([id,label])=><a href={link(id)} key={id} aria-current={route===id?"page":undefined}>{label}</a>)}</nav><button type="button" ref={open} onClick={()=>dialog.current?.showModal()}>Seleção <span>{samples.length}</span></button></header>
+  <header className="nmb-header"><a href={link("inicio")}><Mark/></a><nav aria-label="Navegação Noma Botanicals">{nav.map(([id,label])=><a href={link(id)} key={id} aria-current={route===id?"page":undefined}>{label}</a>)}</nav><button type="button" ref={open} onClick={()=>dialog.current?.showModal()}>Seleção <span>{samples.length}</span></button></header>
   <main id="nmb-main" tabIndex={-1}>
   {route==="inicio"?<>
    <section className="nmb-hero">
@@ -60,7 +60,7 @@ export default function Noma({page,base}:Props){
    <section className="nmb-atelier-text"><h2>Da planta<br/>à memória.</h2><div><p>Começamos com a textura, não com uma lista de ingredientes. A secura da raiz de íris, a aspereza da casca e a umidade de uma folha são referências de composição.</p><p>Noma Botanicals é um projeto conceitual de marca e comércio digital da Kubo Web. A coleção apresentada é fictícia.</p><a className="nmb-inline" href={link("colecao")}>Voltar aos perfumes <Arrow/></a></div></section>
   </>}
   </main>
-  <footer className="nmb-footer"><a href={link("inicio")} aria-label="Noma Botanicals — início"><Mark/></a><p>Projeto conceitual autoral da Kubo Web. Marca e produtos fictícios.</p><a href={link("colecao")}>Terra Interior <Arrow/></a></footer>
+  <footer className="nmb-footer"><a href={link("inicio")}><Mark/></a><p>Projeto conceitual autoral da Kubo Web. Marca e produtos fictícios.</p><a href={link("colecao")}>Terra Interior <Arrow/></a></footer>
   <dialog ref={dialog} aria-labelledby="nmb-selection-title" className="nmb-drawer" onClose={()=>open.current?.focus()} onClick={e=>{if(e.currentTarget===e.target)dialog.current?.close()}}>
    <div className="nmb-drawer-body"><div><h2 id="nmb-selection-title">Sua seleção.</h2><button type="button" aria-label="Fechar seleção" onClick={()=>dialog.current?.close()}>×</button></div>
     {cases.length?<ul>{cases.map(({item:n,size:s})=><li key={n.id+s}><span>{n.name} <small>{s}</small></span><button type="button" onClick={()=>toggleSample(n.id,s)} aria-label={"Remover "+n.name+" "+s}>Remover</button></li>)}</ul>:<p>Nenhum perfume escolhido.</p>}

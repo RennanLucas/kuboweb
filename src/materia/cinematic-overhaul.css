@@ -166,7 +166,7 @@
 .kw .case-device-mobile .forma-content,.kw .case-device-mobile .atlas-content{grid-template-columns:1fr;min-height:0}
 .kw .case-device-mobile .forma-image,.kw .case-device-mobile .atlas-map{aspect-ratio:1.3}
 .kw .case-device-mobile .forma-type{padding:15px}.kw .case-device-mobile .atlas-panel{padding:12px}
-.kw .case-device-mobile .forma-type h3,.kw .case-device-mobile .atlas-panel h3{font-size:26px}
+.kw .case-device-mobile .forma-type .concept-title,.kw .case-device-mobile .atlas-panel .concept-title{font-size:26px}
 .kw .case-device-mobile .forma-type p,.kw .case-device-mobile .atlas-list>div{font-size:12px}
 .kw .cinematic-menu .menu-concept{background:radial-gradient(ellipse at 25% 10%,#3e6245,#13251a);padding:clamp(16px,3vw,38px);border-top:1px solid #9cb79a;overflow:hidden}
 .kw .cinematic-menu .menu-concept p{color:#d9e8d6;font-size:clamp(14px,1.4vw,22px);margin-top:20px}

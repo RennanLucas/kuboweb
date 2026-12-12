@@ -76,9 +76,9 @@ export function CinemaIndex({route}:{route:string}){
   onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false);}}>
   {current&&scenes.length>1&&<>
    <button className="cinema-index__trigger" ref={toggle} type="button" aria-expanded={open} aria-controls="kubo-cinema-index"
-    aria-label={"Cenas da página: "+current.label} onClick={()=>setOpen(v=>!v)}>
+    onClick={()=>setOpen(v=>!v)}>
      <svg viewBox="0 0 18 18" width="17" height="17" fill="none" aria-hidden="true"><path d="M2 4h14v10H2zM6 4v10m6-10v10" stroke="currentColor" strokeWidth="1.3"/></svg>
-     <span>{current.label}</span><small>{active+1}/{scenes.length}</small>
+     <span>{current.label}</span><small>{active+1}/{scenes.length}</small><span className="sr-only">— cenas da página</span>
    </button>
    <ol id="kubo-cinema-index" className="cinema-index__list" hidden={!open}>
     {scenes.map(({label,id,target},i)=><li key={id}><a href={"#"+id} aria-current={i===active?"location":undefined} onClick={()=>{

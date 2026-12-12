@@ -55,11 +55,11 @@
   transform:translateX(var(--kw-beam,-105%));
  }
  .kw[data-frame-motion] .pavilion[data-frame-exposed] .pavilion__image{animation:cinema-dolly-in 870ms cubic-bezier(.18,.7,.25,1) both;}
- @keyframes cinema-aperture{from{opacity:.81;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
- @keyframes cinema-dolly-in{from{opacity:.88;transform:translateY(11px) scale(.988)}to{opacity:1;transform:none}}
- @keyframes cinema-lateral{from{opacity:.81;transform:translateX(var(--cinema-side,13px))}to{opacity:1;transform:none}}
- @keyframes cinema-end-credit{from{opacity:.82;transform:translateY(17px)}to{opacity:1;transform:none}}
- @keyframes cinema-cutover{from{opacity:.78;transform:translateY(3px)}to{opacity:1;transform:none}}
+ @keyframes cinema-aperture{from{transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes cinema-dolly-in{from{transform:translateY(11px) scale(.988)}to{opacity:1;transform:none}}
+ @keyframes cinema-lateral{from{transform:translateX(var(--cinema-side,13px))}to{opacity:1;transform:none}}
+ @keyframes cinema-end-credit{from{transform:translateY(17px)}to{opacity:1;transform:none}}
+ @keyframes cinema-cutover{from{transform:translateY(3px)}to{opacity:1;transform:none}}
 }
 .kw[data-cine-paused] :is(.taste-frame__screen,.prototype-view){animation:none;}
 @media(prefers-reduced-motion:reduce){

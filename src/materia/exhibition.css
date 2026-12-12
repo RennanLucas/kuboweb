@@ -333,7 +333,8 @@
 .kw .exhibition[data-cut="sail"] {
   --shape: 55% 0 0 0;
 }
-.kw [data-frame-visible="false"] *,
+/* Only an explicit user pause freezes motion. Freezing offscreen frames also
+   froze entrance animations at their translucent first keyframe (contrast). */
 .kw[data-cine-paused] * {
   animation-play-state: paused !important;
 }

@@ -87,3 +87,6 @@
 .kw .world-case__open .concept-cover{align-self:center;}
 @media(min-width:701px){.kw :is(.world-case-1,.world-case-4,.world-case-6) .world-case__open .concept-cover{grid-column:1;grid-row:1;}}
 @media(max-width:700px){.kw .world-index__entry:nth-child(even) .concept-cover-link{order:0;}}
+
+.concept-disclosure--top{position:relative;z-index:5;border-bottom:1px solid #ffffff2b;padding-block:2px}
+.concept-disclosure--top{flex-wrap:nowrap}.concept-disclosure--top span{text-align:left;flex:1;min-width:0}.concept-disclosure--top a{flex:none}

@@ -27,6 +27,7 @@ export function ConceptSite({index,page="inicio"}:{index:number;page?:string}){
  const base=conceptBase(item.slug);
  return <div className={"world-demo concept-site concept-site--"+item.slug}>
   <SEO title={item.name+" | "+label+" · Projeto conceitual"} description={item.brief} path={base+"/"+page} noindex/>
+  <aside className="concept-disclosure concept-disclosure--top" aria-label="Projeto conceitual"><span>Projeto conceitual da Kubo Web — {item.name} é uma marca fictícia.</span><a href={collectionPath(item.slug)}>Case da Kubo ↗</a></aside>
   <ConceptError back={collectionPath(item.slug)}>
    <Suspense fallback={<main className="world-demo__loading"><p role="status">Carregando {item.name}…</p></main>}><Site page={page} base={base}/></Suspense>
   </ConceptError>

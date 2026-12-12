@@ -1,6 +1,7 @@
 // Runs before `vite dev` and `vite build` (predev/prebuild hooks); writes public/sitemap.xml.
 import { writeFileSync, readFileSync } from "fs";
 import { resolve } from "path";
+import {collection,collectionPath} from "../src/materia/world/case-catalogue.ts";
 
 const cidadesSrc = readFileSync(resolve("src/data/cidades.ts"), "utf8");
 const cidadeSlugs = Array.from(cidadesSrc.matchAll(/slug:\s*"([a-z0-9-]+)"/g)).map((m) => m[1]);
@@ -42,7 +43,8 @@ const cidadeEntries: SitemapEntry[] = cidadeSlugs.map((slug) => ({
   priority: "0.6",
 }));
 
-const entries = [...staticEntries, ...cidadeEntries];
+const newCases:SitemapEntry[]=collection.map(item=>({path:collectionPath(item.slug),changefreq:"monthly",priority:"0.7"}));
+const entries = [...staticEntries, ...newCases, ...cidadeEntries];
 
 const xml = [
   `<?xml version="1.0" encoding="UTF-8"?>`,

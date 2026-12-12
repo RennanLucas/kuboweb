@@ -1,6 +1,8 @@
 import { CityEdition } from "./CityEdition";
 import { FrameMotion } from "./FrameMotion";
 import { CinemaIndex } from "./CinemaIndex";
+import { WorldCase, WorldDemo, WorldIndex } from "./world/Collection";
+import { collection, collectionPath } from "./world/case-catalogue";
 import { Worktable } from "./Worktable";
 import { ServiceChapters } from "./ServiceChapters";
 import { CommerceStage, CareTimeline } from "./CommerceStage";
@@ -56,6 +58,7 @@ const names: Record<string, string> = {
 };
 S.forEach((s) => (names["/servicos/" + s[1]] = s[0]));
 W.forEach((s) => (names["/portfolio/" + s[1]] = s[0]));
+collection.forEach(item=>{names[collectionPath(item.slug)]=item.name+" — Estudo conceitual";});
 cidades.forEach(
   (c) =>
     (names["/criacao-de-sites-" + c.slug] =
@@ -578,6 +581,7 @@ export default function Studio({ path }: { path: string }) {
   const u = path.replace(/\/$/, "") || "/",
     i = S.findIndex((s) => u === "/servicos/" + s[1]),
     j = W.findIndex((w) => u === "/portfolio/" + w[1]),
+    world = collection.findIndex(item=>u===collectionPath(item.slug)),
     home = u === "/";
   useEffect(() => {
     const clean = new AbortController();
@@ -607,6 +611,7 @@ export default function Studio({ path }: { path: string }) {
     }
     return () => clean.abort();
   }, [path]);
+  if (world >= 0 && new URLSearchParams(location.search).has("demo"))return <WorldDemo index={world}/>;
   if (j >= 0 && new URLSearchParams(location.search).has("demo"))
     return (
       <div className="kw demo"><SEO title={W[j][0] + " — Demonstração"} description="Protótipo conceitual da Kubo Web." path={u} noindex/><a className="demo-return" href={u}>← Voltar ao case {W[j][0]}</a><main className="case-interactive"><h1 className="sr-only">{W[j][0]} — Estudo conceitual</h1><ProjectDemo project={j}/></main></div>
@@ -621,6 +626,7 @@ export default function Studio({ path }: { path: string }) {
           (home
             ? "Sites premium, landing pages, gestão de anúncios e aplicativos. Estúdio digital em Praia Grande, SP, com atendimento em todo o Brasil."
             : "") ||
+          collection[world]?.brief ||
           S[i]?.[4] ||
           W[j]?.[5] ||
           names[u] +
@@ -637,14 +643,21 @@ export default function Studio({ path }: { path: string }) {
           <TasteHome />
         ) : i >= 0 ? (
           <Service n={i} />
+        ) : world >= 0 ? (
+          <WorldCase index={world}/>
         ) : j >= 0 ? (
           <Case n={j} />
         ) : u === "/portfolio" ? (
-          <><TasteMast label="Portfólio / Estudos autorais" title="Três projetos. Três problemas reais de design." copy="Finanças, comércio e operações vistos por interfaces testáveis. São estudos conceituais, não trabalhos de clientes." tone="ink">
-            <nav aria-label="Índice dos projetos" className="taste-project-index">
-             {W.map(([name,slug,discipline],n)=><a key={slug} href={"#case-"+slug}><span>0{n+1}</span><div><strong>{name}</strong><small>{discipline}</small></div><A/></a>)}
+          <><TasteMast label="Portfólio / Estudos autorais" title="Da arquitetura à interface." copy="Sete marcas conceituais para explorar. Cada projeto resolve um problema diferente e tem um protótipo independente." tone="ink">
+            <nav aria-label="Coleção de sete projetos" className="world-directory">
+             {collection.map((item,n)=><a key={item.slug} href={"#case-"+item.slug}><span>{String(n+1).padStart(2,"0")}</span><strong>{item.name}</strong><A/></a>)}
             </nav>
-          </TasteMast><HomeProjects/></>
+          </TasteMast><WorldIndex/>
+          <section className="world-archive" aria-labelledby="world-archive-title"><h2 id="world-archive-title">Laboratório anterior</h2><p>Os estudos Nexo, Forma e Atlas continuam disponíveis.</p>
+           <nav aria-label="Índice dos projetos" className="taste-project-index" id="laboratorio-portfolio">
+            {W.map(([name,slug,discipline],n)=><a key={slug} href={"#case-"+slug}><span>0{n+1}</span><div><strong>{name}</strong><small>{discipline}</small></div><A/></a>)}
+           </nav>
+          </section><HomeProjects/></>
         ) : u === "/servicos" ? (
           <>
             <Services/>

@@ -3,6 +3,8 @@ import { faqs } from "../data/faqs";
 import { ServiceScene } from "./Campaigns";
 import { ConceptInterface, conceptMeta } from "./ConceptInterface";
 import { OrbitShowcase } from "./OrbitShowcase";
+import { WorldIndex } from "./world/Collection";
+import { Pavilion } from "./world/Pavilion";
 
 function Arrow({ down = false }: { down?: boolean }) {
   return <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d={down ? "M8 2v11m-4-4 4 4 4-4" : "M2 8h11m-4-4 4 4-4 4"} stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>;
@@ -57,6 +59,7 @@ export function TasteHome() {
         <p>A Kubo cria sites, landing pages e aplicativos sob medida. Também cuida dos anúncios que levam as pessoas até você.</p>
         <div className="taste-cta"><a href="#estudo-em-cartaz">Ver projetos em ação <Arrow down/></a><a href="#contato">Começar meu projeto <Arrow/></a></div>
       </div>
+      <Pavilion/>
       <ProjectStage/>
     </section>
 
@@ -74,6 +77,8 @@ export function TasteHome() {
         <div className="taste-feature__copy"><p className="taste-eyebrow">{label}</p><h3>{title}</h3><p>{copy}</p><a href={"/servicos/"+slug}>Explorar serviço <Arrow/></a></div>
       </article>)}
     </section>
+
+    <WorldIndex home/>
 
     <section className="taste-method taste-bound" aria-labelledby="taste-method-title">
       <div className="taste-heading"><p>Como trabalhamos</p><h2 id="taste-method-title">Do briefing à publicação.</h2><p>Você vê a direção e testa o protótipo antes de aprovar a publicação.</p></div>

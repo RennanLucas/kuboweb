@@ -1,0 +1,22 @@
+.kw .pavilion{text-align:left;margin-top:clamp(36px,5vw,70px);margin-bottom:0;color:#f2f6ec;background:#16271f;border:1px solid #8caa84;isolation:isolate;}
+.kw .pavilion__image{position:relative;overflow:hidden;aspect-ratio:2.55;background:#172b21;isolation:isolate;}
+.kw .pavilion__image picture{position:absolute;inset:0;width:100%;height:100%;transform:none;mask-image:none;}
+.kw .pavilion__image img{width:100%;height:100%;object-fit:cover;object-position:50% 54%;transform-origin:var(--lens-x) var(--lens-y);transform:scale(var(--lens-scale));}
+.kw .pavilion__shader,.kw .pavilion__matte{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.kw .pavilion__shader{mix-blend-mode:screen;}
+.kw .pavilion__shader[hidden]{display:none;}
+.kw .pavilion__matte{background:linear-gradient(0deg,#101d18a8,transparent 38%),radial-gradient(ellipse at var(--light-pos) 55%,#e7ffba16,transparent 55%);}
+.kw .pavilion__index{position:absolute;left:16px;bottom:15px;color:#f0f3d8;font-size:.68rem;font-weight:680;letter-spacing:.12em;}
+.kw .pavilion figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:14px 17px;line-height:1.38;}
+.kw .pavilion figcaption p{color:#cee0cd;font-size:.8rem;line-height:1.38;margin-top:2px;}
+.kw .pavilion__lenses{display:flex;flex-wrap:wrap;gap:4px;}
+.kw .pavilion button{min-height:44px;background:#2b4437;border:1px solid #81a48a;color:#f2f6ec;padding:0 9px;font-size:.8rem;font-weight:670;}
+.kw .pavilion button[aria-pressed="true"]{background:#d9edd2;border-color:#d9edd2;color:#162e21;}
+.kw .pavilion__light-panel{display:flex;align-items:center;gap:12px;padding:9px 18px 16px;font-size:.83rem;}
+.kw .pavilion__light-panel[hidden]{display:none;}
+.kw .pavilion__light-panel input{width:min(200px,40%);min-height:44px;accent-color:#b6e6a4;}
+@media(max-width:650px){.kw .pavilion__image{aspect-ratio:1.6}.kw .pavilion figcaption{padding:10px;}.kw .pavilion__lenses{order:2;width:100%;}.kw .pavilion figcaption>div:first-child{flex:1;}.kw .pavilion__light-button{max-width:103px;}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-kubo-motion="paused"]) .kw .pavilion__image img{transition:transform 650ms cubic-bezier(.21,.72,.23,1),transform-origin 650ms cubic-bezier(.21,.72,.23,1);}
+}
+.kw .taste-home .pavilion.taste-bound{margin:clamp(31px,5.4vw,78px) auto 0;}

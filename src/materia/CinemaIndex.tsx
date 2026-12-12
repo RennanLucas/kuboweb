@@ -6,9 +6,9 @@ type Scene={target:HTMLElement; label:string; id:string};
 const fallback:Cue=["#principal","Início"];
 const end:Cue=["#contato, #rodape","Contato"];
 const byRoute:Record<string,Cue[]>={
- "/":[[".taste-lead","Abertura"],["#estudo-em-cartaz","Projetos em ação"],[".taste-capabilities","Serviços"],[".taste-method","Método"],[".taste-orbit-wrap","Órbita"],[".taste-faq","Perguntas"]],
+ "/":[[".taste-lead","Abertura"],["#pavilhao","Pavilhão"],["#estudo-em-cartaz","Projetos em ação"],[".taste-capabilities","Serviços"],["#colecao-autoral","Coleção autoral"],[".taste-method","Método"],[".taste-orbit-wrap","Órbita"],[".taste-faq","Perguntas"]],
  "/servicos":[[".taste-mast__body","Visão geral"],[".services-preview","Demonstrações"],[".extended-services","Outras soluções"]],
- "/portfolio":[[".taste-mast__body","Portfólio"],["#case-nexo","Nexo"],["#case-forma","Forma"],["#case-atlas","Atlas"]],
+ "/portfolio":[[".taste-mast__body","Portfólio"],["#colecao-autoral","Coleção atual"],["#laboratorio-portfolio","Laboratório anterior"]],
  "/sobre":[[".taste-mast__body","Estúdio"],[".craft-criteria","Princípios"],[".process-proof","Processo"]],
  "/atendimento":[[".taste-mast__body","Atendimento"],[".directory-edition","Buscar cidade"]],
  "/faq":[[".taste-mast__body","Abertura"],[".taste-faq-interior","Respostas"]],
@@ -22,6 +22,7 @@ const byRoute:Record<string,Cue[]>={
 function cues(route:string):Cue[]{
  if(byRoute[route])return byRoute[route];
  if(route.startsWith("/criacao-de-sites-"))return [[".city-film__opening","Abertura"],[".city-prototype","Protótipo"],[".city-film__chapter","Do problema à solução"],[".city-film__close","Próximo passo"]];
+ if(route.startsWith("/portfolio/")&&!["/portfolio/nexo","/portfolio/forma","/portfolio/atlas"].includes(route))return [[".world-case__open","Apresentação"],[".world-case__editorial","Decisões de design"],[".world-case__still","Demonstração"],[".world-case__next","Próximo estudo"]];
  if(route.startsWith("/portfolio/"))return [[".taste-mast__body","Apresentação"],[".story","O projeto"],[".prototype-heading","Demonstração"]];
  if(route.startsWith("/servicos/"))return [[".taste-mast__body","Apresentação"],[".taste-service-demo","Interface"],[".service-context","Em prática"],["[data-service-chapter]","Etapas"],[".service-next","Planejar"]];
  return [fallback];

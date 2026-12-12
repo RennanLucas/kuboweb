@@ -41,19 +41,20 @@
  .kw[data-frame-motion] .city-film__intro[data-frame-exposed] > :nth-child(3){animation-delay:45ms;}
  .kw[data-frame-motion] .taste-lead[data-frame-exposed] > :nth-child(3),
  .kw[data-frame-motion] .taste-mast__body[data-frame-exposed] > :nth-child(3){animation-delay:90ms;}
- .kw[data-frame-motion] :is(.taste-frame,.taste-mast__frame,.city-film__shot)[data-frame-exposed]{animation:cinema-dolly-in 870ms cubic-bezier(.18,.7,.25,1) both;}
- .kw[data-frame-motion] :is(.taste-feature,.taste-project-row)[data-frame-exposed] > :last-child{animation:cinema-lateral 660ms cubic-bezier(.22,.7,.2,1) both;}
- .kw[data-frame-motion] :is(.taste-feature,.taste-project-row):nth-of-type(even)[data-frame-exposed] > :last-child{--cinema-side:-13px;}
- .kw[data-frame-motion] :is(.taste-method,.taste-questions,.taste-faq-interior,.taste-contact-layout,.taste-extra,.city-film__chapter,.service-next,.service-context)[data-frame-exposed] > :first-child{animation:cinema-aperture 650ms ease-out both;}
+ .kw[data-frame-motion] :is(.taste-frame,.taste-mast__frame,.city-film__shot,.pavilion__image)[data-frame-exposed]{animation:cinema-dolly-in 870ms cubic-bezier(.18,.7,.25,1) both;}
+ .kw[data-frame-motion] :is(.taste-feature,.taste-project-row,.world-index__entry)[data-frame-exposed] > :last-child{animation:cinema-lateral 660ms cubic-bezier(.22,.7,.2,1) both;}
+ .kw[data-frame-motion] :is(.taste-feature,.taste-project-row,.world-index__entry):nth-of-type(even)[data-frame-exposed] > :last-child{--cinema-side:-13px;}
+ .kw[data-frame-motion] :is(.world-case__editorial,.world-case__open,.taste-method,.taste-questions,.taste-faq-interior,.taste-contact-layout,.taste-extra,.city-film__chapter,.service-next,.service-context)[data-frame-exposed] > :first-child{animation:cinema-aperture 650ms ease-out both;}
  .kw[data-frame-motion] :is(.taste-outro,.closing-cut,.city-film__close)[data-frame-exposed] > *{animation:cinema-end-credit 760ms cubic-bezier(.16,.7,.2,1) both;}
  .kw[data-frame-motion] :is(.taste-frame__screen,.services-preview__body,.prototype-feedback,.scene-console + .demo-caption){animation:cinema-cutover 380ms ease-out both;}
  .kw[data-frame-motion] .cinema-index__list:not([hidden]){animation:cinema-aperture 220ms ease-out both;}
- .kw[data-frame-motion] :is(.taste-frame,.taste-mast__frame,.city-film__shot){position:relative;isolation:isolate;}
- .kw[data-frame-motion] :is(.taste-frame,.taste-mast__frame,.city-film__shot)[data-frame-visible="true"]::after{
+ .kw[data-frame-motion] :is(.taste-frame,.taste-mast__frame,.city-film__shot,.pavilion__image){position:relative;isolation:isolate;}
+ .kw[data-frame-motion] :is(.taste-frame,.taste-mast__frame,.city-film__shot,.pavilion__image)[data-frame-visible="true"]::after{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
   background:linear-gradient(114deg,transparent 40%,#d1f3bb1d 49%,#e9ffe027 51%,transparent 63%);
   transform:translateX(var(--kw-beam,-105%));
  }
+ .kw[data-frame-motion] .pavilion[data-frame-exposed] .pavilion__image{animation:cinema-dolly-in 870ms cubic-bezier(.18,.7,.25,1) both;}
  @keyframes cinema-aperture{from{opacity:.81;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
  @keyframes cinema-dolly-in{from{opacity:.88;transform:translateY(11px) scale(.988)}to{opacity:1;transform:none}}
  @keyframes cinema-lateral{from{opacity:.81;transform:translateX(var(--cinema-side,13px))}to{opacity:1;transform:none}}

@@ -1,0 +1,91 @@
+.nomaDemo{--noma-dark:#231d26;--noma-paper:#ece0d1;--noma-ink:#342630;--noma-muted:#d3bcb0;--noma-edge:#f0dbcb38;isolation:isolate;background:var(--noma-dark);color:var(--noma-paper);font:400 16px/1.55 system-ui,sans-serif;}
+.nomaDemo *{box-sizing:border-box}
+.nomaDemo :is(h1,h2,h3,figure,p){margin:0}
+.nomaDemo :is(h1,h2,h3){color:inherit;font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.055em}
+.nomaDemo a{color:inherit;text-decoration:none}
+.nomaDemo button{font:inherit;cursor:pointer}
+.nomaDemo :is(button,a):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.nomaDemo [id^="noma-"]{scroll-margin-top:20px}
+.nomaSkip{position:absolute;top:12px;left:12px;z-index:4;padding:12px;background:#f1d7c7;color:#33232a!important;transform:translateY(-160%)}
+.nomaSkip:focus{transform:none}
+.nomaHeader{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:17px;padding:16px clamp(24px,6vw,96px);border-bottom:1px solid var(--noma-edge);min-height:75px}
+.nomaHeader>a:first-child{display:inline-flex;align-items:center;gap:12px;justify-self:start}
+.nomaHeader>a span{font:400 1.34rem/1 Georgia,serif;letter-spacing:.16em}
+.nomaHeader>a i{display:block;font:650 .53rem/1.1 system-ui,sans-serif;letter-spacing:.22em;margin-top:4px}
+.nomaHeader nav{display:flex;justify-content:center;gap:24px;white-space:nowrap}
+.nomaHeader nav a,.nomaFooter a{display:inline-flex;align-items:center;min-height:44px}
+.nomaHeader nav a:hover,.nomaFooter a:hover{text-decoration:underline;text-underline-offset:.22em}
+.nomaHeader>button{justify-self:end;min-height:44px;color:var(--noma-paper);font-size:.84rem;padding:0 12px;border:1px solid var(--noma-edge);background:transparent;white-space:nowrap}
+.nomaHeader>button span{padding-left:8px;color:#e1b8a0}
+.nomaMain{max-width:1600px;margin:auto}
+.nomaHero{padding:clamp(30px,6.2vw,102px) clamp(24px,6vw,96px) clamp(45px,8vw,125px);display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(20px,4vw,70px);align-items:center;background:#231d26}
+.nomaKicker{color:inherit;font-size:.68rem;font-weight:700;letter-spacing:.13em}
+.nomaKicker span{display:inline-block;vertical-align:middle;width:16px;border-top:1px solid currentColor;margin-right:8px}
+.nomaLead h1{font-size:clamp(53px,7.5vw,123px);line-height:.82;margin:17px 0 26px;text-wrap:balance}
+.nomaLead h1 em,.nomaLight h2 em{color:#d9bca9;font-weight:400}
+.nomaLead p,.nomaLight p:not(.nomaKicker){line-height:1.66;color:var(--noma-muted);max-width:36ch}
+.nomaCTA{min-height:48px;display:inline-flex;align-items:center;justify-content:space-between;gap:21px;border-block:1px solid #d7b19b; margin-top:25px;font-weight:720;font-size:.9rem}
+.nomaCTA:hover{color:#f5c9b1}
+.nomaEdition{display:flex;align-items:center;gap:15px;margin-top:clamp(28px,6vw,84px);padding-top:12px;border-top:1px solid var(--noma-edge);font-size:.7rem;letter-spacing:.08em;color:#d8c4b9}
+.nomaEdition span:nth-child(2){font:italic 1rem Georgia,serif;letter-spacing:0}
+.nomaPlate{min-width:0;position:relative}
+.nomaStill{display:block;width:100%;height:auto;background:#352a31}
+.nomaPlate figcaption,.nomaLight figcaption{display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid var(--noma-edge);padding:8px 0;color:#ddc6b7;font-size:.72rem}
+.nomaPlate figcaption em{font:italic 1rem Georgia,serif}
+.nomaAccords{background:#e9daca;color:var(--noma-ink);padding:clamp(44px,8vw,125px) clamp(24px,6vw,96px)}
+.nomaSectionTop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid #57434a76;padding-bottom:21px}
+.nomaSectionTop h2,.nomaLight h2{font-size:clamp(42px,6vw,83px);line-height:.94}
+.nomaAccords em{color:#604053}
+.nomaCatalog{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,6vw,104px);padding-top:24px}
+.nomaAccordList{min-width:0}
+.nomaAccordList button{display:grid;grid-template-columns:30px 1fr 18px;align-items:center;gap:8px;width:100%;min-height:64px;padding-inline:6px;border:0;border-bottom:1px solid #57434a66;background:transparent;color:#38282f;text-align:left}
+.nomaAccordList button[aria-pressed="true"]{background:#d6bea9;color:#3c2832;padding-inline:10px}
+.nomaAccordList button:hover:not([aria-pressed="true"]){background:#e0cdbb}
+.nomaAccordList button span{font-size:.72rem;letter-spacing:.09em}
+.nomaArrow{justify-self:center; flex:none}
+.nomaArrowDown{transform:rotate(90deg)}
+.nomaAccordList button strong{font:400 clamp(1.42rem,3vw,2.8rem)/1 Georgia,serif;letter-spacing:-.05em}
+.nomaAccordDetail h3{font-size:clamp(34px,5.5vw,68px);line-height:1.01;margin:7px 0 13px}
+.nomaAccordDetail p{max-width:45ch}
+.nomaFamily{display:inline-flex;border-top:1px solid #785366;border-bottom:1px solid #785366;padding:3px 0;font-size:.76rem;font-weight:700;color:#604053}
+.nomaNotes{margin-top:12px!important;font-weight:730;font-size:.78rem;letter-spacing:.035em}
+.nomaSample{min-height:46px;color:#f8ece0;background:#432e42;border:none;padding:0 12px;display:inline-flex;align-items:center;gap:14px;margin-top:18px}
+.nomaSample:hover{background:#59405a}
+.nomaNoCommerce{font-size:.75rem;color:#5b454e;margin-top:8px!important}
+.nomaLight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,5vw,90px);align-items:center;padding:clamp(48px,8vw,125px) clamp(24px,6vw,96px);background:#342735}
+.nomaLight h2{margin:14px 0 18px}
+.nomaLightModes{display:flex;gap:7px;margin-top:14px}
+.nomaLightModes button{min-height:44px;border:1px solid #d3a88b;color:var(--noma-paper);padding:0 12px;background:transparent;font-size:.81rem}
+.nomaLightModes button[aria-pressed="true"]{background:#e5c7b0;color:#3a2832}
+.nomaFooter{display:flex;justify-content:space-between;align-items:center;gap:19px;padding:28px clamp(24px,6vw,96px);border-top:1px solid var(--noma-edge);font-size:.75rem;color:#dfc8b8}
+.nomaFooter div{display:flex;align-items:center;gap:8px;white-space:nowrap;letter-spacing:.1em}
+.nomaDrawer{position:fixed;inset:0 0 0 auto;margin:0;border:0;padding:0;background:#eadacc;color:#302431;width:min(100%,430px);height:100%;max-width:none;max-height:none}
+.nomaDrawer::backdrop{background:#1d1423b2}
+.nomaDrawerContent{padding:18px 23px 30px}
+.nomaDrawer header{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #6d4b6259;padding-bottom:12px;margin-bottom:15px}
+.nomaDrawer h2{font-size:clamp(26px,7vw,37px);line-height:1}
+.nomaDrawer button{background:transparent;color:inherit;border:1px solid #6d4b62;min-height:44px;min-width:44px;padding:0 8px}
+.nomaDrawer ul{list-style:none;padding:0;margin:0 0 18px}
+.nomaDrawer li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #6d4b624a}
+.nomaDrawer p{font-size:.89rem;margin-bottom:9px}
+@media(prefers-reduced-motion:no-preference){
+ .nomaDemo .nomaPlate,.nomaDemo .nomaLight figure{animation:noma-register .42s cubic-bezier(.2,.7,.25,1) both}
+ .nomaDemo .nomaDrawer[open]{animation:noma-slide .25s cubic-bezier(.2,.7,.25,1) both}
+ @keyframes noma-register{from{opacity:.79;transform:translateY(4px)}to{opacity:1;transform:none}}
+ @keyframes noma-slide{from{transform:translateX(22px);opacity:.7}to{transform:none;opacity:1}}
+}
+@media(max-width:735px){
+ .nomaHeader{grid-template-columns:auto auto;justify-content:space-between;gap:3px 16px;padding:10px 18px}
+ .nomaHeader nav{grid-row:2;grid-column:1/-1;justify-content:flex-start;gap:20px;font-size:.85rem}
+ .nomaHeader nav a{min-height:44px}
+ .nomaHero,.nomaCatalog,.nomaLight{grid-template-columns:minmax(0,1fr)}
+ .nomaHero,.nomaAccords,.nomaLight{padding-inline:18px}
+ .nomaHero{padding-top:31px}
+ .nomaLead h1{font-size:clamp(48px,13.6vw,82px);margin:13px 0 17px}
+ .nomaEdition{margin-top:18px}
+ .nomaSectionTop{display:block}
+ .nomaSectionTop h2{margin-top:13px}
+ .nomaHero{gap:16px}
+ .nomaFooter{padding-inline:18px;align-items:flex-start;flex-direction:column;gap:8px}
+ .nomaFooter a{min-height:44px}
+}

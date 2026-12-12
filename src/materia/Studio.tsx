@@ -36,6 +36,7 @@ import "./portfolio-edition.css";
 import "./cinematic-overhaul.css";
 import "./cinema.css";
 import "./exhibition.css";
+import "./taste-editorial.css";
 const wa = "https://wa.me/5511932197334";
 const contactTopics = [...S.map(s => s[0]), "Loja virtual", "Manutenção"];
 const email = "contato.kuboweb@gmail.com";
@@ -203,7 +204,7 @@ function Services({page=false}:{page?:boolean}) {
  const service=S[active], Title=page?"h1":"h2", Detail=page?"h2":"h3";
  const tags=[["Direção de arte","Sites responsivos","SEO técnico"],["Oferta e copy","Conversão","Integrações"],["Pesquisa e mídia","Mensuração","Otimização"],["Produto digital","Sistemas sob medida","Interfaces"]];
  return <section id="servicos" className={"capability-theatre "+(page?"capability-page":"")} aria-labelledby="capability-heading">
-  <div className="capability-head"><SceneAtmosphere tone="metal"/><div><small>02 / CAPACIDADES DO ESTÚDIO</small><Title id="capability-heading">Do primeiro clique<br/> <em>ao produto.</em></Title></div><p>Da primeira impressão ao produto que as pessoas usam. Explore as possibilidades e veja como cada solução funciona.</p></div>
+  <div className="capability-head"><SceneAtmosphere tone="metal"/><div><small>02 / CAPACIDADES DO ESTÚDIO</small><Title id="capability-heading">Qual é o seu <em>próximo projeto?</em></Title></div><p>Compare o que entra em cada serviço: um site para sua empresa, uma página de campanha, gestão de anúncios ou um aplicativo.</p></div>
   <div className="capability-console">
    <div className="capability-index" role="group" aria-label="Escolher especialidade">{S.map((s,n)=><button type="button" key={s[1]} aria-pressed={active===n} onClick={()=>select(n)}><span className="cap-number">0{n+1}</span><span className="cap-label">{s[0]}<small>{s[2]}</small></span><A/></button>)}</div>
    <div className={"capability-stage cap-scene-"+active} key={service[1]}>
@@ -215,7 +216,7 @@ function Services({page=false}:{page?:boolean}) {
  </section>;
 }
 function HomeProjects(){
- return <section id="projetos" className="home-work pad new-portfolio"><div className="home-work-head"><div><small>03 / ESTUDOS AUTORAIS</small><h2>Ideias que <em>ganham vida.</em></h2></div><div><p>Três conceitos independentes, com interfaces construídas para demonstrar design e engenharia.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div><div className="new-portfolio-list">{W.map((w,n)=><article key={w[1]} id={"case-" + w[1]} className={"new-portfolio-item new-work-"+n}><div className="new-work-info"><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3><p>{w[3]}</p><a href={"/portfolio/"+w[1]} className="under">Explorar case <A/></a></div><div className={"new-work-preview work-plate-" + n}><CaseCampaignArt project={n}/></div></article>)}</div></section>
+ return <section id="projetos" className="home-work pad new-portfolio"><div className="home-work-head"><div><small>03 / ESTUDOS AUTORAIS</small><h2>Três formas de <em>resolver um problema.</em></h2></div><div><p>Veja como trabalhamos em um painel financeiro, uma loja de objetos e um sistema de operações. São estudos conceituais, não trabalhos de clientes.</p><a href="/portfolio" className="under">Ver todos os projetos <A/></a></div></div><div className="new-portfolio-list">{W.map((w,n)=><article key={w[1]} id={"case-" + w[1]} className={"new-portfolio-item new-work-"+n}><div className="new-work-info"><small>0{n+1} / {w[2]}</small><h3>{w[0]}</h3><p>{w[3]}</p><a href={"/portfolio/"+w[1]} className="under">Explorar case <A/></a></div><div className={"new-work-preview work-plate-" + n}><CaseCampaignArt project={n}/></div></article>)}</div></section>
 }
 const criteriaDetails = [
   { title:"Forma", label:"01 / Direção visual", description:"Partimos da identidade, da voz e das escolhas de cada marca." },
@@ -303,8 +304,7 @@ function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) 
         <BriefForm topic={topic}/>
       </div>}
       <div className="closing-cut">
-        <SceneAtmosphere tone="green"/>
-        <img className="closing-cut__matte" src="/signature/materia-720.webp" width={720} height={406} loading="lazy" decoding="async" alt="" />
+
         <div className="closing-cut__line"><span>KUBO WEB / BRASIL</span><span>ESTÚDIO DIGITAL / PRAIA GRANDE</span></div>
         <div className="closing-cut__mark" aria-hidden="true"><Mark /><img src="/signature/word.svg" alt="" /></div>
         <div className="closing-cut__tail"><span>Direção de arte · Engenharia digital</span><a href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a></div>
@@ -320,8 +320,8 @@ function Contact({ topic,compact=false }: { topic?: string; compact?:boolean }) 
 }
 function ContactIntro() {
  return <section id="contato" className="director-contact pad" aria-labelledby="contact-heading">
-  <SceneAtmosphere tone="metal" still="estudio"/>
-  <div className="contact-main"><div className="contact-intro"><small>05 / INICIE UM PROJETO</small><h1 id="contact-heading">O que vamos <em>construir?</em></h1><p>Conte a ideia em poucas linhas. Você pode revisar a mensagem antes de enviar pelo WhatsApp.</p><div className="contact-direct"><a href={wa}>Conversar no WhatsApp <A/></a><a href={"mailto:"+email}>{email} <A/></a></div></div><div className="contact-form-panel"><div className="form-panel-head"><span>BRIEFING / 01</span><span>VAMOS CONVERSAR</span></div><BriefForm/></div></div>
+  <SceneAtmosphere tone="metal"/>
+  <div className="contact-main"><div className="contact-intro"><small>05 / INICIE UM PROJETO</small><h1 id="contact-heading">Conte o que você <em>quer resolver.</em></h1><p>Diga o que você quer lançar ou melhorar. O formulário prepara uma mensagem que você revisa antes de enviar pelo WhatsApp.</p><div className="contact-direct"><a href={wa}>Conversar no WhatsApp <A/></a><a href={"mailto:"+email}>{email} <A/></a></div></div><div className="contact-form-panel"><div className="form-panel-head"><span>BRIEFING / 01</span><span>VAMOS CONVERSAR</span></div><BriefForm/></div></div>
   <div className="contact-index"><div><small>01 / BRIEFING</small><h2>Uma ideia.</h2><p>Um objetivo, uma referência, uma dúvida. Não precisa ter tudo definido.</p></div><div><small>02 / DIREÇÃO</small><h2>Uma proposta.</h2><p>Conversamos sobre entregas, prazos e investimento antes de começar.</p></div><div><small>03 / DIAGNÓSTICO</small><h2>Qual solução?</h2><a className="under" href="/diagnostico">Encontrar o serviço ideal <A/></a></div></div>
  </section>;
 }
@@ -341,7 +341,7 @@ function Service({ n }: { n: number }) {
       </section>
       <ServiceChapters n={n} scope={s.slice(6,9)} />
       <section className="service-next pad">
-        <div><small>PRÓXIMO PASSO / PROJETO</small><h2>Da ideia <em>à entrega.</em></h2><p>Organizamos objetivos, entregas e prioridades antes de definir a proposta.</p><a className="under" href="#contato">{s[9]} <A/></a></div>
+        <div><small>PRÓXIMO PASSO / PROJETO</small><h2>{["O seu site começa pelo conteúdo.","A sua campanha começa pela oferta.","O seu anúncio precisa de um destino.","O seu app começa pela tarefa."][n]}</h2><p>{["Traga as páginas que já tem ou as perguntas que a sua equipe responde toda semana.","Conte o que está vendendo, para quem e qual ação a página precisa gerar.","Diga o que as pessoas procuram, onde elas chegam e como você mede um contato.","Mostre a tarefa que toma tempo hoje. A gente desenha o primeiro fluxo antes de construir." ][n]}</p><a className="under" href="#contato">{s[9]} <A/></a></div>
         <nav aria-label="Outros serviços"><small>Explore também</small>{S.filter((_,index)=>index!==n).map(item=><a key={item[1]} href={"/servicos/"+item[1]}>{item[0]} <A/></a>)}</nav>
       </section>
     </>
@@ -650,9 +650,9 @@ export default function Studio({ path }: { path: string }) {
         {home ? (
           <>
             <Aperture />
-            <OrbitShowcase />
             <Services />
             <HomeProjects />
+            <OrbitShowcase />
             <Manifest />
             <Worktable />
             <Criteria />

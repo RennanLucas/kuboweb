@@ -7,7 +7,7 @@ const base=process.env.BASE_URL || "http://127.0.0.1:4173";
 const routes=["/","/servicos","/portfolio","/sobre","/contato","/diagnostico","/faq","/atendimento","/manutencao","/servicos/sites-institucionais","/servicos/landing-pages","/servicos/aplicativos","/servicos/anuncios","/servicos/loja-virtual","/portfolio/nexo","/portfolio/forma","/portfolio/atlas","/guia/investimento-site-profissional","/criacao-de-sites-santos"];
 const out="audit-results/signature";
 await mkdir(out,{recursive:true});
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH || undefined});
 const results={accessibility:[],recordings:[],lighthouse:[],assets:[],interactiveStates:[],errors:[]};
 try{
  for(const [label,viewport] of [["desktop",{width:1440,height:900}],["mobile",{width:390,height:844}]]){
@@ -63,22 +63,6 @@ try{
    }finally{await p.emulateMedia({reducedMotion:"no-preference"});}
    await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-frame-motion"));
   });
-  await stateCheck("/criacao-de-sites-manaus","living-cover-pause",async()=>{
-    const beam=p.locator(".city-film__shot img").first();
-    await beam.scrollIntoViewIfNeeded();
-    await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-playing"));
-    const initial=await beam.evaluate(el=>getComputedStyle(el).transform);
-    await p.waitForFunction(value=>{const e=document.querySelector(".city-film__shot img");return e&&getComputedStyle(e).transform!==value},initial);
-    try {
-     await p.getByRole("button",{name:"Pausar movimento",exact:true}).click();
-     await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-paused"));
-     if(await beam.evaluate(el=>getComputedStyle(el).animationName)!=="none")throw Error("Ambient animation kept running");
-     await p.reload({waitUntil:"domcontentloaded"});
-     await p.getByRole("button",{name:"Retomar movimento",exact:true}).waitFor();
-     await p.getByRole("button",{name:"Retomar movimento",exact:true}).click();
-     await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-playing"));
-    } finally {await p.evaluate(()=>localStorage.removeItem("kubo-motion"));}
-  });
   await stateCheck("/contato","contact-idle-light",async()=>{
     const beam=p.locator(".director-contact .cine-atmosphere__beam").first();
     await p.waitForFunction(()=>document.querySelector(".kw")?.hasAttribute("data-cine-playing"));
@@ -96,14 +80,14 @@ try{
   });
   for (const [city, layout] of [["sao-jose-dos-campos","tower"],["curitiba","folio"],["brasilia","stage"],["recife","spread"],["santos","ribbon"],["manaus","index"]]) {
     await stateCheck("/criacao-de-sites-"+city,"city-"+city+"-"+layout,async()=>{
-      const shot=p.locator(".city-film[data-city='"+city+"'][data-layout='"+layout+"'] svg[data-art='"+city+"']").first();
+      const shot=p.locator(".city-film[data-city='"+city+"'][data-layout='"+layout+"'] figure[data-prototype='"+city+"']");
       await shot.scrollIntoViewIfNeeded();
-      await shot.waitFor({state:"visible"});
-      await p.getByRole("button",{name:"Ver desenho",exact:true}).click();
-      await p.waitForFunction(()=>getComputedStyle(document.querySelector(".city-film__shot svg")).opacity==="1");
-      const optics=shot.locator(".city-film__optics");
-      const initial=await optics.evaluate(el=>getComputedStyle(el).transform);
-      await p.waitForFunction(value=>getComputedStyle(document.querySelector(".city-film__optics")).transform!==value,initial);
+      const toggle=shot.getByRole("button",{name:"Percurso da visita",exact:true});
+      const opening=await shot.locator(".prototype-title").textContent();
+      await toggle.click();
+      if(await toggle.getAttribute("aria-pressed")!=="true" || await shot.locator(".prototype-title").textContent()===opening)throw Error("City walkthrough did not open");
+      await toggle.click();
+      if(await shot.locator(".prototype-title").textContent()!==opening)throw Error("City walkthrough did not restore the sample");
       if(await p.getByRole("navigation",{name:"Soluções para sua região"}).getByRole("link").count()!==3)throw Error("City has missing service links");
       if(city==="recife")await p.getByRole("button",{name:"Lançar uma oferta",exact:true}).click();
       if(city==="santos")await p.getByRole("button",{name:"Processo",exact:true}).click();

@@ -1,9 +1,10 @@
 
-import { useId, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Cidade } from "../data/cidades";
 import { editions, type CityBrief, type Service } from "./city-editions";
 import "./city-editions.css";
 import { cuts } from "./direction";
+import { cityPrototypes } from "./editorial-prototypes";
 
 const serviceOptions: Record<Service, { name: string; path: string; description: string }> = {
   site: { name:"Site institucional", path:"sites-institucionais", description:"Organize a apresentação da empresa, distribua os serviços em páginas próprias e deixe o contato fácil de encontrar." },
@@ -11,55 +12,36 @@ const serviceOptions: Record<Service, { name: string; path: string; description:
   ads: { name:"Google Ads", path:"anuncios", description:"Alinhe a promessa do anúncio, o endereço de chegada e a ação que vale medir." },
 };
 
-function Shot({ city, brief }: { city: Cidade; brief: CityBrief }) {
-  const [drawing,show]=useState(false);
-  const key=useId().replace(/[^a-zA-Z0-9_-]/g,"");
-  const [x,y,rx,ry]=brief.frame;
-  /* Only the decorative optical group moves. Copy, actions, and frame stay still. */
-  return <figure className="city-film__shot" data-drawing={drawing}>
-    <div className="negative">
-    <img width="1200" height="920" fetchPriority="high" alt="" src={"/edicoes/"+city.slug+".webp"}/>
-    <svg viewBox="0 0 900 476" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-art={city.slug} focusable="false">
-      <defs>
-        <radialGradient id={key+"light"} gradientUnits="userSpaceOnUse" cx={x} cy={y} r={rx*2.65}>
-          <stop stopColor={brief.colors[1]} stopOpacity=".59"/>
-          <stop offset=".65" stopColor={brief.colors[0]} stopOpacity=".38"/>
-          <stop offset="1" stopColor="#0a110e" stopOpacity=".98"/>
-        </radialGradient>
-        <linearGradient id={key+"surface"} x1="0" y1="1" x2=".87" y2=".06">
-          <stop stopColor={brief.colors[0]}/>
-          <stop offset=".51" stopColor={brief.colors[1]} stopOpacity=".38"/>
-          <stop offset="1" stopColor={brief.colors[2]} stopOpacity=".91"/>
-        </linearGradient>
-        <linearGradient id={key+"edge"} x1=".16" y1=".95" x2=".84" y2=".1">
-          <stop stopColor={brief.colors[1]} stopOpacity=".1"/>
-          <stop offset=".59" stopColor={brief.colors[1]}/>
-          <stop offset="1" stopColor={brief.colors[2]}/>
-        </linearGradient>
-        <filter id={key+"bloom"} x="-.5" width="2" y="-.6" height="2.2"><feGaussianBlur stdDeviation={brief.look==="glass"?34:22}/></filter>
-        <pattern id={key+"score"} width="28" height="28" patternUnits="userSpaceOnUse">
-          <path d="M0 0H28M0 0V28" fill="none" stroke={brief.colors[1]} strokeOpacity=".12"/>
-        </pattern>
-        <clipPath id={key+"shape"}><path d={brief.silhouette} fillRule="evenodd"/></clipPath>
-      </defs>
-      <rect width="900" height="476" fill={brief.colors[0]}/>
-      <rect width="900" height="476" fill={`url(#${key}light)`}/>
-      <rect className="city-film__grid" width="900" height="476" fill={`url(#${key}score)`}/>
-      <g className="city-film__optics">
-        <ellipse className="city-film__pool" cx={x} cy={y} rx={rx} ry={ry} fill={brief.colors[2]} opacity=".4" filter={`url(#${key}bloom)`}/>
-        <path className="city-film__echo" d={brief.silhouette} transform="translate(0 29)" fill="#07110f" fillOpacity=".66"/>
-        <path className="city-film__silhouette" d={brief.silhouette} fill={`url(#${key}surface)`} fillRule="evenodd" stroke={brief.colors[1]} strokeOpacity=".47" strokeWidth="1.2"/>
-        <g className="city-film__grain" clipPath={`url(#${key}shape)`} fill="none" stroke={brief.colors[1]} strokeWidth=".65">
-          {[0,1,2,3,4,5,6,7,8,9,10,11].map(n=><path key={n} d={`M-30 ${190+n*22}L930 ${-56+n*44}`} opacity={n%3===0?.38:.17}/>)}
-        </g>
-        <path className="city-film__trace" d={brief.trace} fill="none" stroke={`url(#${key}edge)`} strokeLinecap="round" strokeLinejoin="round"/>
-        <path className="city-film__light" d={brief.trace} fill="none" stroke={brief.colors[2]} strokeWidth="2" strokeLinecap="round" strokeDasharray="26 270" />
-      </g>
-      <path d="M37 62V39H60 M840 39H863V62 M37 414V437H60 M840 437H863V414" fill="none" stroke={brief.colors[1]} strokeOpacity=".45"/>
-      <circle cx={x} cy={y} r="3.2" fill={brief.colors[2]}/>
-    </svg>
+function Shot({ city }: { city: Cidade }) {
+  const [story, showStory] = useState(false);
+  const [stage, chooseStage] = useState(0);
+  const previewId = "prototype-" + city.slug;
+  const [category,title,action,...path] = cityPrototypes[city.slug];
+  const [first,second,third,layout] = path;
+  const stages = [first,second,third];
+  const brief = editions[city.slug];
+  const detail = cuts[city.slug][6] || brief.detail;
+  const feedback = [
+    brief.body,
+    detail,
+    "Próxima ação do exemplo: " + action.toLocaleLowerCase("pt-BR") + ".",
+  ];
+  return <figure className="city-film__shot city-prototype" data-prototype={city.slug} data-view={story ? "story" : "screen"} data-format={layout}>
+    <div className="prototype-stage">
+      <div className="prototype-meta"><span>Estudo de interface</span><span>01 / 01</span></div>
+      <div className="prototype-view" key={String(story)}>
+        <p className="prototype-kicker">{category}</p>
+        <p className="prototype-title">{story ? "Da chegada à próxima ação." : title}</p>
+        <ol className="prototype-stages">{stages.map((step,index) => <li key={step}>{story
+          ? <button type="button" aria-controls={previewId} aria-pressed={index === stage} onClick={()=>chooseStage(index)}><span aria-hidden="true">0{index + 1}</span>{step}</button>
+          : <><span aria-hidden="true">0{index + 1}</span>{step}</>}</li>)}</ol>
+        {story
+          ? <p className="prototype-feedback" id={previewId} role="status">{feedback[stage]}</p>
+          : <p className="prototype-action">{action} <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor"/></svg></p>}
+
+      </div>
     </div>
-    <figcaption><span>{brief.concept}</span><button type="button" onClick={()=>show(!drawing)}>{drawing?"Ver escultura":"Ver desenho"}</button></figcaption>
+    <figcaption><span>Exemplo fictício, sem envio de dados</span><button type="button" aria-pressed={story} onClick={()=>showStory(!story)}>Percurso da visita</button></figcaption>
   </figure>;
 }
 
@@ -180,7 +162,7 @@ export function CityEdition({city}:{city:Cidade}) {
         <p className="city-film__body">{brief.body}</p>
         <div className="city-film__actions"><a href="#contato">Pedir proposta <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor"/></svg></a><a href="#city-story-title">Explorar a página <span aria-hidden="true">↓</span></a></div>
       </div>
-      <Shot city={city} brief={brief}/>
+      <Shot city={city}/>
     </section>
     <CityChapter city={city} brief={brief}/>
     <aside className="city-film__close" aria-label="Próximo passo">

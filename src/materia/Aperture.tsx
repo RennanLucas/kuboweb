@@ -1,9 +1,8 @@
-import {SceneAtmosphere} from "./SceneAtmosphere";
 import { useState } from "react";
 import { ConceptInterface, conceptMeta } from "./ConceptInterface";
 import "./opening-cut.css";
 
-const matte = "/signature/materia-";
+const matte = "/signature/editorial-";
 
 export function Aperture() {
   const [active, setActive] = useState(0);
@@ -15,21 +14,20 @@ export function Aperture() {
         <img className="opening-cut__matte"
           src={matte + "1200.webp"}
           srcSet={matte + "720.webp 720w, " + matte + "1200.webp 1200w, " + matte + "1672.webp 1672w"}
-          sizes="100vw" width={1672} height={942} alt="" fetchPriority="high" />
+          sizes="100vw" width={1672} height={941} alt="" fetchPriority="high" />
         <div className="opening-cut__light" aria-hidden="true" />
-        <SceneAtmosphere tone="metal"/>
         <div className="opening-cut__frame">
           <div className="opening-cut__slate"><span>01 / ESTÚDIO INDEPENDENTE</span><span>PRAIA GRANDE · BRASIL</span></div>
           <div className="opening-cut__copy">
             <p className="opening-cut__eyebrow">Direção de arte & engenharia digital</p>
-            <h1 id="aperture-title">O digital<br/><em>em outra escala.</em></h1>
-            <p className="opening-cut__description">Criamos sites, landing pages e aplicativos. Da primeira ideia à campanha de anúncios, você trabalha direto com o estúdio.</p>
+            <h1 id="aperture-title">Sites que mostram<br/><em>o valor do que você faz.</em></h1>
+            <p className="opening-cut__description">Sites, landing pages e aplicativos feitos sob medida. Também cuidamos dos anúncios que levam as pessoas até você.</p>
             <div className="opening-cut__actions">
               <a href="#contato">Iniciar um projeto <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
               <a href="#estudo-em-cartaz">Explorar trabalhos <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <div className="opening-cut__colophon"><span>SÉRIE MATERIAL / 001</span><span>TITÂNIO · VIDRO · LUZ</span></div>
+          <div className="opening-cut__colophon"><span>ESTÚDIO DIGITAL · DESDE O BRIEFING</span><span>CENA CONCEITUAL / 001</span></div>
         </div>
       </section>
 
